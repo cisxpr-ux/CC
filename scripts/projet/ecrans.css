@@ -1,8 +1,10 @@
 /* Les écrans (ecrans.js) : chacun remplit la hauteur, le titre au-dessus de son MacBook, le plus grand possible sans rien couper */
 .z--ecrans{padding-block:clamp(120px,13vw,200px)}
 .rang{display:grid;gap:clamp(70px,16svh,150px)}
-.ecran{display:grid;align-content:center;justify-items:center;min-height:100svh;scroll-snap-align:center;text-align:center}
+.ecran{display:grid;align-content:center;justify-items:center;min-height:100svh;text-align:center}
 .ecran h2{font-size:clamp(32px,min(4.2vw,8svh),68px);line-height:1.15}
+/* L'écriture de Cab Store descend bas : il lui faut plus d'air sous le nom */
+[data-projet=cab] .ecran h2,[data-projet=cab] .z--tels h2{line-height:1.6}
 .ecran p{margin:4px 0 clamp(16px,2.6svh,28px);font-size:clamp(16px,1.35vw,20px);white-space:nowrap}
 .ecran .mac{width:min(100%,(100svh - 176px)/.606)}
 /* Le site vivant (vivant.js) : posé sur l'écran, il apparaît quand il est peint */

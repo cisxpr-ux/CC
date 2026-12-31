@@ -8,7 +8,7 @@ export const html = () => zone(4, 'tels', `<h2 data-large=".7">Dans la poche aus
 export function vivre() {
   const zone = document.querySelector('.z--tels'), tels = $$('.tel', zone), site = vivant(zone.querySelector('ul'), { large: 390, cache: p.vif.cacheTel }); guetter(zone);
   const devant = () => tels.findIndex(t => t.dataset.place === 'devant'), boite = () => tels[devant()].querySelector('.tel__ecran');
-  const choisir = arbitrer({ boite, poser() { site.poser(boite(), p.tel[devant()][2]); }, retirer: site.retirer });
+  const choisir = arbitrer({ boite, cadre: boite, poser() { site.poser(boite(), p.tel[devant()][2]); }, retirer: site.retirer });
   // Les deux téléphones échangent leur place ; le site attend qu'ils soient posés
   tels.forEach(t => t.querySelector('button').addEventListener('click', () => { const d = tels[devant()]; [d.dataset.place, t.dataset.place] = [t.dataset.place, 'devant']; site.cacher(); setTimeout(choisir, 620); }));
 }

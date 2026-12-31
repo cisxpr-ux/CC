@@ -1,7 +1,7 @@
 /* Les téléphones (tels.js) : celui de devant, droit et vivant ; les deux autres derrière lui, plus petits */
 .z--tels{padding-bottom:clamp(150px,16vw,260px);overflow-x:clip}
 .z--tels h2{width:max-content;margin-inline:auto;line-height:1.15}
-.z--tels ul{position:relative;display:grid;justify-items:center;margin-top:clamp(40px,4.4vw,70px);scroll-snap-align:center}
+.z--tels ul{position:relative;display:grid;justify-items:center;margin-top:clamp(40px,4.4vw,70px)}
 .tel{--ecart:112%;grid-area:1/1;width:min(74vw,39svh,350px);transition:transform .56s var(--glisse)}
 .tel[data-place=devant]{z-index:1}
 .tel[data-place=gauche]{transform:translateX(calc(var(--ecart)*-1)) scale(.82) rotate(-5deg)}
