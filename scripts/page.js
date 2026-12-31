@@ -10,8 +10,8 @@
   addEventListener('entree', () => barre.classList.remove('est-rangee'));   // sorti du menu : la barre arrive
 
   /* Les applis : des clips dans des fenêtres ; ils jouent seulement à l'écran. */
-  const cadre = (dedans, nom, classe = '') => `<div class="fenetre fenetre--fixe ${classe}"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${nom}</span></div>${dedans}</div></div>`;
-  $('.applis__pages').innerHTML = APPLIS.map(a => `<figure class="page" style="--accent:${a.accent}">${cadre(`<video src="films/${a.film}.mp4" poster="images/affiches/${a.film}.webp" width="1280" height="800" muted loop playsinline preload="metadata"></video>`, a.nom)}<figcaption><h3>${a.nom}</h3><p>${a.dit}</p></figcaption></figure>`).join('');
+  const cadre = (dedans, nom, classe = '') => `<div class="fenetre fenetre--fixe ${classe}"><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${nom}</span></div>${dedans}</div></div>`;
+  $('.applis__pages').innerHTML = APPLIS.map(a => `<figure class="page" style="--accent:${a.accent}">${cadre(`<video src="films/${a.film}.mp4" poster="images/affiches/${a.film}.webp" width="1280" height="800" muted loop playsinline preload="metadata"></video>${a.garde ? `<button class="garde" type="button" aria-haspopup="dialog"><svg class="cadenas" viewBox="0 0 120 132" aria-hidden="true"><use href="#cadenas"/></svg><b>${a.garde}</b><span>Pourquoi ?</span></button>` : ''}`, a.nom)}<figcaption><h3>${a.nom}</h3><p>${a.dit}</p></figcaption></figure>`).join('');
   const films = new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => { if (isIntersecting && !calme) target.play().catch(() => {}); else target.pause(); })); $$('.page video').forEach(v => films.observe(v));
 
   /* L'agence : trois grandes cartes qui s'empilent en défilant, avec de vrais écrans. */
@@ -30,6 +30,10 @@
   choix.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); ecrire(); } });
   metier.addEventListener('input', ecrire); $('.parler form').addEventListener('submit', e => e.preventDefault()); ecrire();
   copie.onclick = async () => { let dit = 'Message copié'; try { await navigator.clipboard.writeText(message()); } catch { dit = 'Copie refusée'; } copie.textContent = dit; setTimeout(() => { copie.textContent = 'Copier le message'; }, 1800); };
+
+  /* Dinislam est gardé : le cadenas ouvre un mot, et une demande par e-mail. */
+  const respect = $('.respect'), fermer = () => respect.close(); $('.garde').onclick = () => respect.showModal(); $('.respect__fermer').onclick = fermer; respect.onclick = e => { if (e.target === respect) fermer(); };
+  $('.respect .appel').href = `${envoi.href.split('?')[0]}?subject=${encodeURIComponent('Découvrir Dinislam')}&body=${encodeURIComponent('Bonjour Charles,\n\nJ’aimerais découvrir Dinislam.\n\nPourquoi : ')}`;
 
   const credits = $('.credits'); $('#credits-ouvrir').onclick = () => credits.showModal(); $('button', credits).onclick = () => credits.close();
 }

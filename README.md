@@ -8,7 +8,7 @@ scripts/donnees.js            tout ce qu'on montre : sites, figurines, objets, c
 scripts/ouverture.js          le Mac au centre ; on entre, CIS s'écrit, le menu s'ouvre
 scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles, l'écran, puis CIS
 scripts/console.js            le menu dans l'écran ; ses pièces (console/) sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
-scripts/sites.js              chaque site sur son côté, dans sa police ; « Visiter » l'agrandit, et on le défile
+scripts/sites.js              chaque site sur son côté, figé sur son vrai loader ; on clique, le loader part et on est dans le site, à l'échelle 1
 scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, le shell s'ouvre sur le châssis, sans un mot
 scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet
 scripts/page.js               la barre, les clips, l'agence, le message, les crédits
@@ -16,6 +16,7 @@ scripts/trace.js              le curseur de CIS et sa traînée ; une section qu
 scripts/glyphes.js            la planche de lettres, copie du héros de Cab Store
 scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot, ordinateur) : on corrige là-bas
 films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip »
+images/loaders/               la première image du loader de chaque site, ordinateur et téléphone : à refaire si le loader change
 images/ecrans/                vrais écrans de nos sites et de « Ma carte » ; WoKp y est sans texte
 polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous
 ```
@@ -23,6 +24,7 @@ polices/                      Anybody, Instrument Sans, Pacifico, et celles des 
 - **Essayer** : `python3 -m http.server` dans ce dossier, puis ouvrir l'adresse. Il faut un serveur (modules, films).
 - **Les sites montrés** : Hashtag Bangers, Gusto Pizz', Chez Nous, et WoKp par ses figurines. Ce sont des maquettes : les Crédits le disent.
 - **Visiter** agrandit la fenêtre du vrai site sans le recharger ; si le navigateur l'interdit, un nouvel onglet.
+- **Dinislam est gardé** : flou, cadenas, et un mot qui demande le respect (Clément, 31/12/2026, 3 h 13). On ne l'ouvre que sur demande.
 - **WoKp ne se dévoile pas** : châssis seul, aucun texte, aucun lien vers la maquette (Clément, 31/12/2026, 2 h 43).
 - **Une figurine de plus** : une image par ChatGPT (Codex du Mac, fiche `figurine-purple`), d'après la vraie poupée, avec le même socle et le même cadrage ; puis une planche de six débris. Les bords se nettoient avant (un alpha net, la couleur du dedans).
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).

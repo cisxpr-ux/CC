@@ -1,9 +1,10 @@
 // Tout ce que le site montre. Un site, un objet, une figurine ou un service de plus : une ligne ici.
+// vu : le mot de bienvenue de cette maquette, écrit pour la famille du restaurant ; retenu comme lu, on arrive droit sur son loader
 // police : la vraie police du site, chargée dans style.css ; taille : ce qu'elle fait à côté de la nôtre
 const SITES = [
   { id: 'hashtag', nom: 'Hashtag Bangers', dit: 'Un burger à Roubaix, dans son quartier.', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
   { id: 'gusto', nom: 'Gusto Pizz’', dit: 'La pizza qui se compose devant toi.', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
-  { id: 'cheznous', nom: 'Chez Nous', dit: 'Un kebab dans une nuit de Cappadoce.', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true },
+  { id: 'cheznous', nom: 'Chez Nous', dit: 'Un kebab dans une nuit de Cappadoce.', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
 ];
 // Les poupées WoKp en figurines de collection : même socle, même cadrage, chacune ses débris (images : ChatGPT, d'après les vraies poupées).
 // eclats : [image, gauche %, haut %, largeur en % de la hauteur, profondeur (1 : loin ; 3 : devant la fenêtre, floue)]
@@ -26,9 +27,10 @@ const OBJETS = [
 ];
 const FAMILLES = { tout: 'Tout', manger: 'Manger', boire: 'Boire', jouer: 'Jouer' };
 
+// garde : le clip reste derrière un flou et un cadenas ; le message est dans index.html (.respect)
 // Les clips : filmés image par image (README), pour ne jamais ramer chez le visiteur
 const APPLIS = [
-  { nom: 'Dinislam', dit: 'Le Coran, en vrai livre.', film: 'coran', accent: '#4fd0b0' },
+  { nom: 'Dinislam', dit: 'Le Coran, en vrai livre.', film: 'coran', accent: '#4fd0b0', garde: 'Propriété à respecter' },
   { nom: 'Le carnet', dit: 'Tes notes, sur du papier.', film: 'carnet', accent: '#f0a5b4' },
 ];
 

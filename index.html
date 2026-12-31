@@ -49,12 +49,12 @@
 <section class="wokp" id="wokp" data-etape="WoKp" data-cote="droite" aria-label="WoKp">
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z"/></svg>
   <div class="wokp__cadre">
-    <div class="fenetre fenetre--fixe wokp__fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="fenetre fenetre--fixe wokp__fenetre">
       <div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>WoKp</span></div>
         <div class="wokp__vue"><img class="wokp__page" src="images/ecrans/wokp-page.webp" alt="" width="1800" height="2636" draggable="false"><img class="wokp__entete" src="images/ecrans/wokp-entete.webp" alt="" width="1800" height="204" draggable="false"><i class="wokp__porte"></i><i class="wokp__porte"></i></div>
       </div>
-      <div class="wokp__scene"></div>
     </div>
+    <div class="wokp__scene"></div>
     <canvas class="wokp__lettres" aria-hidden="true"></canvas>
     <div class="wokp__rang"></div>
   </div>
@@ -106,6 +106,27 @@
   </footer>
 </section>
 </main>
+
+<svg class="cache" aria-hidden="true"><symbol id="cadenas" viewBox="0 0 120 132">
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M33 62V41a27 27 0 0 1 54 0v21" stroke="#fff" stroke-width="33"/><rect x="17" y="58" width="86" height="62" rx="20" fill="#fff" stroke="#fff" stroke-width="16"/>
+    <path d="M33 62V41a27 27 0 0 1 54 0v21" stroke="#10211f" stroke-width="22"/><path d="M33 60V41a27 27 0 0 1 54 0v19" stroke="#dfe7e6" stroke-width="11"/><path d="M31.500 52V41a28.500 28.500 0 0 1 13-23.800" stroke="#fff" stroke-width="4"/>
+    <rect x="17" y="58" width="86" height="62" rx="20" fill="#ffc62e" stroke="#10211f" stroke-width="6"/><path d="M20 98a17 17 0 0 0 17 19h46a17 17 0 0 0 17-19c-3 6-9 9-17 9H37c-8 0-14-3-17-9z" fill="#e79a12"/>
+    <path d="M29 78c0-6 4-10 10-10h12" stroke="#fff1c4" stroke-width="6"/><circle cx="60" cy="84" r="8.500" fill="#10211f"/><path d="M60 88v12" stroke="#10211f" stroke-width="8"/>
+  </g></symbol></svg>
+
+<dialog class="respect" aria-labelledby="respect-titre">
+  <div class="respect__image"><img src="images/affiches/coran.webp" alt="" width="1280" height="800" draggable="false"><svg viewBox="0 0 640 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C90 4 170 2 270 24s170 30 250 10 90-24 120-16v42z"/></svg></div>
+  <button class="respect__fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <svg class="cadenas" viewBox="0 0 120 132" aria-hidden="true"><use href="#cadenas"/></svg>
+  <h2 id="respect-titre" tabindex="-1" autofocus>Il me tient à cœur</h2>
+  <p>Dinislam parle du Coran et de la religion de l’islam.</p>
+  <p>Je l’ai fait avec soin, et j’aimerais qu’il soit traité avec respect.</p>
+  <p>C’est pour ça qu’il n’est pas ouvert au public.</p>
+  <p>Tu veux le découvrir ? Demande‑moi.</p>
+  <p>Je te répondrai avec plaisir.</p>
+  <a class="appel" href="#parler">Faire une demande</a>
+</dialog>
 
 <dialog class="credits" aria-labelledby="credits-titre">
   <button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
