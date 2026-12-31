@@ -71,11 +71,12 @@ export async function telephones(zone, { p, R, calme, copier }) {
 
   const { v, prendre } = rangee(zone, {
     objets, scene, calme, eclairer: r => { scene.environment = studio(r); scene.environmentIntensity = .92; },
-    /* Large : cinq de front, les voisins se poussent. Étroit : trois, puis deux ; ils laissent toute la place à celui qu'on a pris */
+    /* Large : cinq de front ; celui qu'on prend grandit, les autres se serrent, l'air reste le même entre tous. Étroit : trois, puis deux ; ils laissent toute la place à celui qu'on a pris */
     cadrer(l, h) {
-      const debout = l / h < 1.05, champ = debout ? 5.5 : Math.max(2.72, 5.9 * h / l), W = champ * l / h, pas = debout ? Math.min(1.2, (W - 1.12) / 2) : Math.min(1.42, (W - 1.62) / 4);
+      const debout = l / h < 1.05, champ = debout ? 5.5 : Math.max(2.95, 6.45 * h / l), W = champ * l / h, pas = debout ? Math.min(1.2, (W - 1.12) / 2) : Math.min(1.42, (W - 1.62) / 4), S = 1.06, Z = 1.2, loupe = 1 / (1 - Z / (champ / 2 / Math.tan(Math.PI / 18))), pris = S * loupe, air = (pas * 4 + 1 - 4 - pris) / 4;
       const places = objets.map((_, i) => debout ? { x: i < 3 ? (i - 1) * pas : (i - 3.5) * pas, y: i < 3 ? 1.16 : -1.16 } : { x: (i - 2) * pas, y: 0 });
-      return { champ, places, ecarter: (i, ici) => debout ? Math.sign(places[i].x - places[ici].x || i - ici) * W : Math.sign(i - ici) * .11, devant: i => debout ? { x: 0, y: 0, z: 3.4, s: 1.58 } : { x: places[i].x * .94, y: 0, z: 1.2, s: Math.min(1.08, champ / 2.6) } };
+      const serre = (i, ici) => -pas * 2 - .5 + i * (1 + air) + (i > ici ? pris - 1 : 0) + (i === ici ? pris : 1) / 2;
+      return { champ, places, ecarter: (i, ici) => debout ? Math.sign(places[i].x - places[ici].x || i - ici) * W : serre(i, ici) - places[i].x, devant: i => debout ? { x: 0, y: 0, z: 3.4, s: 1.58 } : { x: serre(i, i) / loupe, y: 0, z: Z, s: S } };
     },
     /* Son écran se remplit ; le code part dans le presse-papiers, et l'écran le dit */
     async prise(i) {

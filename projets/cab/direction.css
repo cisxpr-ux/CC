@@ -5,6 +5,8 @@
 .z--direction .est-tire,.z--direction .est-tire *{cursor:grabbing}
 .z--direction :is(.est-3d,.depliant,.pendus) button{touch-action:pan-y}
 
+.z--direction :is(.telephones,.etagere){overflow:clip}
+
 /* Les couleurs : cinq iPhone (telephones.js). À plat : leur nom et leur code, sur leur couleur */
 .telephones{height:clamp(420px,46vw,720px)}
 .telephones ul{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;height:100%;padding-inline:var(--cote)}
@@ -27,7 +29,7 @@
 .eventail p{font:500 clamp(24px,2.8vw,42px)/1.4 "Funnel Display",sans-serif;letter-spacing:-.02em;text-align:center;white-space:nowrap}
 .eventail em{font:400 1em/1.5 Pacifico,cursive;letter-spacing:0;color:#4f5d27}
 .eventail.est-3d ul{display:block}.eventail.est-3d button{position:absolute;left:0;top:0;background:none}.eventail.est-3d button img{visibility:hidden}
-.eventail.est-3d p{position:absolute;inset:auto 0 15%;pointer-events:none}
+.eventail.est-3d p{position:absolute;inset:auto 0 9%;pointer-events:none}
 .eventail__titre{transition:opacity .25s,transform .5s var(--glisse)}.est-pris .eventail__titre{opacity:0;transform:translateY(-12px)}
 .eventail.est-3d li :is(span,em){display:inline-block;padding-inline:.12em;clip-path:inset(-20% 100% -30% 0);opacity:0;transition:clip-path .2s,opacity .2s}
 .eventail.est-3d .est-la :is(span,em){clip-path:inset(-20% -6% -30% -6%);opacity:1;transition:clip-path .7s var(--glisse) .12s,opacity .2s .12s}

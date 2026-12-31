@@ -13,7 +13,7 @@ function prendre() {
   rendu = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.toneMapping = THREE.NeutralToneMapping; rendu.setScissorTest(true);
 }
-function rendre() { for (const v of vues) v.prete = null; rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
+function rendre() { for (const v of vues) { v.prete = null; v.nette = false; } rendu.dispose(); rendu.forceContextLoss(); rendu = null; }
 
 async function preparer(v) {
   prendre(); const r = rendu; v.prete ??= (async () => { v.eclairer?.(r); await r.compileAsync(v.scene, v.camera); if (rendu !== r) return false; v.nette = true; return true; })();
