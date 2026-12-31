@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="avant-entree en-charge">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,15 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
+<!-- Le chargeur, avant tout le reste : les yeux de SEA (deux petits traits en lettres), le I, la feuille qui se déchire : scripts/chargeur.js -->
+<div class="chargeur" role="status" aria-label="Le site arrive">
+  <canvas class="chargeur__feuille" aria-hidden="true"></canvas>
+  <canvas class="chargeur__lettres" aria-hidden="true"></canvas>
+  <div class="chargeur__yeux" aria-hidden="true"><canvas class="chargeur__oeil"></canvas><canvas class="chargeur__oeil"></canvas></div>
+  <canvas class="chargeur__i" aria-hidden="true"></canvas>
+</div>
+<script src="scripts/glyphes.js"></script>
+<script src="scripts/chargeur.js"></script>
 
 <header class="barre">
   <a class="barre__nom" href="#debut">Charles Clément</a>
@@ -156,7 +165,6 @@
 <script src="scripts/boule.js"></script>
 <script src="scripts/page.js"></script>
 <script src="scripts/trace.js"></script>
-<script src="scripts/glyphes.js"></script>
 <script src="scripts/wokp.js"></script>
 <script src="scripts/lettres.js"></script>
 <script src="scripts/console/icones.js"></script>

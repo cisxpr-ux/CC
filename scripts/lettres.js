@@ -1,6 +1,7 @@
 // La matière de l'ouverture : celle de Cab Store (peinture, rubans) et celle de Try (ses vagues), écrites en lettres dans les quatre angles et au milieu, dans l'écran du Mac.
 // Une seule matière, trois états : au repos ; tombée dans l'écran, qui se remplit ; puis elle écrit CIS, comme OSC au démarrage (Cab Store, modules/etagere/eveil.js).
 //   const l = LETTRES(toile, satin, mac)   satin : <img> du nom ; mac() → { vitre: [quatre coins], x, y, l, h } en px
+//   l.la : la promesse tenue quand elle est prête ; l.naitre() : elle monte à l'écran, quand la feuille du chargeur cède
 //   l.peindre(entre, s)                    entre : 0, dans les angles ; 1, tout est dans l'écran. s : les secondes depuis l'entrée ; l.FIN : le menu est là
 // Planche de lettres et curseur : glyphes.js, copie de Cab Store.
 function LETTRES(toile, satin, mac) {
@@ -38,7 +39,7 @@ function LETTRES(toile, satin, mac) {
     }`, ['taille', 'boite', 'coin', 'doigt', 't', 'ne', 'entre', 'forme', 'eclat', 'satin', 'part', 'ppp', 'corps', 'grain', 'trait'], [['place', 2], ['uv', 2], ['nom', 2], ['sort', 4], ['qui', 4], ['encre', 3], ['encreNom', 3]]);
   if (!l) return null;
   const { g, u } = l, doigt = CabDoigt(() => toile.getBoundingClientRect()), borner = k => Math.min(1, Math.max(0, k)), doux = k => { const b = borner(k); return b * b * (3 - 2 * b); }, part = (s, a, b) => borner((s - a) / (b - a)), tirer = k => (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296;
-  let L = 0, H = 0, debut = 0, pret = false, vue = false, boucle = 0, entre = 0, s = 0, avant = 0, tour = 0;
+  let arrivee; const la = new Promise(ok => { arrivee = ok; }); let L = 0, H = 0, debut = 0, pret = false, vue = false, boucle = 0, entre = 0, s = 0, avant = 0, tour = 0;
   const lire = async n => { const i = new Image(); i.src = `images/lettres/${n}.webp`; await i.decode(); return i; }, images = Promise.all([...['gauche', 'droite', 'haut', 'mer'].map(lire), satin.decode()]);
   const carte = (w, h, poser) => { const m = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }); m.imageSmoothingQuality = 'high'; poser(m); return m.getImageData(0, 0, w, h).data; };
   // Une case de peinture sur papier blanc : sa distance au blanc dit la matière ; sa couleur se ravive pour le noir
@@ -77,10 +78,10 @@ function LETTRES(toile, satin, mac) {
     const milieu = { x: L / 2, y: H / 2, encre: [.4, .2, .8], pleine: 0 };
     l.charger(lettres.flatMap(e => { const o = e.nom ?? milieu; return [e.x, e.y, e.ecran.x / L, e.ecran.y / H, o.x, o.y, e.plein, e.hasard, 0, o.pleine, e.dedans, e.resteE, e.nom ? e.resteN : 0, 0, ...e.encre, ...o.encre]; }));
     g.uniform2f(u.taille, L, H); g.uniform4f(u.boite, x0, y0, w, h); g.uniform1f(u.ppp, ppp); g.uniform1f(u.corps, ch * 1.36); g.uniform1f(u.grain, gh * 1.36); g.uniform1f(u.trait, th * 1.3);
-    pret = true; debut ||= performance.now(); dessiner(performance.now()); reveiller();
+    pret = true; arrivee(); dessiner(performance.now()); reveiller();
   }
   function dessiner(t) {
-    if (!pret) return; const age = (t - debut) / 1000, eclat = -.3 + 1.8 * part(s, T.eclat, T.eclat + T.passe), defait = doux(part(s, T.defait, T.part + .1)), ou = n => `${((eclat - n) * 100).toFixed(1)}%`;
+    if (!pret) return; const age = debut ? (t - debut) / 1000 : 0, eclat = -.3 + 1.8 * part(s, T.eclat, T.eclat + T.passe), defait = doux(part(s, T.defait, T.part + .1)), ou = n => `${((eclat - n) * 100).toFixed(1)}%`;
     doigt.suivre(); g.uniform3f(u.doigt, doigt.x, doigt.y, entre > .5 ? 0 : doigt.k); g.uniform2fv(u.coin, mac().vitre.flat());
     for (const [n, v] of Object.entries({ t: calme ? 2.4 : age, ne: calme ? 1 : part(age, 0, 1.5), entre, forme: s / T.forme, eclat, satin: defait, part: part(s, T.part, T.fin) })) g.uniform1f(u[n], v);
     l.dessiner(); satin.style.maskImage = `linear-gradient(105deg,#000 ${ou(.1)},transparent ${ou(0)})`; satin.style.opacity = s ? 1 - defait : 0; satin.style.scale = 1 + .02 * Math.sin(Math.PI * part(s, T.eclat, T.defait));
@@ -88,5 +89,5 @@ function LETTRES(toile, satin, mac) {
   const battre = t => { boucle = 0; if (entre > 0 || t - avant > 31) { avant = t; dessiner(t); } reveiller(); };   // au repos, trente images par seconde ; en mouvement, toutes
   function reveiller() { if (!boucle && vue && !calme && !document.hidden && s < T.fin && pret) boucle = requestAnimationFrame(battre); }
   new ResizeObserver(tailler).observe(toile); new IntersectionObserver(([e]) => { vue = e.isIntersecting; reveiller(); }).observe(toile); document.addEventListener('visibilitychange', reveiller);
-  return { FIN: T.fin, PART: T.part, peindre(e, sec) { const change = e !== entre || sec !== s; entre = e; s = sec; toile.style.visibility = s >= T.fin ? 'hidden' : ''; if (calme && change) dessiner(performance.now()); reveiller(); } };
+  return { FIN: T.fin, PART: T.part, la, naitre() { debut ||= performance.now(); }, peindre(e, sec) { const change = e !== entre || sec !== s; entre = e; s = sec; toile.style.visibility = s >= T.fin ? 'hidden' : ''; if (calme && change) dessiner(performance.now()); reveiller(); } };
 }

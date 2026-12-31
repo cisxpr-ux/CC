@@ -38,7 +38,7 @@ async function monter() {
 }
 
 /* ---------- La boucle ---------- */
-let vu = 0, avant = 0, s = 0, visible = true, demande = 0; page.classList.add('avant-entree');
+let vu = 0, avant = 0, s = 0, visible = true, demande = 0;
 const haut = () => -section.getBoundingClientRect().top / innerHeight;
 function boucle(t) {
   demande = 0; if (!visible) return; const dt = Math.min((t - avant) / 1000 || 0, .05), y = haut(); avant = t; vu = calme || Math.abs(y - vu) > 3 ? y : vu + (y - vu) * (1 - Math.exp(-9 * dt));
@@ -54,4 +54,5 @@ const suivre = () => { demande ||= requestAnimationFrame(boucle); };
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) suivre(); else if (haut() > 1) { page.classList.remove('avant-entree'); dispatchEvent(new Event('entree')); } }).observe(section);
 // Toucher le Mac : on entre tout seul
 cadre.addEventListener('click', e => { if (e.target.closest('.osc') || haut() > .3) return; const de = scrollY, a = section.offsetTop + innerHeight * ENTRE * 1.03, t0 = performance.now(); if (calme) return scrollTo(0, a); let arret = false; addEventListener('wheel', () => { arret = true; }, { once: true, passive: true }); (function va(t) { const k = borner((t - t0) / 1900); if (arret) return; scrollTo(0, mi(de, a, doux(k))); if (k < 1) requestAnimationFrame(va); })(t0); });
-menu = CONSOLE(poste); poste.inert = true; monter().catch(e => console.warn('Ouverture', e)).then(() => { lettres = LETTRES($('.ouverture__lettres'), $('.ouverture__satin'), () => lieu); suivre(); });
+menu = CONSOLE(poste); poste.inert = true; monter().catch(e => console.warn('Ouverture', e)).then(() => { lettres = LETTRES($('.ouverture__lettres'), $('.ouverture__satin'), () => lieu); suivre(); return lettres?.la; }).finally(CHARGEUR.pret);
+CHARGEUR.ouvert.then(() => lettres?.naitre());

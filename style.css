@@ -40,6 +40,16 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 @media(max-width:760px){.barre{grid-template-columns:1fr auto;height:68px}.barre nav{display:none}.barre__nom{font-size:18px;line-height:46px;padding:0 14px;border-radius:15px}.barre .appel{padding:0 16px;font-size:15px}}
 
 /* ---------- L'ouverture ---------- */
+/* Le chargeur : la feuille anthracite, les yeux de SEA */
+.en-charge{overflow:hidden}
+.chargeur{--oeil:clamp(60px,5.4vw,80px);position:fixed;z-index:60;inset:0;display:grid;place-items:center;overflow:hidden;background:#1d1e22;touch-action:none}
+.chargeur.se-dechire{background:none}
+.chargeur>*{grid-area:1/1}
+.chargeur__feuille,.chargeur__lettres{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.se-dechire>.chargeur__feuille,.se-dechire>.chargeur__lettres{visibility:visible}
+.chargeur__yeux{display:flex;align-items:center;justify-content:center;gap:var(--oeil)}
+.chargeur__oeil{width:var(--oeil);height:calc(var(--oeil)*.32);opacity:0}
+.chargeur__i{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
 .avant-entree .barre{translate:0 -100%;visibility:hidden}
 .ouverture{position:relative;background:#08070d}
 .ouverture__cadre{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#08070d;cursor:pointer}

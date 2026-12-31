@@ -12,6 +12,7 @@ scripts/sites.js              chaque site sur son côté, figé sur son vrai loa
 scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot
 scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le choix en autocollants (images/choix/) et sa goutte d'eau
 scripts/page.js               la barre, les clips, l'agence, le message, les crédits
+scripts/chargeur.js           le chargeur : deux petits traits en lettres blanches, le I, la feuille qui se déchire sur le Mac ; la page attend dessous (classes en-charge et avant-entree, posées dans index.html) ;
 scripts/trace.js              SEA : le curseur à sa vraie taille, qui tourne avec sa route, et sa traînée en lettres ; une section qui porte data-etape et data-cote est sur sa route
 scripts/glyphes.js            la planche de lettres, copie du héros de Cab Store
 scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot, ordinateur) : on corrige là-bas
