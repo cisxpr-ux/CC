@@ -1,6 +1,6 @@
 """Prépare les volumes de la fiche Chez Nous depuis l'atelier du vrai site (SEA, outils/3DWEB/sites/chez-nous). python3 preparer.py <atelier>
 Les images vont dans images/projets/cheznous/ ; formes.json : le bord exact de chaque objet, relevé dans son image, autour de son milieu (1 = la moitié de sa largeur). On corrige l'image là-bas, puis on relance."""
-import json, os, sys
+import json, os, subprocess, sys, tempfile
 import cv2, numpy as np
 from PIL import Image
 A = sys.argv[1]; ICI = os.path.dirname(os.path.abspath(__file__)); OU = f"{ICI}/../../../images/projets/cheznous"; F = {}
@@ -30,7 +30,10 @@ v = np.asarray(Image.open(f"{A}/plaques/store.webp").convert("RGBA")).copy(); Im
 v = v[:134]; v[84:][v[84:, :, :3].min(2) > 150] = 0; Image.fromarray(v).save(f"{OU}/toile.webp", quality=90, method=6)
 # les pièces : le livreur, sa table, la montgolfière, la carte, les deux boutons
 for n, s, l in (("roule", "livreur/roule.webp", None), ("mange", "livreur/mange.webp", None), ("emporte", "livreur/emporte.webp", None), ("ballon", "scene/ballon.webp", None), ("tacos", "detoures/tacos-pose.webp", 520), ("menu", "objets/menu.webp", None)): garde(n, s, l, fin=.55)
-for n in ("commander", "panier"): garde(n, f"objets/bouton-{n}.webp", fin=0, pas=360)
+with tempfile.TemporaryDirectory() as t:
+    subprocess.run([sys.executable, "outils/enseignes.py", t], cwd=A, check=True)
+    for n in ("commander", "panier"): garde(n, os.path.relpath(f"{t}/{n}.webp", A), fin=0, pas=360)
+    Image.open(f"{t}/visiter.webp").save(f"{OU}/../../boutons/visiter-cheznous.webp", quality=92, method=6)
 Image.open(f"{A}/scene/turquie.webp").save(f"{OU}/nuit.webp", quality=82, method=6)
 # la broche : le milieu de son dessin, déroulé, ses bouts fondus l'un dans l'autre : il se répète trois fois autour d'elle, et son profil
 im = np.asarray(Image.open(f"{A}/planches/nuit-broche.png").convert("RGB"), np.float32); X0, Y0, MILIEU = 60, 170, 186
