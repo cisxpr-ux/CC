@@ -2,9 +2,9 @@
 // vu : le mot de bienvenue de cette maquette, écrit pour la famille du restaurant ; retenu comme lu, on arrive droit sur son loader
 // police : la vraie police du site, chargée dans style.css ; taille : ce qu'elle fait à côté de la nôtre
 const SITES = [
-  { id: 'hashtag', nom: 'Hashtag Bangers', dit: 'Un burger à Roubaix, dans son quartier.', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
-  { id: 'gusto', nom: 'Gusto Pizz’', dit: 'La pizza qui se compose devant toi.', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
-  { id: 'cheznous', nom: 'Chez Nous', dit: 'Un kebab dans une nuit de Cappadoce.', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
+  { id: 'hashtag', bord: 'cheddar', droits: true, nom: 'Hashtag Bangers', dit: 'Site web · Burgers à commander', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
+  { id: 'gusto', bord: 'papier', nom: 'Gusto Pizz’', dit: 'Site web · Pizzas à commander', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
+  { id: 'cheznous', bord: 'tomate', nom: 'Chez Nous', dit: 'Site web · Kebabs à commander', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
 ];
 // Les poupées WoKp en figurines de collection : même socle, même cadrage, chacune ses débris (images : ChatGPT, d'après les vraies poupées).
 // eclats : [image, gauche %, haut %, largeur en % de la hauteur, profondeur (1 : loin ; 3 : devant la fenêtre, floue)]
@@ -27,54 +27,51 @@ const OBJETS = [
 ];
 const FAMILLES = { tout: 'Tout', manger: 'Manger', boire: 'Boire', jouer: 'Jouer' };
 
-// garde : le clip reste derrière un flou et un cadenas ; le message est dans index.html (.respect)
+// garde : le clip reste derrière un flou et le cadenas de WoKp ; un titre, puis une phrase par ligne ; le cœur ouvre WhatsApp
+// WHATSAPP : le numéro de Charles, au format international, sans « + » ni espace ; vide, le cœur ouvre un e-mail déjà écrit
+const WHATSAPP = '';
 // Les clips : filmés image par image (README), pour ne jamais ramer chez le visiteur
 const APPLIS = [
-  { nom: 'Dinislam', dit: 'Une application avec le Coran intégré et plein de belles fonctionnalités.', film: 'coran', accent: '#4fd0b0', garde: 'Propriété à respecter' },
-  { nom: 'Le carnet', dit: 'Tes notes, sur du papier en 3D.', film: 'carnet', accent: '#f0a5b4' },
+  { nom: 'Dinislam', dit: 'Application · Le Coran, et plus', film: 'coran', accent: '#4fd0b0', garde: ['Contenu réservé', 'À la communauté musulmane.', 'Uniquement sur demande.', 'Touche le cœur, je te réponds.'] },
+  { nom: 'Le carnet', dit: 'Application · Tes notes en 3D', film: 'carnet', accent: '#f0a5b4' },
 ];
 
-// L'agence : trois offres, montrées par de vrais écrans. ecrans : [image, forme (large ou haute)]
-const OFFRES = [
-  { titre: 'Un site à ton image', dit: 'Tes couleurs, tes produits, ton quartier.', faits: ['Dessiné pour toi', 'Animé et en 3D', 'Parfait au téléphone'], fond: '#ff5fa8', encre: '#17181b', accent: '#17181b', ecrans: [['m-hashtag', 'haute'], ['m-gusto', 'haute'], ['m-cheznous', 'haute']] },
-  { titre: 'Ta commande, chez toi', dit: 'Le client commande sur ton site.', faits: ['Sur place', 'À emporter', 'Sur ton écran de cuisine'], fond: '#161d38', encre: '#fff', accent: '#ffc629', ecrans: [['commande', 'large'], ['m-commande', 'haute']] },
-  { titre: 'Ta carte, dans ta main', dit: 'Tu changes tout, tout seul.', faits: ['Un prix', 'Une photo', 'Un plat de plus'], fond: '#d3131f', encre: '#fff', accent: '#ffc62e', ecrans: [['pizzas', 'large'], ['m-carte', 'haute']] },
+// L'agence (agence.js) : ce que Clément fait, montré par ses vrais travaux, jamais par un dessin (Clément, 31/12/2026, 5 h 02). bande : la page, en hauteur, que le défilement fait passer ; film : un clip ; nom : ce qui est écrit sur la fenêtre
+const METIERS = [
+  { mot: 'Site web', dit: 'Ta vitrine, animée, à ton image.', nom: 'Hashtag Bangers', bande: 'images/ecrans/hashtag.webp', h: 2112, accent: '#ff3f96', ancre: 'offre-1' },
+  { mot: 'Boutique en ligne', dit: 'Ton stock, tes prix, la commande.', nom: 'Cab Store', bande: 'images/ecrans/cabstore.webp', h: 2735, accent: '#b7d36b', ancre: 'offre-2' },
+  { mot: 'Application', dit: 'Un outil à toi, partout avec toi.', nom: 'Le carnet', film: 'films/carnet.mp4', affiche: 'images/affiches/carnet.webp', accent: '#f0a5b4', ancre: 'offre-3' },
 ];
-const SAVOIR = [
-  ['burger-scandal', 'Direction artistique', 'Une par maison.'],
-  ['orangina', 'Vraie 3D', 'Ton produit, à tourner.'],
-  ['playstation-5', 'Boutiques', 'WordPress et WooCommerce.'],
-  ['iphone-15', 'Applications', 'Ordinateur et téléphone.'],
-];
-const ETAPES = [['On se parle', 'Ton commerce, tes envies.'], ['Tu vois ta maquette', 'Un vrai site, à essayer.'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.'], ['Il est en ligne', 'Et tu gardes la main.']];
-const ENVIES = ['Un site animé', 'De la 3D', 'Une commande en ligne', 'Une boutique', 'Une application'];
+// Comment ça se passe, sur le ticket : [ligne, détail, sticker]
+const ETAPES = [['On se parle', 'Ton commerce, tes envies.', 'parole'], ['Tu vois ta maquette', 'Un vrai site, à essayer.', 'design'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.', 'ressort'], ['Il est en ligne', 'Ordinateur et téléphone.', 'maison']];
+const ENVIES = [['Un site animé', 'animation'], ['De la 3D', '3d'], ['Une commande en ligne', 'panier'], ['Une boutique', 'paiement'], ['Une application', 'applis']];
 
 // La console, dans l'écran du Mac (console.js) : ce que Clément sait faire, un thème par case, sans jamais montrer une maquette ni nommer un client ; il parle au visiteur (31/12/2026, 4 h 19). Les réalisations sont dans la page.
 // dit : sa phrase, sous le thème ; photos : images/stickers/<id>.webp ; couleur : les rubans du fond ; vif : le cadre de l'écran ; barre : ce qu'il y a à y toucher ; la chose elle-même : console/ecrans.js, par l'id de la ligne
 const s_ = n => `images/stickers/${n}.webp`;
 const MENU = [
-  { id: 'design', nom: 'Design', dit: 'J’ai appris seul, sur mes propres projets.', photo: s_('design'), lignes: [
-    { id: 'police', nom: 'Les lettres', mot: 'Je les choisis', photo: s_('police'), couleur: '#c2246e', vif: '#ff8cc4', lien: '#offre-1', barre: 'Essaie une police' },
-    { id: 'couleur', nom: 'Les couleurs', mot: 'Je les accorde', photo: s_('couleur'), couleur: '#c2246e', vif: '#ff8cc4', lien: '#offre-1', barre: 'Essaie une couleur' },
+  { id: 'design', nom: 'Design', dit: ['J’ai appris seul.', 'Je dessine tout.'], photo: s_('design'), lignes: [
+    { id: 'police', nom: 'Les lettres', mot: 'Je les choisis', photo: s_('police'), couleur: '#c2246e', vif: '#ff8cc4', barre: 'Essaie une police' },
+    { id: 'couleur', nom: 'Les couleurs', mot: 'Je les accorde', photo: s_('couleur'), couleur: '#c2246e', vif: '#ff8cc4', barre: 'Essaie une couleur' },
   ] },
-  { id: 'animation', nom: 'Animation', dit: 'Je règle chaque mouvement à la main.', photo: s_('animation'), lignes: [
-    { id: 'ressort', nom: 'Le mouvement', mot: 'Je le règle', photo: s_('ressort'), couleur: '#5b46d6', vif: '#b3a6ff', lien: '#wokp', barre: 'Touche l’écran' },
-    { id: 'film', nom: 'Les films', mot: 'Image par image', photo: s_('film'), couleur: '#5b46d6', vif: '#b3a6ff', lien: '#wokp', barre: 'Glisse sur le film' },
+  { id: 'animation', nom: 'Animation', dit: ['Je règle tout', 'à la main.'], photo: s_('animation'), lignes: [
+    { id: 'ressort', nom: 'Le mouvement', mot: 'Je le règle', photo: s_('ressort'), couleur: '#5b46d6', vif: '#b3a6ff', barre: 'Touche l’écran' },
+    { id: 'burger', nom: 'Le burger', mot: 'Étage par étage', photo: s_('objet'), couleur: '#5b46d6', vif: '#b3a6ff', barre: 'Touche le burger' },
   ] },
-  { id: '3d', nom: '3D', dit: 'Je fais tourner un produit dans la page.', photo: s_('3d'), lignes: [
-    { id: 'objet', nom: 'Les objets', mot: 'Je les modèle', photo: s_('objet'), couleur: '#b9500f', vif: '#ffb14a', lien: '#boule', barre: 'Fais-la tourner' },
-    { id: 'jeu', nom: 'Les jeux', mot: 'J’en glisse un', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', lien: '#boule', barre: 'Attrape-les' },
+  { id: '3d', nom: '3D', dit: ['Ton produit', 'sort de l’écran.'], photo: s_('3d'), lignes: [
+    { id: 'boissons', nom: 'Les canettes', mot: 'De vrais objets', photo: s_('canette'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Touche une canette' },
+    { id: 'jeu', nom: 'Les jeux', mot: 'J’en glisse un', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Attrape-les' },
   ] },
-  { id: 'commande', nom: 'Commande', dit: 'Ton client commande, sans t’appeler.', photo: s_('commande'), lignes: [
-    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', lien: '#offre-2', barre: 'Ajoute un plat' },
-    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', lien: '#offre-2', barre: 'Va jusqu’au bout' },
+  { id: 'commande', nom: 'Commande', dit: ['Ton client commande', 'sans t’appeler.'], photo: s_('commande'), lignes: [
+    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Ajoute un plat' },
+    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Va jusqu’au bout' },
   ] },
-  { id: 'applis', nom: 'Applis', dit: 'Je code des outils, et je m’en sers.', photo: s_('applis'), lignes: [
-    { id: 'carnet', nom: 'Les outils', mot: 'Je les code', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', lien: '#applis', barre: 'Coche une ligne' },
-    { id: 'maison', nom: 'Partout', mot: 'Ordi et téléphone', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', lien: '#applis', barre: 'Coche d’un côté' },
+  { id: 'applis', nom: 'Applis', dit: ['Je code des outils', 'et je m’en sers.'], photo: s_('applis'), lignes: [
+    { id: 'carnet', nom: 'Les outils', mot: 'Je les code', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Coche une ligne' },
+    { id: 'maison', nom: 'Partout', mot: 'Ordi et téléphone', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Coche d’un côté' },
   ] },
-  { id: 'ia', nom: 'IA', dit: 'Je travaille avec elle, tous les jours.', photo: s_('ia'), lignes: [
-    { id: 'parole', nom: 'Elle répond', mot: 'Je lui apprends', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', lien: '#parler', barre: 'Pose une question' },
-    { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', lien: '#parler', barre: 'Choisis un métier' },
+  { id: 'ia', nom: 'SEA', dit: ['SEA travaille', 'avec moi.'], photo: s_('ia'), lignes: [
+    { id: 'parole', nom: 'Elle répond', mot: 'Je lui apprends', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Pose une question' },
+    { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Choisis un métier' },
   ] },
 ];

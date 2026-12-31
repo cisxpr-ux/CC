@@ -5,7 +5,7 @@
 // Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle se ferme et se défait sur place en lettres de sa couleur).
 // Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur tous les écrans.
 {
-  document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false"><span class="vignette"><img src="images/choix/${cle}.webp" alt="" width="360" height="260" draggable="false"><img src="images/choix/${cle}-pris.webp" alt="" width="360" height="260" draggable="false"></span>${nom}</button>`).join('') + '<div class="eau" aria-hidden="true"><i></i><i></i><i></i></div>';
+  document.querySelector('.boule [data-pour=choix]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false" aria-label="${nom}"><span class="vignette"><img src="images/choix/${cle}.webp" alt="" width="360" height="260" draggable="false"><img src="images/choix/${cle}-pris.webp" alt="" width="360" height="260" draggable="false"></span></button>`).join('') + '<canvas class="goutte" aria-hidden="true"></canvas>';
   document.querySelector('.boule .cache').innerHTML = OBJETS.map((o, i) => `<li><button type="button" data-objet="${i}">${o.nom}</button></li>`).join('');
   const zone = document.querySelector('.boule'), toile = zone.querySelector('.sphere__toile'), g = toile.getContext('2d'), barre = zone.querySelector('.sphere__barre'), fiche = zone.querySelector('.sphere__fiche');
   const objets = OBJETS, boite = { ouvert: 'images/objets/coffret-ouvert.webp', couvercle: 'images/objets/couvercle.webp', ferme: 'images/objets/coffret-nu.webp' }, CALME = matchMedia('(prefers-reduced-motion: reduce)').matches, GRILLE = n => ({ x: (n > 40 ? 21 : n > 24 ? 23 : 31) * Math.PI / 180, y: (n > 40 ? 17.5 : 24) * Math.PI / 180, rangs: n > 40 ? 3 : 1 }), BORD = 80 * Math.PI / 180;
@@ -28,14 +28,14 @@
   const L = { l: 0, h: 0, dpr: 1 }, centre = { x: 0, y: 0, vx: 0, vy: 0 }, main = { tient: false, bouge: 0 };
   let choix = 'tout', liste = objets.map((_, i) => i), ancienne = null, rangs = 3, souffle = 1, proche = 0, versProche = 0, pris = null, devant = 0, range = -1, dedans = 0, visible = false, image = 0, avant = 0, glisse = null;
   let PAS = GRILLE(objets.length); const objetDe = (c, r, l = liste) => l[reste(c + r * Math.max(1, Math.floor(l.length / (2 * GRILLE(l.length).rangs + 1))), l.length)];   // chaque rangée part d'un autre objet
-  const etat = () => { zone.classList.toggle('est-boule', versProche === 0 && !pris); zone.classList.toggle('est-mur', versProche === 1); zone.classList.toggle('est-objet', !!pris); mesurerBarre(); };
-  const mesurerBarre = () => { const vue = [...barre.children].find(d => d.dataset.pour === (pris ? 'objet' : versProche ? 'mur' : 'boule')); barre.style.setProperty('--large', `${Math.ceil(vue.scrollWidth) + 2}px`); };
+  const etat = () => { zone.classList.toggle('est-boule', versProche === 0 && !pris); zone.classList.toggle('est-mur', versProche === 1); zone.classList.toggle('est-objet', !!pris); zone.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.mode === 'mur') === !!versProche)); mesurerBarre(); };
+  const mesurerBarre = () => { const vue = [...barre.children].find(d => d.dataset.pour === (pris ? 'objet' : 'choix')); barre.style.setProperty('--large', `${Math.ceil(vue.scrollWidth) + 2}px`); };
 
   function tailler() {
     L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
     const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .275), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
     zone.style.setProperty('--pris', `${L.pris}px`);
-    const titre = zone.querySelector('h2'); L.haut = titre.offsetTop + titre.offsetHeight + 10; L.bas = L.h - Math.max(22, Math.min(46, L.h * .05)) - 64 - 14; L.mur = Math.min((L.bas - L.haut) / 3, L.l * .36); L.milieu = (L.haut + L.bas) / 2;   // le mur tient entre le titre et le bouton : trois rangées entières
+    const titre = zone.querySelector('h2'); L.haut = titre.offsetTop + titre.offsetHeight + 10; L.bas = L.h - (L.l < 760 ? 104 : 124) - Math.max(14, Math.min(30, L.h * .03)) - 8; L.mur = Math.min((L.bas - L.haut) / 3, L.l * .36); L.milieu = (L.haut + L.bas) / 2;   // le mur tient entre le titre et le bouton : trois rangées entières
     decor = null; mesurerBarre(); mouiller(true); dessiner();
   }
 
@@ -136,15 +136,12 @@
   }
   function reveiller() { if (!visible) return; if (CALME) { proche = versProche; devant = pris && !pris.part ? 1 : 0; if (pris?.part) { pris = null; etat(); } souffle = 2; ancienne = null; if (glisse) { centre.x = glisse.x; centre.y = glisse.y; glisse = null; } if (range >= 0) { range = -1; zone.classList.remove('est-rangement'); } dessiner(); } else if (!image) { avant = performance.now(); image = requestAnimationFrame(tourner); } }
 
-  // --- L'eau : sous le choix, une goutte. On change : elle s'étire, laisse deux gouttes qui la rattrapent, éclabousse en arrivant (le filtre #eau les fond ensemble) ---
-  const eau = barre.querySelector('.eau'), gouttes = [...eau.children].map((e, i) => ({ e, x: 0, v: 0, raide: [230, 120, 74][i], frein: [19, 15, 12][i] })); let vise = 0, coule = 0, avantEau = 0;
+  // --- L'eau : sous le choix, une goutte (goutte.js) ; l'autocollant choisi flotte dessus ---
+  const eau = GOUTTE(barre.querySelector('.goutte'), (y, a) => { const v = barre.querySelector('[aria-pressed=true] .vignette'); v?.style.setProperty('--flotte', `${y.toFixed(2)}px`); v?.style.setProperty('--roule', `${a.toFixed(2)}deg`); });
   function mouiller(net) {
-    const b = barre.querySelector('[data-filtre][aria-pressed=true]'); if (!b?.offsetWidth) return; const x = b.offsetLeft + b.offsetWidth / 2, sens = Math.sign(x - vise), bouge = Math.abs(x - vise) > 4; vise = x; eau.style.setProperty('--goutte', `${Math.min(b.offsetWidth * .96, 150)}px`);
-    if (net || CALME) { gouttes.forEach(o => { o.x = vise; o.v = 0; }); poserEau(); return; } if (!coule) { avantEau = performance.now(); coule = requestAnimationFrame(couler); }
-    if (bouge) setTimeout(() => { for (let i = 0; i < 9; i++) { const d = document.createElement('b'), a = (i / 8 - .5) * 2.5, h = 26 + (i * 37 % 42), l = Math.sin(a) * (54 + i * 13 % 40) + sens * 22, t = 7 + i * 5 % 11; d.style.cssText = `left:${x}px;width:${t}px;height:${t}px`; eau.append(d); d.animate([{ transform: 'translate(-50%,-50%) scale(1.3)' }, { transform: `translate(calc(-50% + ${l * .6}px),${-h - 40}px) scale(1)`, offset: .42, easing: 'cubic-bezier(.4,0,.9,.5)' }, { transform: `translate(calc(-50% + ${l}px),${24}px) scale(.2)` }], { duration: 620 + i * 26, easing: 'cubic-bezier(.1,.7,.4,1)' }).finished.then(() => d.remove()); } }, 210);
+    const b = barre.querySelector('[data-filtre][aria-pressed=true]'), c = barre.querySelector('.goutte'); if (!b?.offsetWidth) return; if (net) eau.tailler(c.offsetWidth, c.offsetHeight, Math.min(b.offsetHeight * .43, b.offsetWidth * .4)); barre.querySelectorAll('[aria-pressed=false] .vignette').forEach(v => v.removeAttribute('style'));
+    eau.aller(b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2 - c.offsetTop, net);
   }
-  const poserEau = () => gouttes.forEach(({ e, x, v }, i) => { const s = Math.min(.42, Math.abs(v) / 2600); e.style.transform = `translate(${x}px,-50%) translateX(-50%) scale(${(1 + s) * [1, .62, .36][i]},${(1 - s * .62) * [1, .62, .36][i]})`; });
-  function couler(t) { const dt = Math.min((t - avantEau) / 1000, .034); avantEau = t; let vit = false; for (const o of gouttes) { for (let i = 0; i < 4; i++) { o.v += ((vise - o.x) * o.raide - o.v * o.frein) * dt / 4; o.x += o.v * dt / 4; } if (Math.abs(vise - o.x) > .3 || Math.abs(o.v) > 4) vit = true; } poserEau(); coule = vit ? requestAnimationFrame(couler) : 0; }
 
   // --- Les gestes ---
   function filtrer(cle) {
@@ -175,7 +172,7 @@
   toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
   zone.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.filtre) filtrer(b.dataset.filtre); else if (b.dataset.fait) ({ approcher, reculer, ranger })[b.dataset.fait](); else if (b.matches('.sphere__fermer')) poserObjet();
+    if (b.dataset.filtre) filtrer(b.dataset.filtre); else if (b.dataset.mode) { if (b.dataset.mode === 'mur') { if (!versProche) approcher(); } else if (versProche) reculer(); } else if (b.dataset.fait) ranger(); else if (b.matches('.sphere__fermer')) poserObjet();
     else if (b.dataset.objet) { const o = +b.dataset.objet; if (!liste.includes(o)) filtrer('tout'); const r = Math.round(centre.y); let c = Math.round(centre.x); while (objetDe(c, r) !== o) c++; prendre({ c, r, o }); }   // au clavier, la liste des noms mène au même objet
   });
   addEventListener('keydown', ev => {

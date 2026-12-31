@@ -5,30 +5,33 @@ Le portfolio de Charles Clément. En ligne : https://cisxpr-ux.github.io/CC/. @S
 ```
 index.html · style.css        la page
 scripts/donnees.js            tout ce qu'on montre : sites, figurines, objets, clips, offres, menu. Un de plus = une ligne ici
-scripts/ouverture.js          le chemin de l'entrée, de 0 à 1 : le Mac, le play, la matière qui le remplit, CIS, puis on entre dans l'écran où la console est déjà
+scripts/ouverture.js          le chemin de l'entrée, de 0 à 1, mené par le temps : le play seul fait entrer, défiler passe devant ; dedans la page est verrouillée, on sort par EXIT, Échap ou le compteur plein
 scripts/bureau.js             l'écran du Mac : le play de Hashtag, les yeux de SEA qui descendent de l'îlot et clignent ; la projection sur la vitre
 scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles et l'écran ; elle remplit le play et les yeux, puis écrit CIS
 scripts/console.js            la console dans l'écran : six thèmes, ce que Clément sait faire, sans maquette ni nom de client ; toucher un écran allume sa case ; ses textes : MENU, dans donnees.js ;
-                              console/ecrans.js : les écrans à toucher, à droite du texte ; images/stickers/<id>.webp : un sticker par thème et par ligne ;
+                              console/ecrans.js : les écrans à toucher, à droite du texte, tous montés d'avance (celui qu'on voit porte « est-la ») ; console/pieces.js : les vraies canettes (boissons/) et le burger en étages ; images/stickers/<id>.webp : un sticker par thème et par ligne ;
                               les autres pièces de console/ sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
 scripts/sites.js              chaque site sur son côté, figé sur son vrai loader ; on clique, le loader part et on est dans le site, à l'échelle 1
-scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot
-scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le choix en autocollants (images/choix/) et sa goutte d'eau ; la boîte se ferme pleine, puis se défait en lettres beiges, sur place
-scripts/page.js               la barre, les clips, l'agence, le message, les crédits
+scripts/bordures.js           une matière entre deux sections (.lisiere, images/bordures/) : cheddar et papier de Hashtag, tomate et croûte de Gusto, crème de Chez Nous, carton de WoKp, carnet, lettres de SEA ; les images se raccordent
+images/boutons/               les boutons « Visiter », pris chez eux : fourchette (Hashtag), pelle (Gusto), étiquette et mot en viande (Chez Nous, outils/etiquette.py de SEA)
+scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot, jusqu'à son pied (bande de chantier, calque, tampon « Charles Clément ») ; les pochons de sa boutique choisissent la statue ; images/wokp/ : pochons, béton et cadenas, repris du vrai site
+scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le mode se choisit dans le titre ; les familles, en autocollants sans texte (images/choix/), sur une vraie goutte d'eau (scripts/goutte.js) ; la boîte se ferme pleine, puis se défait en lettres beiges, sur place
+scripts/page.js               la barre, les clips, le message, les crédits
+scripts/agence.js             « Ton commerce, en grand » : trois mots géants (site web, boutique en ligne, application) et, à droite, le vrai travail qui défile dans sa fenêtre (METIERS, donnees.js ; images/ecrans/), jamais un dessin ; puis le ticket, comment ça se passe ; ses textes : ACTES, COMMERCES, ETAPES dans donnees.js
 scripts/chargeur.js           le chargeur : deux petits traits en lettres blanches, une faille, le fond qui se consume en lettres ; le Mac s'ouvre dessous ; la page attend dessous (classes en-charge et avant-entree, posées dans index.html) ;
-scripts/trace.js              SEA : le curseur à sa vraie taille, qui tourne avec sa route, et sa traînée en lettres ; une section qui porte data-etape et data-cote est sur sa route
+scripts/trace.js              SEA : le curseur à sa vraie taille, sans son nom, et un serpent de lettres qui ne se touchent jamais ; une section qui porte data-etape et data-cote est sur sa route
 scripts/glyphes.js            la planche de lettres, copie du héros de Cab Store
 scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot, ordinateur) : on corrige là-bas
 films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip » ; toujours à 60 images par seconde, sinon Chrome ralentit toute la page à 30 ; celui du Coran est flouté dans le fichier
 images/loaders/               la première image du loader de chaque site, ordinateur et téléphone : à refaire si le loader change
 images/ecrans/                vrais écrans de nos sites et de « Ma carte » ; WoKp y est sans texte
-polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous
+polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous, Ultra (WoKp)
 ```
 
 - **Essayer** : `python3 -m http.server` dans ce dossier, puis ouvrir l'adresse. Il faut un serveur (modules, films).
 - **Les sites montrés** : Hashtag Bangers, Gusto Pizz', Chez Nous, et WoKp par ses figurines. Ce sont des maquettes : les Crédits le disent.
 - **Visiter** agrandit la fenêtre du vrai site sans le recharger ; si le navigateur l'interdit, un nouvel onglet.
-- **Dinislam est gardé** : flou, cadenas, et un mot qui demande le respect (Clément, 31/12/2026, 3 h 13). On ne l'ouvre que sur demande.
+- **Dinislam est gardé** : flou, le cadenas de WoKp, « contenu réservé à la communauté musulmane, uniquement sur demande » (Clément, 31/12/2026, 4 h 36). Le cœur ouvre WhatsApp avec un message prêt : mettre son numéro dans `WHATSAPP`, donnees.js ; vide, il ouvre un e-mail déjà écrit.
 - **WoKp ne se dévoile pas** : châssis seul, aucun texte, aucun lien vers la maquette (Clément, 31/12/2026, 2 h 43).
 - **Une figurine de plus** : une image par ChatGPT (Codex du Mac, fiche `figurine-purple`), d'après la vraie poupée, avec le même socle et le même cadrage ; puis une planche de six débris. Les bords se nettoient avant (un alpha net, la couleur du dedans).
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).

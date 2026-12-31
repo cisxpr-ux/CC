@@ -1,5 +1,5 @@
 // Les écrans de la console : une petite chose à toucher par thème, vivante, dans le shell de la page (.fenetre et .echelle, style.css), penché, à la couleur du thème. Jamais une maquette de client.
-//   const e = ECRANS(ligne, gagner)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on ne le voit pas ; gagner() : le visiteur y a touché, son thème s'allume
+//   const e = ECRANS(ligne, gagner)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on ne le voit pas ; e.preparer?.() : charger d'avance ce qui est lourd ; gagner() : le visiteur y a touché, son thème s'allume
 // Les deux lignes d'un thème partagent leur état : ce qu'on met au panier se paie à la ligne d'après. Une mesure, l'em, suit la largeur du shell : couché à l'ordinateur, debout au téléphone.
 const ECRANS = (() => {
   const sticker = n => `images/stickers/${n}.webp`, image = s => `<img src="${s}" alt="" draggable="false">`, objet = n => image(`images/objets/${n}.webp`), euro = v => `${v.toFixed(2).replace('.', ',')} €`, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,7 +23,7 @@ const ECRANS = (() => {
     e.addEventListener('click', ev => { const b = ev.target.closest('button'); affiche[par] = b ? +b.dataset.n : (affiche[par] + 1) % 5; prendre(e, e.querySelector(`[data-n="${affiche[par]}"]`)); poser(); if (!calme) e.querySelector('strong').animate([{ scale: .82, rotate: '-3deg' }, { scale: 1.06, rotate: '1deg', offset: .55 }, { scale: 1, rotate: '0deg' }], { duration: 420, easing: 'ease-out' }); gagner(); }); prendre(e, e.querySelector(`[data-n="${affiche[par]}"]`)); return rien;
   };
 
-  /* ---------- Animation : un ressort qu'on lance, un film qu'on tourne ---------- */
+  /* ---------- Animation : un ressort qu'on lance ; le burger qui s'ouvre est dans pieces.js ---------- */
   const TEINTES = ['#8f6bff', '#c45cf6', '#ff5ca8', '#ff8a4c', '#ffc93c', '#36d3d6'];
   const ressort = (e, gagner) => {
     e.innerHTML = `<canvas></canvas>${choix(['Souple', 'Vif', 'Sec'])}<p class="dmo__data"><small>Raideur</small><b></b></p>`; const R = [[70, 5], [190, 11], [420, 38]], dit = e.querySelector('b'), im = photo(sticker('ressort')); let r = 0, but = { x: .5, y: .42 }, seul = 0; const b = { x: .5, y: .42, vx: 0, vy: 0 }, file = [];
@@ -37,30 +37,8 @@ const ECRANS = (() => {
       g.save(); g.translate(b.x * l, b.y * h); g.rotate(a); g.scale(1 + s, 1 - s); g.rotate(-a); if (im.naturalWidth) g.drawImage(im, -d / 2, -d / 2, d, d); g.restore();
     });
   };
-  const film = (e, gagner) => {
-    const N = 12, ou = i => { const u = i / (N - 1); return [.1 + .8 * u, .64 - .46 * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < .625 ? 1 : 0) - .2 * Math.sin(Math.PI * Math.max(0, (u - .625) / .375))]; }; e.innerHTML = `<canvas></canvas><div class="flm">${Array.from({ length: N }, () => '<i></i>').join('')}</div><p class="dmo__data"><small>Image</small><b></b></p>`; const im = photo(sticker('film')), cases = [...e.querySelectorAll('.flm i')], dit = e.querySelector('b'); let f = 0, tenu = 0, lue = -1;
-    const z = toile(e, (x, _, genre) => { if (genre === 'passe') return; f = Math.max(0, Math.min(N - 1, (x - .1) / .8 * (N - 1))); tenu = 1.4; gagner(); });
-    return boucle(dt => {
-      if (z.tenu) tenu = 1.4; else if (tenu > 0) tenu -= dt; else f = (f + dt * 9) % N; const n = Math.min(N - 1, Math.floor(f + (tenu > 0 ? .5 : 0))); if (n === lue && !z.neuf) return; z.neuf = false; lue = n; dit.textContent = `${n + 1} / ${N}`; cases.forEach((c, i) => c.classList.toggle('est-ici', i === n));
-      const { g, l, h, em } = z, d = em * 6.6; g.clearRect(0, 0, l, h); if (!im.naturalWidth) { lue = -1; return; } for (let i = 0; i < N; i++) { if (i === n) continue; const [x, y] = ou(i); g.globalAlpha = .13; g.drawImage(im, x * l - d / 2, y * h - d / 2, d, d); } g.globalAlpha = 1; const [x, y] = ou(n), sol = y > .6; g.save(); g.translate(x * l, y * h); g.rotate((n / N - .4) * .7); g.scale(sol ? 1.18 : .97, sol ? .82 : 1.05); g.drawImage(im, -d / 2, -d / 2, d, d); g.restore();
-    });
-  };
 
-  /* ---------- 3D : une canette qu'on tourne, un jeu qu'on joue ---------- */
-  const canette = (e, gagner) => {
-    e.innerHTML = '<canvas></canvas><p class="dmo__data"><small>Angle</small><b></b></p>'; const W = 1200, H = 620, t = Object.assign(document.createElement('canvas'), { width: W, height: H }), p = t.getContext('2d'), dit = e.querySelector('b');
-    const f = p.createLinearGradient(0, 0, 0, H); f.addColorStop(0, '#ff5ca8'); f.addColorStop(.55, '#ff8a4c'); f.addColorStop(1, '#ffc93c'); p.fillStyle = f; p.fillRect(0, 0, W, H);
-    p.fillStyle = '#5a2ee0'; for (let k = 0; k < 2; k++) { p.beginPath(); p.moveTo(k * 600, H); for (let x = 0; x <= 600; x += 10) p.lineTo(k * 600 + x, 440 + 42 * Math.sin(x / 600 * Math.PI * 4)); p.lineTo(k * 600 + 600, H); p.fill(); }
-    const ecrire = () => { p.fillStyle = '#fff'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.font = '900 210px Anybody,Impact,sans-serif'; p.fillText('CIS', 300, 270); p.fillText('CIS', 900, 270); p.font = '800 40px ui-monospace,Menlo,monospace'; for (let i = 0; i < 40; i++) p.fillText('SEA#8B3C'[i % 8], 15 + i * 30, 555); }; document.fonts.load('900 210px Anybody').then(ecrire, ecrire); let a = .4, v = .7, x0 = 0;
-    const z = toile(e, (x, _, genre) => { if (genre === 'passe') return; if (genre === 'tire') { v = (x - x0) * 60 * 4; a += (x - x0) * 4; } x0 = x; gagner(); });
-    return boucle(dt => {
-      if (!z.tenu) { a += v * dt; v += (.7 - v) * (1 - Math.exp(-1.6 * dt)); } dit.textContent = `${Math.round(((a * 57.296) % 360 + 360) % 360)}°`;
-      const { g, l, h } = z, R = Math.min(l * .3, h * .24), haut = R * 3.3, x = l / 2, y = h * .5 - haut / 2, m = R * .2, N = 84; g.clearRect(0, 0, l, h); g.fillStyle = '#9ea3ad'; g.beginPath(); g.ellipse(x, y + haut + m * .3, R * .9, m, 0, 0, 7); g.fill();
-      for (let i = 0; i < N; i++) { const u0 = i / N * 2 - 1, u1 = (i + 1) / N * 2 - 1, t0 = Math.asin(u0), t1 = Math.asin(Math.min(1, u1)), s = ((a + t0) / 6.2832 % 1 + 1) % 1 * W, w = Math.max(1, (t1 - t0) / 6.2832 * W), c = Math.sqrt(1 - ((u0 + u1) / 2) ** 2) * m, X = x + u0 * R, L = R * 2 / N + .7; g.drawImage(t, Math.min(s, W - w), 0, w, H, X, y + c, L, haut); }
-      const o = g.createLinearGradient(x - R, 0, x + R, 0); for (const [p, v] of [[0, '20 6 30/.55'], [.2, '20 6 30/.05'], [.24, '255 255 255/.05'], [.33, '255 255 255/.45'], [.43, '255 255 255/.05'], [.62, '20 6 30/0'], [1, '20 6 30/.6']]) o.addColorStop(p, `rgb(${v})`); g.fillStyle = o; g.beginPath(); g.ellipse(x, y, R, m, 0, Math.PI, 0, true); g.lineTo(x + R, y + haut); g.ellipse(x, y + haut, R, m, 0, 0, Math.PI); g.closePath(); g.fill();
-      const d = g.createLinearGradient(x - R, 0, x + R, 0); d.addColorStop(0, '#8d929c'); d.addColorStop(.35, '#f5f6f8'); d.addColorStop(1, '#7d828c'); g.fillStyle = d; g.beginPath(); g.ellipse(x, y, R, m, 0, 0, 7); g.fill(); g.fillStyle = '#b9bdc6'; g.beginPath(); g.ellipse(x, y + m * .06, R * .86, m * .8, 0, 0, 7); g.fill(); g.fillStyle = '#5b5f68'; g.beginPath(); g.ellipse(x, y + m * .4, R * .24, m * .24, 0, 0, 7); g.fill(); g.fillStyle = '#eceef2'; g.beginPath(); g.ellipse(x, y - m * .1, R * .2, m * .26, 0, 0, 7); g.fill();
-    });
-  };
+  /* ---------- 3D : un jeu qu'on joue ; les vraies canettes sont dans pieces.js ---------- */
   const jeu = (e, gagner) => {
     e.innerHTML = '<canvas></canvas><p class="dmo__data"><small>Attrapés</small><b>0</b></p>'; const IMS = ['tacos', 'burger-cheezy', 'cornet-frites', 'pizza-reine', 'baklava'].map(n => photo(`images/objets/${n}.webp`)), sac = photo(sticker('jeu')), dit = e.querySelector('b'), pluie = []; let x = .5, but = .5, score = 0, prochain = 0, saut = 0, seul = true, n = 0;
     const z = toile(e, nx => { but = Math.max(.1, Math.min(.9, nx)); seul = false; });
@@ -89,7 +67,7 @@ const ECRANS = (() => {
   const ligneDe = ([mot], i) => `<button type="button" data-n="${i}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7"/></svg></i><span>${mot}</span></button>`;
   const notes = deux => (e, gagner) => { e.innerHTML = deux ? `<div class="duo"><div class="duo__un"><small>Ordinateur</small>${NOTES.map(ligneDe).join('')}</div><div class="duo__un"><small>Téléphone</small>${NOTES.map(ligneDe).join('')}</div></div>` : `<div class="lst">${NOTES.map(ligneDe).join('')}</div>`; listes.push(e); noter(); e.addEventListener('click', ev => { const b = ev.target.closest('[data-n]'); if (!b) return; NOTES[b.dataset.n][1] = !NOTES[b.dataset.n][1]; noter(); gagner(); }); return rien; };
 
-  /* ---------- IA : elle répond, elle fabrique ---------- */
+  /* ---------- SEA : elle répond, elle fabrique ---------- */
   const REPONSES = [['Tu es ouvert ?', 'Oui, jusqu’à 22 h.'], ['C’est piquant ?', 'Non, sauf si tu veux.'], ['Je viens à 8 ?', 'Parfait, table pour 8.']];
   const parole = (e, gagner) => {
     e.innerHTML = `<div class="ia"><div class="ia__yeux" aria-hidden="true"><i></i><i></i></div><p class="ia__dit" aria-live="polite">Demande-moi.</p>${choix(REPONSES.map(r => r[0]), -1)}</div>`; const dit = e.querySelector('.ia__dit'), yeux = e.querySelector('.ia__yeux'); let n = 0;
@@ -101,9 +79,9 @@ const ECRANS = (() => {
     e.querySelector('.dmo__choix').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; ici = +b.dataset.n; prendre(e, b); faire(); gagner(); }; return { montrer: faire, cacher() {} };
   };
 
-  const DEMOS = { police: design('p'), couleur: design('c'), ressort, film, objet: canette, jeu, panier: panierDe, paiement: payer, carnet: notes(false), maison: notes(true), parole, magie };
+  const DEMOS = { police: design('p'), couleur: design('c'), ressort, burger: PIECES.burger, boissons: PIECES.boissons, jeu, panier: panierDe, paiement: payer, carnet: notes(false), maison: notes(true), parole, magie };
   return (ligne, gagner) => {
     const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${ligne.barre}</span></div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;
-    const vie = DEMOS[ligne.id](boite.querySelector('.osc__data'), gagner); return { boite, montrer: vie.montrer, cacher: vie.cacher };
+    const vie = DEMOS[ligne.id](boite.querySelector('.osc__data'), gagner); return { boite, montrer: vie.montrer, cacher: vie.cacher, preparer: vie.preparer };
   };
 })();

@@ -8,9 +8,9 @@ function BUREAU(boite, lancer) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = matchMedia('(hover: none)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   boite.style.width = `${L}px`; boite.style.height = `${H}px`;
   /* Le play, puis les yeux au-dessus : deux gélules debout. Sur téléphone, l'écran est petit : tout y est plus grand */
-  const gros = innerWidth < innerHeight ? 1.3 : 1, COTE = 226 * gros, P = [L / 2, H * (gros > 1 ? .7 : .63)], OEIL = { l: 50 * gros, h: 96 * gros, x: 66 * gros, y: P[1] - COTE * .5 - 66 * gros }, ILOT = { y: 21, e: .24 / gros }; play.style.cssText = `left:${P[0] - COTE / 2}px;top:${P[1] - COTE / 2}px;width:${COTE}px;height:${COTE}px`;
+  const gros = innerWidth < innerHeight ? 1.3 : 1, COTE = 138 * gros, P = [L / 2, H * .58], OEIL = { l: 38 * gros, h: 72 * gros, x: 48 * gros, y: P[1] - COTE * .5 - 50 * gros }, ILOT = { y: 21, e: .24 / gros }; play.style.cssText = `left:${P[0] - COTE / 2}px;top:${P[1] - COTE / 2}px;width:${COTE}px;height:${COTE}px`;
   const net = Math.min(devicePixelRatio, 2); toile.width = L * net; toile.height = H * net; g.scale(net, net); g.textAlign = 'center'; g.textBaseline = 'middle';
-  const RANGS = 5, COLS = 3, pas = [OEIL.l / COLS, OEIL.h / RANGS], TEINTES = ['#8f6bff', '#c45cf6', '#ff5ca8', '#ff8a4c', '#ffc93c', '#36d3d6'], PLEINES = [...'#@M8%BE'];
+  const RANGS = 4, COLS = 2, pas = [OEIL.l / COLS, OEIL.h / RANGS], TEINTES = ['#8f6bff', '#c45cf6', '#ff5ca8', '#ff8a4c', '#ffc93c', '#36d3d6'], PLEINES = [...'#@M8%BE'];
   const tete = { but: 0, x: 0, v: 0 }; let dessus = false, age = 0, posee = 0, clin = -1, etincelles = [], vu = false, sale = true, vie = 0;
   const signe = k => PLEINES[Math.floor(alea(k * 7 + Math.floor(age * 8 + alea(k) * 9)) * PLEINES.length)];
   const viser = v => { dessus = v; if (v && !tete.but) posee = 0; }; play.addEventListener('pointerenter', () => viser(true)); play.addEventListener('pointerleave', () => viser(document.activeElement === play && play.matches(':focus-visible'))); play.addEventListener('focus', () => { if (play.matches(':focus-visible')) viser(true); }); play.addEventListener('blur', () => viser(false));
@@ -23,7 +23,7 @@ function BUREAU(boite, lancer) {
     for (const c of [-1, 1]) {
       const f = c > 0 ? ferme : 0, x0 = P[0] + c * OEIL.x * e * (1 + .12 * f); g.font = `800 ${pas[1] * 1.28 * e}px ui-monospace,"SF Mono",Menlo,monospace`; g.fillStyle = '#fff';
       if (k < .06) { g.beginPath(); g.roundRect(x0 - OEIL.l * e / 2, y0 - OEIL.h * e / 2, OEIL.l * e, OEIL.h * e, OEIL.l * e / 2); g.fill(); continue; }   // dans l'îlot, trop petits pour se lire : pleins
-      for (let j = 0; j < RANGS; j++) for (let i = 0; i < COLS; i++) { if ((j === 0 || j === RANGS - 1) && i !== 1) continue; g.fillText(f > .6 ? '=' : signe(i + j * 9 + c * 50), x0 + (i - 1) * pas[0] * e * (1 + .75 * f), y0 + (j - 2) * pas[1] * e * (1 - .9 * f)); }
+      for (let j = 0; j < RANGS; j++) for (let i = 0; i < COLS; i++) { g.fillText(f > .6 ? '=' : signe(i + j * 9 + c * 50), x0 + (i - (COLS - 1) / 2) * pas[0] * e * (1 + .75 * f), y0 + (j - (RANGS - 1) / 2) * pas[1] * e * (1 - .9 * f)); }
     }
     for (const s of etincelles) { g.globalAlpha = borner(1 - s.t / s.d); g.fillStyle = s.c; g.font = `800 ${s.g}px ui-monospace,"SF Mono",Menlo,monospace`; g.fillText(s.s, s.x, s.y); } g.globalAlpha = 1;
   }

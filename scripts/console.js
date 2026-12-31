@@ -1,48 +1,60 @@
 // La console de CIS, une fois dans l'écran : la croix d'OSC (Cab Store), ses rubans de satin, ses bruits, sa manette ; à droite du texte, toujours, un écran penché où l'on touche (console/ecrans.js).
 // Un jeu : toucher l'écran d'un thème allume sa case ; les six allumées, le compteur mène à « Parler ». Ce qu'elle dit : MENU, dans donnees.js.
-//   const c = CONSOLE(poste)   c.ouvrir() ; c.fermer() ; c.vivre(dt), à chaque image tant qu'il se voit
-// Flèches, clic, molette pour la page, doigt ou manette. Entrer mène à la section. Au bout d'une colonne, la flèche rend la main à la page.
-function CONSOLE(poste) {
+//   const c = CONSOLE(poste, sortir)   c.ouvrir() ; c.fermer() ; c.vivre(dt), à chaque image tant qu'il se voit ; sortir(vers) : rendre la page (ouverture.js), et y aller à « vers »
+// Flèches, clic, doigt ou manette. Rien ici ne mène à la page : choisir une ligne la montre, la rechoisir ou Entrée donne la main à son écran. On sort par EXIT, ou par le compteur une fois plein.
+function CONSOLE(poste, sortir) {
   const $ = q => poste.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, vagues = CabVagues(), bruits = CabBruits(), pile = $('.osc__croisees'), vue = $('.osc__vue'), dit = $('output');
   if (vagues) poste.prepend(vagues.toile); const croix = CabCroix(pile); croix.calme = calme; let la = false, montre = '', ecran = null;
-  // Tous montés d'avance : changer de ligne ne fait rien attendre
-  const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id))]))), allumes = new Set(), compte = $('.osc__compte'), phrase = $('.osc__phrase');
+  // Tous montés d'avance, et pour toujours : celui qu'on regarde porte « est-la ». Aucun ne s'enlève de la page : une page dans un écran repartirait de zéro, et un départ inachevé le rendrait invisible
+  const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id))]))), allumes = new Set(), calmer = b => b.getAnimations().forEach(a => a.cancel()), compte = $('.osc__compte'), phrase = $('.osc__phrase'); for (const e of ecrans.values()) { e.boite.inert = true; vue.append(e.boite); }
   const casesDe = () => pile.firstElementChild.querySelectorAll('.osc__travers .osc__case'), eclairer = () => casesDe().forEach((b, i) => { b.classList.toggle('est-allumee', allumes.has(MENU[i].id)); b.classList.toggle('est-ici', MENU[i].id === osc.cat.id); });
   function allumer(id) {
     if (allumes.has(id)) return; allumes.add(id); eclairer(); bruits.jouer('entrer'); const n = allumes.size, tout = n === MENU.length; compte.textContent = tout ? 'On se parle' : `${n} / ${MENU.length}`; compte.classList.toggle('est-gagne', tout); compte.disabled = !tout; compte.setAttribute('aria-label', tout ? 'Tout est allumé : on se parle' : `${n} thèmes allumés sur ${MENU.length}`);
     if (!calme) for (const e of [compte, casesDe()[MENU.findIndex(c => c.id === id)]?.querySelector('img')]) e?.animate([{ scale: 1 }, { scale: 1.35, rotate: '-9deg', offset: .35 }, { scale: .94, rotate: '3deg', offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 620, easing: 'ease-out' });
   }
-  compte.onclick = () => mener('#parler');
-  const mener = lien => { bruits.jouer('entrer'); const e = document.querySelector(lien); if (e) e.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); };
-  const osc = CabOsc(MENU, { partir: mener, changer: ({ dx, dy }) => { if (la) suivre(dx, dy); } });
+  compte.onclick = () => { bruits.jouer('entrer'); sortir('#parler'); }; $('.osc__exit').onclick = () => { bruits.jouer('entrer'); sortir(); };
+  // La ligne choisie, encore : l'écran prend la main, et le dit d'un petit rebond
+  const donner = () => { if (!ecran) return; bruits.jouer('entrer'); (ecran.boite.querySelector('.osc__data button:not([disabled])') ?? poste).focus({ preventScroll: true }); if (!calme) ecran.boite.animate([{ scale: 1 }, { scale: 1.035, offset: .4 }, { scale: 1 }], { duration: 380, easing: 'ease-out' }); };
+  const osc = CabOsc(MENU.map(c => ({ ...c, lignes: c.lignes.map(l => ({ ...l, lien: l.id })) })), { partir: donner, changer: ({ dx, dy }) => { if (la) suivre(dx, dy); } });
   const heure = () => { const t = new Date(); return t.getHours() + t.getMinutes() / 60; }, dater = () => { $('time').textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }; dater(); setInterval(dater, 20000);
+  // Ce qu'il dit au client, en grand, dans la police du thème : deux lignes, réglées sur la place libre à gauche de l'écran
+  let dite = '';
+  const regler = () => { if (!phrase.childElementCount) return; phrase.style.fontSize = '100px'; const l = Math.max(...[...phrase.children].map(e => e.offsetWidth)), h = phrase.offsetHeight; phrase.style.fontSize = ''; const place = phrase.parentNode.querySelector('.osc__place'), k = Math.min(place.offsetWidth / l, place.offsetHeight / h); phrase.style.fontSize = `${Math.floor(k * 98)}px`; };
+  function parler(cat) {
+    if (dite === cat.id) return; dite = cat.id; phrase.dataset.police = cat.id; phrase.innerHTML = cat.dit.map(l => `<span>${l.split(' ').map(m => `<b>${m}</b>`).join(' ')}</span>`).join(''); regler();
+    if (!calme) phrase.querySelectorAll('b').forEach((b, i) => b.animate([{ opacity: 0, translate: '0 .7em', rotate: '7deg', scale: .8 }, { opacity: 1, translate: '0 -.07em', rotate: '-1.5deg', scale: 1.03, offset: .65 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 520, delay: 60 + i * 65, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
+  }
+  document.fonts.addEventListener('loadingdone', regler);
   function suivre(dx = 0, dy = 0) {
     const { cat, ligne, cats } = osc;
     croix.poser(0, { cle: 'menu', rang: cats.indexOf(cat), cases: cats }, { cle: cat.id, rang: cat.lignes.indexOf(ligne), cases: cat.lignes.map(l => ({ nom: l.nom, mot: l.mot, photo: l.photo, entre: true })) }, [dx, dy]);
     vagues?.teindre(CabVagues.heure(ligne.couleur, heure())); dit.textContent = `${cat.nom}. ${ligne.nom}. ${ligne.mot}`;
-    eclairer(); if (phrase.textContent !== cat.dit) { phrase.textContent = cat.dit; if (!calme) phrase.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 360, easing: 'ease-out' }); }
-    if (ligne.id === montre) return; montre = ligne.id; ecran?.cacher(); ecran = ecrans.get(ligne.id); const neuf = ecran.boite, vieux = [...vue.children].filter(e => e !== neuf); neuf.getAnimations().forEach(a => a.cancel()); neuf.inert = false; poste.style.setProperty('--accent', ligne.vif); vue.append(neuf); ecran.montrer();
-    if (calme) { vieux.forEach(e => e.remove()); return; } const x = dx * 60, y = dy * 44;
-    vieux.forEach(e => { e.inert = true; e.animate([{ opacity: 0, translate: `${-x}px ${-y}px` }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.then(() => e.remove(), () => {}); });
-    neuf.animate([{ opacity: 0, translate: `${x || 40}px ${y}px`, scale: .94 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 560, delay: 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    eclairer(); parler(cat);
+    if (ligne.id === montre) return; montre = ligne.id; poste.style.setProperty('--accent', ligne.vif);
+    const vieux = [...ecrans.values()].filter(e => e.boite.classList.contains('est-la')); ecran = ecrans.get(ligne.id); const neuf = ecran.boite; calmer(neuf); neuf.classList.add('est-la'); neuf.inert = false; neuf.style.zIndex = 1; ecran.montrer();
+    const x = dx * 60, y = dy * 44;
+    for (const e of vieux) { if (e === ecran) continue; const b = e.boite; b.inert = true; b.style.zIndex = 0; e.cacher(); if (calme) { b.classList.remove('est-la'); continue; } calmer(b); const depart = b.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-x}px ${-y}px` }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); depart.finished.then(() => { b.classList.remove('est-la'); depart.cancel(); }, () => {}); }
+    if (!calme) neuf.animate([{ opacity: 0, translate: `${x || 40}px ${y}px`, scale: .94 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
   }
   function aller(dx, dy) { const bouge = osc.aller(dx, dy); bruits.jouer(!bouge ? 'butee' : dx ? 'rayon' : 'appareil'); return bouge; }
-  poste.addEventListener('click', e => { if (glisse) { glisse = false; return; } const c = e.target.closest('.osc__case'); if (e.target.closest('.osc__son')) { bruits.coupe = !bruits.coupe; son(); if (!bruits.coupe) bruits.jouer('choisir'); return; } if (e.target.closest('.osc__vue, .osc__compte')) return; if (!c) return; poste.focus({ preventScroll: true }); const n = +c.dataset.rang, bouge = osc.viser(c.dataset.axe === 'x' ? { cat: n } : { ligne: n }); if (bouge) bruits.jouer(c.dataset.axe === 'x' ? 'rayon' : 'appareil'); else if (c.dataset.axe === 'y') osc.entrer(); });
-  poste.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const s = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (s) { if (aller(...s) || s[0]) e.preventDefault(); } else if (e.key === 'Enter' && e.target === poste) osc.entrer(); });
-  // Glisser de côté : d'une catégorie à l'autre ; de haut en bas, à la souris, dans la colonne
+  poste.addEventListener('click', e => { if (glisse) { glisse = false; return; } const c = e.target.closest('.osc__case'); if (e.target.closest('.osc__son')) { bruits.coupe = !bruits.coupe; son(); if (!bruits.coupe) bruits.jouer('choisir'); return; } if (e.target.closest('.osc__vue, .osc__compte, .osc__exit')) return; if (!c) return; poste.focus({ preventScroll: true }); const n = +c.dataset.rang, bouge = osc.viser(c.dataset.axe === 'x' ? { cat: n } : { ligne: n }); if (bouge) bruits.jouer(c.dataset.axe === 'x' ? 'rayon' : 'appareil'); else if (c.dataset.axe === 'y') osc.entrer(); });
+  // À la fenêtre, tant qu'on est dedans : même si le bouton qui avait la main vient de partir avec son écran
+  function touche(e) { if (!la || e.altKey || e.ctrlKey || e.metaKey) return; const s = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (s) { e.preventDefault(); aller(...s); if (!poste.contains(document.activeElement) || document.activeElement.closest('[inert]')) poste.focus({ preventScroll: true }); } else if (e.key === 'Enter' && !e.target.closest?.('button')) { e.preventDefault(); osc.entrer(); } }
+  addEventListener('keydown', touche);
+  // Glisser de côté : d'une catégorie à l'autre ; de haut en bas, dans la colonne
   let geste = null, glisse = false;
-  poste.addEventListener('pointerdown', e => { glisse = false; if (e.target.closest('.osc__vue')) return; geste = { x: e.clientX, y: e.clientY, souris: e.pointerType === 'mouse' }; });
-  addEventListener('pointermove', e => { if (!geste) return; const x = e.clientX - geste.x, y = e.clientY - geste.y; if (Math.abs(x) > 54 && Math.abs(x) > Math.abs(y)) { aller(-Math.sign(x), 0); geste = { ...geste, x: e.clientX, y: e.clientY }; glisse = true; } else if (geste.souris && Math.abs(y) > 44) { aller(0, -Math.sign(y)); geste = { ...geste, x: e.clientX, y: e.clientY }; glisse = true; } });
+  poste.addEventListener('pointerdown', e => { glisse = false; if (e.target.closest('.osc__vue')) return; geste = { x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', e => { if (!geste) return; const x = e.clientX - geste.x, y = e.clientY - geste.y; if (Math.abs(x) > 54 && Math.abs(x) > Math.abs(y)) { aller(-Math.sign(x), 0); geste = { ...geste, x: e.clientX, y: e.clientY }; glisse = true; } else if (Math.abs(y) > 44) { aller(0, -Math.sign(y)); geste = { ...geste, x: e.clientX, y: e.clientY }; glisse = true; } });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { geste = null; });
   const son = () => $('.osc__son').toggleAttribute('data-muet', bruits.coupe); son();
-  const manette = CabManette({ aller, entrer: () => osc.entrer(), revenir() {}, menu() {}, suivant: n => aller(n, 0), pres() {}, tourner() {}, branchee() {} });
+  const manette = CabManette({ aller, entrer: () => { if (la) osc.entrer(); }, revenir: () => { if (la) sortir(); }, menu() {}, suivant: n => aller(n, 0), pres() {}, tourner() {}, branchee() {} });
   // Debout, la croix tient dans la moitié gauche : l'écran reste à droite du texte
-  const cadrer = () => { const l = poste.clientWidth, h = poste.clientHeight; if (l) { croix.cadrer(h > l ? l * .56 : l, h); poste.classList.toggle('est-debout', h > l); } }; new ResizeObserver(cadrer).observe(poste); cadrer();
+  const cadrer = () => { const l = poste.clientWidth, h = poste.clientHeight; if (l) { croix.cadrer(h > l ? l * .56 : l, h); poste.classList.toggle('est-debout', h > l); regler(); } }; new ResizeObserver(cadrer).observe(poste); cadrer();
   vagues?.teindre(MENU[0].lignes[0].couleur, true);
   for (const c of MENU) for (const s of [c.photo, ...c.lignes.map(l => l.photo)]) new Image().src = s;   // tout est là d'avance : rien ne se fait attendre
   return {
-    ouvrir() { if (la) return; la = true; poste.inert = false; if (osc.etat === 'eveil') osc.eveiller(); croix.montrer(0); suivre(1, 0); if (scrollY > 40) poste.focus({ preventScroll: true }); },
-    fermer() { if (!la) return; la = false; poste.inert = true; croix.montrer(-1); ecran?.cacher(); ecran = null; vue.replaceChildren(); montre = ''; },
+    ouvrir() { if (la) return; la = true; poste.inert = false; if (osc.etat === 'eveil') osc.eveiller(); croix.montrer(0); suivre(1, 0); poste.focus({ preventScroll: true }); for (const e of ecrans.values()) e.preparer?.(); },
+    fermer() { if (!la) return; la = false; poste.inert = true; croix.montrer(-1); for (const e of ecrans.values()) { calmer(e.boite); e.boite.classList.remove('est-la'); e.boite.inert = true; e.cacher(); } ecran = null; montre = dite = ''; },
     vivre(dt) { manette.lire(performance.now(), dt); croix.vivre(dt); vagues?.vivre(dt, calme ? 0 : 1); },
   };
 }

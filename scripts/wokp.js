@@ -1,7 +1,8 @@
 // WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, elles emplissent la vitre
 // à ses couleurs, et la matière s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
 // Derrière, on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
-// Tout suit le défilement, dans les deux sens. Les têtes et le glisser échangent les statues aussi.
+// Tout suit le défilement, dans les deux sens. Leurs pochons, ceux de la boutique, et le glisser échangent les statues aussi ; celui qui est là sort la tête du sien.
+// En bas de la page, le pied du vrai site sans un mot : la bande de chantier, le papier calque, et le tampon, au nom de Charles Clément (Clément, 31/12/2026, 4 h 36).
 {
   const zone = document.querySelector('.wokp'), $ = q => zone.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, scene = $('.wokp__scene'), page = $('.wokp__page'), vue = $('.wokp__vue'), rang = $('.wokp__rang'), portes = zone.querySelectorAll('.wokp__porte'), toile = $('.wokp__lettres');
   const image = (id, src) => `images/figurines/${id}${src}.webp`, borner = v => Math.min(1, Math.max(0, v)), doux = t => t * t * (3 - 2 * t), m = { x: 0, y: 0, vx: 0, vy: 0 };
@@ -78,7 +79,7 @@
     eclats.forEach((o, n) => { o.s.style.transform = `translate3d(${m.x * -40 * o.z}px,${Math.sin(t / 1400 + n * 1.7) * 8 * o.z - part * 260 * o.z}px,0) rotate(${o.tour + Math.sin(t / 2300 + n) * 9 + part * 120}deg)`; o.s.firstChild.style.opacity = 1 - borner(part * 1.8); });
     if (!calme) demande = requestAnimationFrame(vivre);
   }
-  rang.innerHTML = FIGURINES.map(f => `<button type="button" aria-label="${f.nom}"><img src="${image(f.id, '-tete')}" alt="" draggable="false"></button>`).join('');
+  rang.innerHTML = FIGURINES.map(f => `<button type="button" aria-label="${f.nom}"><img src="images/wokp/pochon-${f.id}.webp" alt="" width="320" height="326" draggable="false"><span><img src="${image(f.id, '-tete')}" alt="" draggable="false"></span></button>`).join('');
   rang.onclick = e => { const n = [...rang.children].indexOf(e.target.closest('button')); if (n >= 0) aller(n, n > ici ? 1 : -1); };
   addEventListener('pointermove', e => { m.vx = e.clientX / innerWidth - .5; m.vy = e.clientY / innerHeight - .5; }, { passive: true });
   let x0 = null; scene.onpointerdown = e => { x0 = e.clientX; }; scene.onpointerup = e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 40) aller((ici + 1) % FIGURINES.length, -Math.sign(d)); x0 = null; };
