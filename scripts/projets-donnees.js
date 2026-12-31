@@ -61,7 +61,7 @@ const PROJETS = [
     peintures: 6, pieces: [['img', 'viande-commander', 28], ['img', 'iznik', 15], ['img', 'kilim', 18], ['img', 'cuivre', 15], ['img', 'ebru', 18], ['img', 'mange', 13], ['img', 'viande-panier', 26], ['img', 'store', 19]],
     ecrans: [['pc1', 'La carte', 'Chaque rayon a sa place dans le pays.', { ou: '#carte' }], ['pc2', 'Les sauces', 'Treize bols, tu les fais défiler.', { ou: '#sauces', plus: .13 }], ['pc3', 'Les assiettes', 'Elles sortent du feu.', { ou: '#assiettes' }]],
     tel: [['tel0', '#323132', {}], ['tel1', '#0d0a09', { ou: '#assiettes' }], ['tel2', '#4d7f34', { ou: '#sauces' }]],
-    vif: { cache: '.maquette,.accord,.entete,.pouce', cacheTel: '.maquette,.accord', voile: '.lancement', deja: 'chez-nous-bienvenue' },
+    vif: { cache: '.maquette,.accord,.entete,.pouce', cacheTel: '.maquette,.accord', voile: '.lancement:not(.range)', deja: 'chez-nous-bienvenue' },
     fait: [
       { nom: 'La police', vue: 'f0', objets: ['projets/cheznous/viande-commander', 'objets/tacos', 'stickers/police'], dit: ['Resserrée, puis sculptée pour eux.', 'Titres, plats et boutons sont des tracés.', '« Commander » est écrit en vraie viande.'] },
       { nom: 'La carte', vue: 'f1', objets: ['objets/kebab', 'objets/wrap', 'objets/pide', 'stickers/maison'], dit: ['La Turquie, d’après un vrai tracé.', 'Douze rayons y tournent, sans en sortir.', 'Tu en touches un, ses plats s’affichent.'] },
