@@ -30,7 +30,8 @@ const DIRECTION = (() => {
     e.addEventListener('click', v => { if (tire && v.detail) { tire = false; return; } toucher(v); });
   }
 
-  /* ---------- Les couleurs : un mur, cinq passages de bombe. On touche, elle repasse ; on tire, elle suit le doigt, puis finit le trait ---------- */
+  /* ---------- Les couleurs : un mur, cinq passages de bombe. On touche, elle repasse ; on tire, elle suit le
+     doigt, puis finit le trait ---------- */
   const couleurs = ({ p, src }) => `<div class="tags"><ul>${p.palette.map(([c, n, e], i) => `<li style="--e:${e}"><button type="button" data-i="${i}" aria-label="Copier ${n}, ${c}"><canvas></canvas><span><b>${n}</b><small>${c}</small></span></button></li>`).join('')}</ul><i class="tags__bombe" aria-hidden="true">${p.palette.map((_, i) => `<img src="${src(`bombe${i}`)}" alt="" draggable="false">`).join('')}</i></div>`;
 
   // Le jet : un cœur couvert et des bords en grains, comme une vraie bombe. Trois tampons par couleur, pour qu'aucun
@@ -93,7 +94,8 @@ const DIRECTION = (() => {
     }
   }
 
-  /* ---------- Les matières : le cheddar s'étire et goutte sur les tenders, les tenders se bousculent, le papier se déchire sur le burger ---------- */
+  /* ---------- Les matières : le cheddar s'étire et goutte sur les tenders, les tenders se bousculent, le papier se
+     déchire sur le burger ---------- */
   const matieres = () => `<div class="matiere"><i class="matiere__rose"></i>
     <button class="papier" type="button" aria-label="Déchirer le papier"><canvas></canvas></button>
     <button class="tenders" type="button" aria-label="Bousculer les tenders"></button>
@@ -112,7 +114,8 @@ const DIRECTION = (() => {
       const bords = Array.from({ length: w }, (_, x) => { let y = 0; while (y < h - 1 && a[(y * w + x) * 4 + 3] < 128) y++; return y / h; }); return Array.from({ length: 600 }, (_, i) => bords[Math.floor(i / 600 * L % l / l * w)]);
     }
 
-    /* Le cheddar : une prise tire la coulure la plus proche. Le col s'allonge, la goutte au bout garde sa forme, le reste de la bande ne bouge pas */
+    /* Le cheddar : une prise tire la coulure la plus proche. Le col s'allonge, la goutte au bout garde sa forme,
+       le reste de la bande ne bouge pas */
     const COULURES = [[103, 162, 258, 274, 316], [226, 326, 244, 262, 297], [440, 482, 204, 222, 246], [698, 742, 240, 290, 342], [899, 935, 222, 248, 275], [1246, 1288, 240, 295, 346], [1400, 1506, 262, 285, 325]], prises = []; let gc, nappe;   // dans l'image : [gauche, droite, haut du col, haut de la goutte, bout]
     function fondre() {
       const f = finesse(); gc.clearRect(0, 0, L, C * 2); gc.drawImage(nappe, 0, 0, (L + 4) * f, C * f, 0, 0, L + 4, C); for (const { g, l, col } of prises) gc.clearRect(g, col, l, C);
@@ -139,7 +142,8 @@ const DIRECTION = (() => {
       toucher: v => goutter(v.detail ? v.clientX - bord().left : undefined, .5),
     });
 
-    /* Les tenders : trois billes liées chacun, qui se poussent sans jamais se traverser, sans ressortir par le cheddar ; leur sol est le vrai bord du papier */
+    /* Les tenders : trois billes liées chacun, qui se poussent sans jamais se traverser, sans ressortir par le
+       cheddar ; leur sol est le vrai bord du papier */
     const RAPPORT = [192 / 513, 186 / 488, 195 / 575]; let corps = [], gouttes = [], T = 0, r = 0, calmeDepuis = 0, tenu = null;
     const plancher = x => sol + profil[Math.floor(borner(x / L, 0, .999) * profil.length)] * F - ouvert(x) * F * MONTE; let profil = [0];
     function semer() {
@@ -185,7 +189,8 @@ const DIRECTION = (() => {
     tirer(tas, { prendre: (_, de) => { const b = bord(), [x, y] = [de[0] - b.left, de[1] - b.top]; tenu = { bille: proche(x, y), x, y }; remuer(); }, bouger: v => { [tenu.x, tenu.y] = lieu(v); }, lacher: () => { tenu = null; }, toucher: v => { const [x, y] = v.detail ? lieu(v) : [L * hasard(.2, .8), sol]; elan(x, y + r, r * .62, T * 1.5); } });
     tas.addEventListener('pointermove', v => { if (tenu || v.pointerType !== 'mouse') return; const [x, y] = lieu(v), fx = borner(v.movementX, -26, 26), fy = borner(v.movementY, -26, 26); let t = false; for (const { b } of corps) for (const q of b) if (Math.hypot(q.x - x, q.y - y) < r * 1.2) { q.X -= fx * .1; q.Y -= fy * .1; t = true; } if (t) remuer(); });
 
-    /* Le papier : deux vraies feuilles l'une sur l'autre. La déchirure suit le doigt ; dessous, le mur de tags et le burger */
+    /* Le papier : deux vraies feuilles l'une sur l'autre. La déchirure suit le doigt ; dessous, le mur de tags et
+       le burger */
     const MONTE = .95, BAISSE = .45, MURAL = [[0, -.36, -.12, .56, -.09], [2, -.7, .3, .32, .05], [1, .36, .24, .44, .06], [3, .76, -.2, .44, -.08]], POCHE = [[4, -.5, -.18, .3, -.1], [4, .52, .2, .22, .14]], ECART = .5, envie = .2; let gp, dessous, feuilles, X = 0, but = 0, vX = 0, dechire = false;
     const ouvert = x => doux(borner((X * L - x) / (L * .55)));
     function dechirer() {
@@ -215,7 +220,8 @@ const DIRECTION = (() => {
     let vue = false; new IntersectionObserver(([e]) => { vue = e.isIntersecting; }).observe(cheddar); if (!calme) setInterval(() => { if (vue && !tenue?.but) goutter(); }, 2900);
   }
 
-  /* ---------- Les pièces : leur rue. La bande vit sa vie, on la touche et elle réagit ; les autocollants se décollent ; la fourchette crie ---------- */
+  /* ---------- Les pièces : leur rue. La bande vit sa vie, on la touche et elle réagit ; les autocollants se
+     décollent ; la fourchette crie ---------- */
   // Tout est en parts de l'image de la rue, comme sur leur site. GENS : [qui, x et y de
   // son repère, hauteur, miroir] ; le repère : ses coudes ou ses pieds. L'ordre dit qui passe devant.
   const POSES = { croque: [5, 409 / 507, .4988, .9014], frites: [7, 434 / 501, .5461, .8942], assis: [4, 533 / 663, .4953, .9879], boit: [4, 371 / 447, .5067, .9038], guette: [4, 462 / 619, .4978, .8546], adosse: [6, 522 / 673, .408, .9881], livreur: [6, 611 / 675, .5221, .9881], livraison: [8, 780 / 640, .241, .9828] };
@@ -246,7 +252,8 @@ const DIRECTION = (() => {
     const sauter = g => { if (!calme) g.e.animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)', offset: .22 }, { transform: 'translateY(-5%) scale(.97,1.05)', offset: .5 }, { transform: 'scale(1.03,.97)', offset: .8 }, { transform: 'none' }], { duration: 430, easing: 'ease-out' }); };
     const agir = g => { if (!GESTES[g.qui] || g.suite.length || g.pose) return; g.suite = [...GESTES[g.qui]]; g.reste = 0; battre(); };
 
-    /* La livraison : le livreur arrive, donne le sac, les poings se collent, il repart. Jusqu'à quelle seconde, et quelle pose ; -1, chacun a son dessin (dès qu'ils se touchent, ils sont dans la même image) */
+    /* La livraison : le livreur arrive, donne le sac, les poings se collent, il repart. Jusqu'à quelle seconde, et
+       quelle pose ; -1, chacun a son dessin (dès qu'ils se touchent, ils sont dans la même image) */
     const DUO = [[1.95, -1], [2.3, 0], [2.75, 1], [3.3, 2], [3.62, 3], [3.68, 4], [4.02, 5], [4.09, 6], [4.7, 7]], LIVRE = [[4.7, 1], [6, 4], [7.4, 0]], RECOIT = [[1.4, 0], [4.7, 1], [6.1, 4], [7.4, 5]], lire = (cles, t, sinon) => (cles.find(c => t < c[0]) ?? [0, sinon])[1]; let route, taille, duo, livreur, eclats;
     const livrer = () => { if (tournee >= 0) return; livre = true; if (calme) { gens.adosse.montrer(gens.adosse.pose ? 0 : 5); return; } tournee = 0; battre(); };
     function rouler(dt) {
@@ -265,7 +272,8 @@ const DIRECTION = (() => {
       return !calme || Object.values(gens).some(g => g.suite.length || g.pose && g.qui !== 'adosse');
     });
 
-    /* Un autocollant : le coin qu'on tire se replie sur son dos de papier, il suit la main, et se recolle où on le pose */
+    /* Un autocollant : le coin qu'on tire se replie sur son dos de papier, il suit la main, et se recolle où on le
+       pose */
     async function coller([fichier, nom, x, y, l, penche]) {
       const e = document.createElement('button'), toile = document.createElement('canvas'), ici = plan, im = await charger(src(fichier)), M = .2; if (ici !== plan) return; e.type = 'button'; e.className = 'colle'; e.setAttribute('aria-label', `Décoller « ${nom} »`); e.append(toile); scene.append(e);
       const W = l * scene.clientWidth, H = W * im.height / im.width, m = H * M, g = tailler(toile, W + 2 * m, H + 2 * m), dos = document.createElement('canvas'), gd = tailler(dos, W, H); gd.drawImage(im, 0, 0, W, H); gd.globalCompositeOperation = 'source-in'; gd.fillStyle = '#f7e6ee'; gd.fillRect(0, 0, W, H);

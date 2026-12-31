@@ -6,7 +6,8 @@ import { THREE, vue, image, avancer, ressort, borner } from './rendu.js';
 
 export async function deplier(zone, { calme }) {
   const LOIN = 3000, toile = zone.querySelector('canvas'), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(20, 1, 1000, 5000), tete = ressort(0, 46), moitie = new THREE.PlaneGeometry(1, 1).translate(.5, 0, 0);
-  /* Deux moitiés par image : la gauche tient par son bord gauche, la droite par son bord droit ; entre deux images, le pli est toujours devant */
+  /* Deux moitiés par image : la gauche tient par son bord gauche, la droite par son bord droit ; entre deux
+     images, le pli est toujours devant */
   const feuilles = await Promise.all([...zone.querySelectorAll('li')].map(async li => {
     const photo = await image(li.querySelector('img').src), pans = [0, .5].map(de => { const t = new THREE.Texture(photo); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.x = .5; t.offset.x = de; t.needsUpdate = true; const pan = new THREE.Mesh(moitie, new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); scene.add(pan); return pan; });
     return { li, bouton: li.querySelector('button'), nom: li.querySelector('b'), pans };

@@ -21,7 +21,8 @@ const ECRANS = (() => {
   const prendre = (e, b) => { for (const x of e.querySelectorAll('.dmo__choix button')) x.classList.toggle('est-pris', x === b); const m = e.querySelector('.dmo__menu'); if (m) mouiller(m); };
   const rien = { montrer() {}, cacher() {} };
 
-  /* ---------- Design : une affiche et sa police, à la palette choisie à la ligne d'après ; la matière des palettes est dans palettes.js ---------- */
+  /* ---------- Design : une affiche et sa police, à la palette choisie à la ligne d'après ; la matière des palettes
+     est dans palettes.js ---------- */
   const POLICES = [['Bowlby One', .92], ['Pacifico', 1], ['Caprasimo', 1.06], ['Anybody', 1.06], ['Gabarito', 1]];
   const police = (e, gagner) => {
     e.innerHTML = `<div class="dsg"><strong>Chez toi</strong><div class="dmo__choix dsg__choix">${POLICES.map(([f], i) => `<button type="button" data-n="${i}" aria-label="${f}" style="font-family:'${f}',sans-serif">Aa</button>`).join('')}</div></div>`; let p = 0; const m = e.querySelector('strong');
@@ -44,7 +45,8 @@ const ECRANS = (() => {
     });
   };
 
-  /* ---------- SEA : son cerveau répond (cerveau.js), et elle fabrique. Applis : son architecture (architecture.js) et le responsive (responsive.js) ---------- */
+  /* ---------- SEA : son cerveau répond (cerveau.js), et elle fabrique. Applis : son architecture (architecture.js)
+     et le responsive (responsive.js) ---------- */
   const METIERS = [['Une pizzeria', 'La pâte du matin', '#8f0d17', '#fff', 'Caprasimo', 'pizza-reine'], ['Un café', 'Le premier du jour', '#ffc629', '#2b1a10', 'Pacifico', 'cafe'], ['Un burger', 'Bien grillé, minute', '#ff5fa8', '#2a0f2e', 'Bowlby One', 'burger-cheezy']];
   const magie = (e, gagner) => {
     e.innerHTML = `<div class="mag"><div class="mag__page"></div>${choix(METIERS.map(m => m[0]))}</div>`; const page = e.querySelector('.mag__page'); let ici = 0; const faire = () => { const [, dit, fond, encre, police, o] = METIERS[ici]; page.innerHTML = `<div style="--fond:${fond};--encre:${encre}"><strong style="font-family:'${police}',sans-serif">${dit}</strong><b>Commander</b>${objet(o)}</div>`; };

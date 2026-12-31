@@ -6,7 +6,9 @@
 // Dedans, la page est verrouillée ; on n'en sort que par EXIT ou Échap.
 import * as module from 'three';
 const THREE = window.THREE = { ...module }, $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NUIT = '#08070d', OUVERT = 108, VUE = { haut: 38, cote: 27 }, ALLER = 4.6, RETOUR = 1.4;   // le capot ouvert ; d'où on regarde le Mac, en degrés : de haut, et de trois quarts ; les secondes pour entrer, et pour ressortir
+// Le capot ouvert ; d'où on regarde le Mac, en degrés : de haut, et de trois quarts ; les secondes pour entrer, et
+// pour ressortir
+const NUIT = '#08070d', OUVERT = 108, VUE = { haut: 38, cote: 27 }, ALLER = 4.6, RETOUR = 1.4;
 const section = $('.ouverture'), cadre = $('.ouverture__cadre'), toile = $('.ouverture__scene'), poste = $('.osc'), page = document.documentElement;
 const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (v, a, b) => borner((v - a) / (b - a)), doux = t => t * t * (3 - 2 * t), mi = (a, b, t) => a + (b - a) * t;
 const souris = { x: 0, y: 0, vx: 0, vy: 0 }; addEventListener('pointermove', e => { souris.vx = e.clientX / innerWidth - .5; souris.vy = e.clientY / innerHeight - .5; }, { passive: true });

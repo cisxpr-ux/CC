@@ -58,7 +58,8 @@ function LETTRES(toile, satin, mac, bureau) {
   async function tailler() {
     const moi = ++tour, [gauche, droite, haut, mer] = await images; if (moi !== tour) return; L = toile.clientWidth; H = toile.clientHeight; if (!L) return;
     const ppp = Math.min(devicePixelRatio, 2), debout = H > L, m = mac(), lettres = []; toile.width = Math.round(L * ppp); toile.height = Math.round(H * ppp);
-    /* --- Les quatre angles : la peinture en haut, les vagues de Try qui montent en bas, avec un peu de peinture à leur pied --- */
+    /* ---------- Les quatre angles : la peinture en haut, les vagues de Try qui montent en bas, avec un peu de
+       peinture à leur pied ---------- */
     const cl = debout ? 3.8 : 4.7, ch = cl * 1.4, C = Math.ceil(L / cl), R = Math.ceil(H / ch), hautA = debout ? H * .3 : H * .62, largA = Math.min(L * .46, hautA * gauche.width / gauche.height * 1.42), vh = debout ? H * .25 : H * .57, vl = Math.min(L * .36, vh * .43 * 1.42);
     const papier = carte(C, R, p => {
       p.fillStyle = '#fff'; p.fillRect(0, 0, C, R); const base = [C / L, 0, 0, R / H, 0, 0]; p.setTransform(...base); p.globalCompositeOperation = 'multiply'; p.drawImage(gauche, 0, 0, largA, hautA); p.drawImage(droite, L - largA, 0, largA, hautA);

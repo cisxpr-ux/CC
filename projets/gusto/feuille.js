@@ -29,7 +29,8 @@ export function texture(image) {
   gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t;
 }
 
-/* Peindre : la feuille s'agrandit au besoin ; zones, en pixels de la toile depuis le haut, ne repeint que ce qui bouge */
+/* Peindre : la feuille s'agrandit au besoin ; zones, en pixels de la toile depuis le haut, ne repeint que ce qui
+   bouge */
 export function tirer(toile, { p }, zones) {
   const l = toile.width, h = toile.height; if (feuille.width < l || feuille.height < h) { feuille.width = Math.max(feuille.width, l); feuille.height = Math.max(feuille.height, h); }
   gl.useProgram(p); gl.viewport(0, 0, l, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, l, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

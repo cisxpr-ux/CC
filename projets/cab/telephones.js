@@ -21,7 +21,8 @@ const COULE = `
     return r;
   }`;
 
-/* Le verre dépoli du dos et l'aluminium de la tranche : une seule matière, le sens de la surface décide. Un bombé que l'œil ne voit pas fait glisser la lumière sur le dos ; au bord, la peinture a son épaisseur */
+/* Le verre dépoli du dos et l'aluminium de la tranche : une seule matière, le sens de la surface décide. Un bombé
+   que l'œil ne voit pas fait glisser la lumière sur le dos ; au bord, la peinture a son épaisseur */
 function coque(teinte, graine) {
   const m = new THREE.MeshStandardMaterial({ color: teinte }), u = { coule: { value: 0 }, graine: { value: graine } };
   m.onBeforeCompile = s => {
@@ -74,7 +75,8 @@ export async function telephones(zone, { p, R, calme, copier }) {
 
   const { v, prendre } = rangee(zone, {
     objets, scene, calme, eclairer: r => { scene.environment = studio(r); scene.environmentIntensity = .92; },
-    /* Large : cinq de front ; celui qu'on prend grandit, les autres se serrent, l'air reste le même entre tous. Étroit : trois, puis deux ; ils laissent toute la place à celui qu'on a pris */
+    /* Large : cinq de front ; celui qu'on prend grandit, les autres se serrent, l'air reste le même entre tous.
+       Étroit : trois, puis deux ; ils laissent toute la place à celui qu'on a pris */
     cadrer(l, h) {
       const debout = l / h < 1.05, champ = debout ? 5.5 : Math.max(2.95, 6.45 * h / l), W = champ * l / h, pas = debout ? Math.min(1.2, (W - 1.12) / 2) : Math.min(1.42, (W - 1.62) / 4), S = 1.06, Z = 1.2, loupe = 1 / (1 - Z / (champ / 2 / Math.tan(Math.PI / 18))), pris = S * loupe, air = (pas * 4 + 1 - 4 - pris) / 4;
       const places = objets.map((_, i) => debout ? { x: i < 3 ? (i - 1) * pas : (i - 3.5) * pas, y: i < 3 ? 1.16 : -1.16 } : { x: (i - 2) * pas, y: 0 });

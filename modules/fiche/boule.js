@@ -13,7 +13,8 @@ function voir(p, tour, penche) { const x = p.x * Math.cos(tour) + p.z * Math.sin
 export function boule(aire, choisir) {
   const objets = $$('button', aire), P = points(objets.length); let G = [], M = null, tour = 0, penche = 0, vitesse = ALLURE, main = null, avant = 0;
 
-  /* ---------- Les plus grands objets qui tiennent dans l'aire sans se couvrir au premier plan, quel que soit le tour ---------- */
+  /* ---------- Les plus grands objets qui tiennent dans l'aire sans se couvrir au premier plan, quel que soit le
+     tour ---------- */
   function ajuster() {
     const l = aire.clientWidth, h = aire.clientHeight; if (!l || !h) return; const vues = Array.from({ length: 24 }, (_, k) => P.map(p => voir(p, k / 24 * TOUR, PENCHE)));
     const libre = m => vues.every(v => v.every((a, i) => a.z < DEVANT || v.every((b, j) => { if (j >= i || b.z < DEVANT) return true; const dx = (a.x - b.x) * m.rx * 2 / (m.t * (G[i].l * a.s + G[j].l * b.s)), dy = (a.y - b.y) * m.ry * 2 / (m.t * (G[i].h * a.s + G[j].h * b.s)); return dx * dx + dy * dy > .74; })));

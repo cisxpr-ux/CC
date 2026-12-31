@@ -38,7 +38,8 @@ export async function mur(zone, { p, src, calme }) {
   const fraiche = i => { const n = parseInt(FRAICHES[i].slice(1), 16); return new THREE.Vector3(n >> 16, n >> 8 & 255, n & 255).divideScalar(255); };
   let n = -1, N = 0, donnees = null, debut = null, bas = null, nu = null, gouttes = [], temps = 0, coule = false, main = null;
 
-  /* Le bout du mur : un bord de peinture, et des coulures qui pendent, jamais deux pareilles. Un hasard rejouable : même mur, mêmes coulures */
+  /* Le bout du mur : un bord de peinture, et des coulures qui pendent, jamais deux pareilles. Un hasard
+     rejouable : même mur, mêmes coulures */
   const hasard = k => { const x = Math.sin(k * 91.345 + 4.7) * 43758.5453; return x - Math.floor(x); };
   const poserGoutte = (cible, g, y) => { const large = Math.ceil(g.r * 4.5); for (let i = Math.max(0, Math.floor(g.x - large)); i <= Math.min(N - 1, g.x + large); i++) { const d = Math.abs(i - g.x); if (d < g.r) cible(i, y - g.r + Math.sqrt(g.r * g.r - d * d)); else cible(i, null, g.r * 1.7 * Math.exp((g.r - d) / (g.r * .8))); } };
   function tailler(l, h) {
@@ -48,7 +49,8 @@ export async function mur(zone, { p, src, calme }) {
     nu = bas.slice(); for (const g of gouttes) poserGoutte((i, y, joue) => { bas[i] = Math.max(bas[i], y ?? nu[i] + joue); }, g, nu[Math.min(N - 1, g.x)] + g.long);
     coule = false; calculer();
   }
-  /* Où en est la peinture (donnees : le front, le bout du mur, la nappe, le bout sans ses coulures) : une nappe, plus ses gouttes, chacune à son allure ; jamais plus bas que le bout du mur */
+  /* Où en est la peinture (donnees : le front, le bout du mur, la nappe, le bout sans ses coulures) : une nappe,
+     plus ses gouttes, chacune à son allure ; jamais plus bas que le bout du mur */
   function calculer() {
     const H = v.h, nappe = new Float32Array(N); let finie = true;
     for (let i = 0; i < N; i++) { const age = temps - debut[i]; nappe[i] = age > 0 ? (H + 50) * (age / DUREE * (.86 + .2 * Math.sin(i * .021) * Math.sin(i * .0073 + 1))) ** 1.7 - 30 : -30; donnees[i * 4] = nappe[i]; donnees[i * 4 + 1] = bas[i]; donnees[i * 4 + 2] = nappe[i]; donnees[i * 4 + 3] = nu[i]; }
@@ -65,7 +67,8 @@ export async function mur(zone, { p, src, calme }) {
     scene, camera, tailler, vue(part) { if (part >= .35 && n < 0 && !coule && u.suite.value) verser(0); },
     vivre(dt) { if (!coule) return false; temps += dt; if (calculer()) changer(); return true; },
   });
-  /* Le doigt tire la peinture : elle part de chaque endroit touché, puis s'étend. Le défilement vertical reste à la page */
+  /* Le doigt tire la peinture : elle part de chaque endroit touché, puis s'étend. Le défilement vertical reste à
+     la page */
   const lieu = e => e.clientX - toile.getBoundingClientRect().left;
   bouton.addEventListener('pointerdown', e => { if (!e.button) main = { id: e.pointerId, x: lieu(e) }; });
   bouton.addEventListener('pointermove', e => { if (e.pointerId !== main?.id) return; const x = lieu(e); if (!main.tire) { if (Math.abs(x - main.x) < 7) return; main.tire = true; bouton.setPointerCapture(e.pointerId); zone.classList.add('est-tire'); } const pas = Math.sign(x - main.x) * 20 || 20; for (let k = main.x; Math.abs(x - k) > 20; k += pas) verser(k, 90); verser(x, 90); main.x = x; });

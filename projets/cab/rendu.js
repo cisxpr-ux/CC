@@ -54,7 +54,8 @@ export function avancer(r, dt, calme) {
   if (Math.abs(r.vers - r.x) < .0004 && Math.abs(r.v) < .003) { r.x = r.vers; r.v = 0; } return true;
 }
 
-/* Le studio du photographe : une salle claire, un grand panneau au-dessus, un de chaque côté, une bande devant. Le même pour les iPhone et l'étagère, calculé une fois par carte */
+/* Le studio du photographe : une salle claire, un grand panneau au-dessus, un de chaque côté, une bande devant. Le
+   même pour les iPhone et l'étagère, calculé une fois par carte */
 const studios = new WeakMap();
 export function studio(r) {
   if (studios.has(r)) return studios.get(r);

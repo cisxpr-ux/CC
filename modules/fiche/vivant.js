@@ -25,7 +25,8 @@ export function vivant(zone, { large: largeur, cache }) {
   }
   new ResizeObserver(tailler).observe(zone);
 
-  /* ---------- Caler la section : au milieu de l'écran, ou par son haut si elle est plus grande ; `plus`, en hauteurs d'écran, pour une scène qui se joue en défilant ---------- */
+  /* ---------- Caler la section : au milieu de l'écran, ou par son haut si elle est plus grande ; `plus`, en
+     hauteurs d'écran, pour une scène qui se joue en défilant ---------- */
   const section = () => cadre.contentDocument.querySelector(cible.endroit.ou ?? 'main');
   function caler() {
     const w = cadre.contentWindow, s = section(); if (!s) return false; const b = s.getBoundingClientRect(), h = w.innerHeight, { ou, plus = 0 } = cible.endroit;
@@ -44,7 +45,8 @@ export function vivant(zone, { large: largeur, cache }) {
     const n = pret(tours) ? fois + 1 : 0; if (n > 4) couche.classList.add('est-la'); else { const lu = cadre.contentDocument.head?.dataset.vif === ''; minuteur = setTimeout(attendre, lu ? 130 : 16, n, tours + (lu && cadre.contentDocument.readyState === 'complete')); }
   }
 
-  /* ---------- Chez nous, le site ne défile pas lui-même : la molette et le doigt qui monte font défiler la page ; cliquer, glisser, toucher restent à lui ---------- */
+  /* ---------- Chez nous, le site ne défile pas lui-même : la molette et le doigt qui monte font défiler la page ;
+     cliquer, glisser, toucher restent à lui ---------- */
   function apprivoiser() {
     const d = cadre.contentDocument, w = cadre.contentWindow; d.head.dataset.vif = '';
     d.head.append(Object.assign(d.createElement('style'), { textContent: `html:root:root{overflow:hidden;overscroll-behavior:auto;scrollbar-gutter:auto;--bandeau:0px}html:root:root :is(${cache}){display:none}` }));

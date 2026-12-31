@@ -19,7 +19,8 @@
   const tenir = ms => { tenue = performance.now() + ms; setTimeout(() => { image ||= requestAnimationFrame(suivre); }, ms + 40); };   // la tête reste en place le temps du voyage, puis la goutte rejoint la zone où l'on est
   addEventListener('scroll', () => { image ||= requestAnimationFrame(suivre); }, { passive: true }); addEventListener('entree', () => barre.classList.remove('est-rangee'));   // sorti du menu : la tête arrive
 
-  /* ---------- La bombe : on la secoue, elle crache, la peinture couvre l'écran ; derrière, on est à la dernière section, qui est de la même couleur, et la peinture coule ---------- */
+  /* ---------- La bombe : on la secoue, elle crache, la peinture couvre l'écran ; derrière, on est à la dernière
+     section, qui est de la même couleur, et la peinture coule ---------- */
   const secouer = () => { if (calme || bombe.dataset.jet) return; bombe.querySelector('.bombe__corps').animate([0, -14, 10, -12, 8, -5, 0].map((r, i) => ({ rotate: `${8 + r}deg`, translate: `0 ${i % 2 ? -5 : 0}px` })), { duration: 460 }); };
   bombe.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') secouer(); });
   bombe.addEventListener('click', e => {

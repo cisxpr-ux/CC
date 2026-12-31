@@ -51,7 +51,9 @@
 .fenetre__vue iframe{position:absolute;left:0;top:0;width:calc((var(--l) + var(--gouttiere,0) + 1)*1px);height:calc((var(--h) + 1)*1px);max-width:none;border:0;transform:scale(var(--e));transform-origin:0 0;opacity:0;pointer-events:none}
 .fenetre__vue iframe.est-prete{opacity:1}
 .fenetre__toucher{position:absolute;inset:0;width:100%;height:100%}
-.est-dedans .site__scene,.sort .site__scene{z-index:30}   /* seule la fenêtre passe au-dessus : si toute la section montait, elle couvrirait la bordure d'après, qui réapparaîtrait d'un coup à la sortie */
+/* Seule la fenêtre passe au-dessus : si toute la section montait, elle couvrirait la bordure d'après, qui
+   réapparaîtrait d'un coup à la sortie */
+.est-dedans .site__scene,.sort .site__scene{z-index:30}
 .est-dedans .site__scene{perspective:none}
 .est-dedans .fenetre{transform:translate(var(--vx),var(--vy)) scale(var(--vk))}
 .est-dedans .fenetre__vue iframe{pointer-events:auto}

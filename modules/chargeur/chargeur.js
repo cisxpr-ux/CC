@@ -26,7 +26,8 @@ window.CHARGEUR = (() => {
   const cligner = () => Promise.all(yeux.map(o => jouer(o, [ou(0), { ...ou(0, '1.12 .08'), offset: .42 }, ou(0)], { duration: 230, easing: 'ease-in-out' })));
   async function tour() { await cligner(); await attendre(200); await jouer(yeux[0], [ou(0), { ...ou(-.55, '1.3 .9'), offset: .5 }, ou(-.9)], { duration: 300 }); await attendre(170); await jouer(yeux[1], [ou(0), { ...ou(.55, '1.3 .9'), offset: .5 }, ou(.9)], { duration: 300 }); await attendre(330); await Promise.all(yeux.map((o, i) => jouer(o, [ou(i ? .9 : -.9), ou(0)], { duration: 340 }))); }
 
-  /* ---------- La faille : une ligne brisée, des angles, jamais une courbe ; les mêmes bords pour le fond (nuanceur) et pour les lettres blanches qui les suivent ---------- */
+  /* ---------- La faille : une ligne brisée, des angles, jamais une courbe ; les mêmes bords pour le fond
+     (nuanceur) et pour les lettres blanches qui les suivent ---------- */
   const N = 512, brise = (y, g) => { const i = Math.floor(y), f = y - i, a = alea(i + g * 17.3), b = alea(i + 1 + g * 17.3); return (a + (b - a) * f) * 2 - 1; };
   function tracer(L, H) {
     const petit = Math.min(L, H), bords = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const y = i / (N - 1) * H / petit, bord = g => .5 * brise(y * 5, g) + .3 * brise(y * 13, g + 7) + .2 * brise(y * 34, g + 13); bords.set([petit * (.05 * brise(y * 3.6, 3) + .018 * brise(y * 16, 21)), bord(31), bord(57), 0], i * 4); }
