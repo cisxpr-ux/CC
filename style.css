@@ -382,7 +382,7 @@ main{position:relative}
 .cache-purple[aria-pressed=true] .wokp__corps{--cache:-39%}.cache-riese[aria-pressed=true] .wokp__corps{--cache:69%}
 @media(min-width:1301px){.wokp__scene{width:calc(var(--w)*.84)}}
 @media(max-width:1300px){.wokp__cadre{padding-bottom:128px;align-content:center}.wokp__dit{left:0;right:0;top:auto;bottom:max(18px,2.6svh);translate:none;display:grid;justify-items:center}.wokp__dit p{margin:8px 0 0}.wokp__rang{left:50%;right:auto;top:auto;bottom:max(16px,2.4svh);translate:-50% 0;display:flex;gap:190px}.wokp__rang button{width:66px}}
-@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(133vw,62svh)}.wokp__fenetre{--s:.5}.figurine{height:auto;width:56%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}.wokp__rang{gap:150px}.wokp__rang button{width:60px}}
+@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(128vw,60svh);padding-top:78px}.wokp__fenetre{--s:.5}.figurine{height:auto;width:56%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}.wokp__rang{gap:150px}.wokp__rang button{width:60px}}
 
 /* ---------- La boule d'objets (outils/sites/pieces/sphere de SEA) ---------- */
 .boule{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--nuit)}
