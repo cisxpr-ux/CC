@@ -38,7 +38,7 @@ modules/                  une section, un dossier : ses scripts et sa feuille
 noyau/                    le commun
 ├── styles/               polices, commun (page et fiches), base (la page), fenetre, bordures, plein
 ├── detecteur/            le détecteur de bugs : guet.js en premier, veille.js ensuite
-├── appareils/            le MacBook et l'iPhone de face, partagés par les fiches et « Mes projets »
+├── appareils/            le MacBook et l'iPhone de face, pour les fiches et « Mes projets » ; l'iPhone en 3D
 ├── ordinateur/           le Mac en 3D : clavier, îlot, ordinateur
 ├── porte.js              premier script après le guet : fermée, elle renvoie à entree/
 └── bordures.js, plein.js, gestes.js, goutte.js, glyphes.js, carte.js, modele.js
@@ -84,6 +84,6 @@ cerveau/                  outils.json, lu par « Ses outils » ; releve.mjs le r
 - `images/enseigne/`, `images/mur/` : des planches faites avec ChatGPT. `images/projets/gusto/da/` : refaites par `images.py` ; les tenders de Hashtag : `tenders.py`.
 - `images/architecture/cerveau.webp` : une vue de SEA réduite et floutée avant d'entrer ici ; jamais l'original.
 - `films/` : filmés image par image, à 60 images par seconde, sinon Chrome ralentit toute la page ; celui du Coran est flouté dans le fichier.
-- `modules/console/ecrans/responsive/iphone-15.glb` : fiedleradam358, CC BY 4.0. Les auteurs des modèles sont dans les Crédits d'`index.html`.
+- `noyau/appareils/iphone-15.glb` : fiedleradam358, CC BY 4.0. Les auteurs des modèles sont dans les Crédits d'`index.html`.
 
 Les sites montrés sont des maquettes : les Crédits le disent. Inspirations : SEA, `outils/3DWEB/inspirations.md`.

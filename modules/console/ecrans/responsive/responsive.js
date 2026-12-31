@@ -2,7 +2,8 @@
 // autrement dans chacun. Aucun mot : la pomme, et les appareils.
 //   RESPONSIVE(e, gagner) → { preparer, montrer, cacher }   toucher un appareil l'amène devant ; tirer celui de
 //     devant le fait tourner, il revient de face. Sans personne, la ronde avance seule.
-// Les modèles : le Mac, noyau/ordinateur/ ; l'iPhone 15, iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY
+// Les modèles : le Mac, noyau/ordinateur/ ; l'iPhone 15, noyau/appareils/iphone-15.glb, celui de Cab Store
+// (fiedleradam358, CC BY
 // 4.0) ; l'iPad, ipad.js. Leurs écrans : images/responsive/, pris sur le site à 1440, 834 et 393 points de large.
 const RESPONSIVE = (e, gagner) => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), meler = (a, b, k) => a + (b - a) * k, doux = t => t * t * (3 - 2 * t), TOUR = Math.PI * 2, NOMS = ['MacBook', 'iPad', 'iPhone'], ALU = '#c3c6cd', LOIN = 34;
@@ -15,7 +16,7 @@ const RESPONSIVE = (e, gagner) => {
   const dalle = (l, h, f, haut, photo, dessus, retourne = true) => { const c = Object.assign(document.createElement('canvas'), { width: Math.round(l * f), height: Math.round(h * f) }), g = c.getContext('2d'); g.scale(f, f); g.imageSmoothingQuality = 'high'; g.fillStyle = '#17130f'; g.fillRect(0, 0, l, h); g.drawImage(photo, 0, haut, l, h - haut); g.fillStyle = '#000'; dessus?.(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.flipY = retourne; return t; };
   async function monter() {
     while (!window.THREE || typeof ORDINATEUR === 'undefined') await new Promise(ok => setTimeout(ok, 120));
-    const [pomme, ...photos] = await Promise.all([image('images/apple.svg'), ...['mac', 'ipad', 'iphone'].map(p => image(`images/responsive/${p}.webp`)), apporter('noyau/modele.js'), apporter('modules/console/ecrans/responsive/ipad.js')]).then(r => r.slice(0, 4)), corps = await CabModele('modules/console/ecrans/responsive/iphone-15.glb'); await souffler(); if (!toile.isConnected) return;   // l'écran a été quitté pendant le chargement
+    const [pomme, ...photos] = await Promise.all([image('images/apple.svg'), ...['mac', 'ipad', 'iphone'].map(p => image(`images/responsive/${p}.webp`)), apporter('noyau/modele.js'), apporter('modules/console/ecrans/responsive/ipad.js')]).then(r => r.slice(0, 4)), corps = await CabModele('noyau/appareils/iphone-15.glb'); await souffler(); if (!toile.isConnected) return;   // l'écran a été quitté pendant le chargement
     rendu = new THREE.WebGLRenderer({ canvas: toile, alpha: true, antialias: true, powerPreference: 'high-performance' }); rendu.toneMapping = THREE.NeutralToneMapping; rendu.toneMappingExposure = 1.05; monde = new THREE.Scene(); ORDINATEUR.eclairer(monde, rendu).castShadow = false; rendu.shadowMap.enabled = false; oeil = new THREE.PerspectiveCamera(2 * Math.atan(5 / LOIN) * 180 / Math.PI, 1, 4, 80); oeil.position.z = LOIN; await souffler();
     /* La pomme, sombre et lisse, prise sur son vrai tracé */
     const c = Object.assign(document.createElement('canvas'), { width: 256, height: Math.round(256 * pomme.height / pomme.width) }), p = c.getContext('2d'); p.drawImage(pomme, 0, 0, c.width, c.height); p.globalCompositeOperation = 'source-in'; p.fillStyle = '#fff'; p.fillRect(0, 0, c.width, c.height); const carte = new THREE.CanvasTexture(c); carte.colorSpace = THREE.SRGBColorSpace; carte.anisotropy = 8;
