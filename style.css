@@ -303,10 +303,7 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .visite__pizza{position:absolute;left:67.7%;top:8px;width:30%}
 .visite--gusto b{position:absolute;left:8.5%;width:57%;top:2px;height:92px;display:grid;place-items:center;font:400 23px/1 Caprasimo,serif;letter-spacing:.04em;color:#3a1605;mix-blend-mode:multiply}
 .visite--gusto:active{rotate:-7deg}
-.visite--cheznous{place-items:center;background:url(images/boutons/ticket.webp) 0 2px/100% 95px no-repeat;rotate:-1.5deg;transform-origin:50% 0}
-.visite--cheznous img{width:74%}
-.visite--cheznous::before,.visite--cheznous::after{content:"";position:absolute;top:-9px;width:27%;aspect-ratio:3.28;background:url(images/boutons/scotch.webp) 50%/100% 100% no-repeat}
-.visite--cheznous::before{left:-7%;rotate:-27deg}.visite--cheznous::after{right:-7%;rotate:25deg}
+.visite--cheznous{place-items:center;transform-origin:50% 0}.visite--cheznous img{width:100%}
 .visite--cheznous:active{scale:.96}
 @keyframes visite-tourne{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.visite__rond svg{animation:none}}

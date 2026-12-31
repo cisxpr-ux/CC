@@ -1,19 +1,19 @@
 // Les sites, chacun sur son côté, dans une fenêtre penchée. Elle montre le vrai loader du site, figé. On clique : la fenêtre s'agrandit, le loader part, et on est dans le vrai site.
 // La page de la fenêtre a la taille du navigateur : une fois ouverte, le site est à l'échelle 1, et la fenêtre tient toujours en entier. La croix la remet sur son loader.
-// Le bouton de chaque site est un vrai bouton de chez lui : la fourchette de Hashtag, la pelle de Gusto, l'étiquette de Chez Nous et son mot en viande (SEA, outils/3DWEB/sites) ; il fait son geste, puis on entre.
+// Le bouton de chaque site est un vrai bouton de chez lui : la fourchette de Hashtag, la pelle de Gusto, la plaque émaillée de Chez Nous (SEA, outils/3DWEB/sites) ; il fait son geste, puis on entre.
 // Sous lui, de la même largeur, « Direction artistique » mène à la fiche (projets/<id>/), écrit sur un objet de chez lui aussi : un coup de pinceau, le rabat d'un carton à pizza, la devanture du kebab.
 {
   const zone = document.querySelector('.sites'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, BARRE = 30, BORD = 10;
   const BOUTONS = {
     hashtag: 'Visiter<span class="visite__rond"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="visite-tour" d="M42 42m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0" fill="none"/><text textLength="204"><textPath href="#visite-tour" textLength="204">ONLY YOU MATTER • </textPath></text></svg><i></i></span><img class="visite__goutte" src="images/boutons/goutte.webp" alt=""><img class="visite__fourchette" src="images/boutons/fourchette.webp" alt="" width="900" height="149"><img class="visite__cri" src="images/boutons/grrrr-cri.webp" alt="">',
     gusto: '<img class="visite__bois" src="images/boutons/pelle.webp" alt="" width="820" height="285"><img class="visite__pizza" src="images/boutons/pizza.webp" alt="" width="460" height="460"><b>Visiter</b>',
-    cheznous: '<img src="images/boutons/visiter-viande.webp" alt="" width="560" height="174">',
+    cheznous: '<img src="images/boutons/visiter-cheznous.webp" alt="" width="744" height="240">',
   };
-  // Le geste de chacun : la fourchette se secoue, crie et goutte ; la pizza saute de la pelle ; l'étiquette se balance
+  // Le geste de chacun : la fourchette se secoue, crie et goutte ; la pizza saute de la pelle ; la plaque se balance
   const GESTES = {
     hashtag: b => { b.querySelector('.visite__fourchette').animate([{ rotate: '0deg' }, { rotate: '-5deg' }, { rotate: '4deg' }, { rotate: '-3deg' }, { rotate: '2deg' }, { rotate: '0deg' }], 520); b.querySelector('.visite__cri').animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1.1, offset: .25 }, { opacity: 1, scale: 1, offset: .75 }, { opacity: 0, scale: .9 }], { duration: 760, easing: 'cubic-bezier(.3,1.4,.5,1)' }); b.querySelector('.visite__goutte').animate([{ opacity: 0, translate: '0 0', scale: '.6 .5' }, { opacity: 1, translate: '0 2px', scale: 1, offset: .3 }, { opacity: 0, translate: '0 44px', scale: '.8 1.2' }], { duration: 900, easing: 'ease-in' }); },
     gusto: b => b.querySelector('.visite__pizza').animate([{ transform: 'none', easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: 'translateY(-46%) scale(1.16) rotate(190deg)', offset: .48, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: 'scale(1.05,.95) rotate(360deg)', offset: .84 }, { transform: 'rotate(360deg)' }], 720),
-    cheznous: b => b.animate([{ rotate: '-1.5deg' }, { rotate: '7deg', offset: .16 }, { rotate: '-7deg', offset: .36 }, { rotate: '4deg', offset: .56 }, { rotate: '-3deg', offset: .76 }, { rotate: '-1.5deg' }], 1100),
+    cheznous: b => b.animate([{ rotate: '0deg' }, { rotate: '7deg', offset: .16 }, { rotate: '-7deg', offset: .36 }, { rotate: '4deg', offset: .56 }, { rotate: '-3deg', offset: .76 }, { rotate: '0deg' }], 1100),
   };
   let interdit = false, ouverte = null;
   // La barre de défilement du site laisse une gouttière blanche à droite : sa largeur, mesurée ici, sort du cadre
