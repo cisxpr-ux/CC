@@ -2,6 +2,7 @@
 <html lang="fr" class="avant-entree en-charge">
 <head>
 <meta charset="utf-8">
+<script src="noyau/detecteur/guet.js"></script>
 <script src="noyau/porte.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charles Clément, portfolio</title>
@@ -260,22 +261,25 @@
 <script src="contenu/projets/cheznous.js"></script>
 <script src="contenu/projets/cab.js"></script>
 <script src="contenu/projets/ordre.js"></script>
+<!-- Le commun : ce que les sections appellent -->
+<script src="noyau/gestes.js"></script>
+<script src="noyau/carte.js"></script>
+<script src="noyau/glyphes.js"></script>
+<script src="noyau/goutte.js"></script>
+<script src="noyau/appareils/appareils.js"></script>
 <!-- Les sections -->
 <script src="modules/sites/sites.js"></script>
-<script src="noyau/appareils/appareils.js"></script>
 <script src="modules/vitrine/vitrine.js"></script>
+<!-- Les bordures et le plein écran, une fois les sites et les projets écrits dans la page -->
 <script src="noyau/bordures.js"></script>
 <script src="noyau/plein.js"></script>
-<script src="noyau/goutte.js"></script>
+<!-- La suite des sections -->
 <script src="modules/tete/tete.js"></script>
 <script src="modules/boule/boule.js"></script>
-<script src="noyau/gestes.js"></script>
 <script src="modules/applis/applis.js"></script>
 <script src="modules/credits/credits.js"></script>
 <script src="modules/agence/agence.js"></script>
 <script src="modules/trace/trace.js"></script>
-<script src="noyau/carte.js"></script>
-<script src="noyau/glyphes.js"></script>
 <script src="modules/agence/ticket.js"></script>
 <script src="modules/agence/mur.js"></script>
 <script src="modules/vol/vol.js"></script>
@@ -299,6 +303,7 @@
 <script src="modules/console/ecrans/cerveau.js"></script>
 <script src="modules/console/ecrans/ecrans.js"></script>
 <script src="modules/console/console.js"></script>
+<script type="module" src="noyau/detecteur/veille.js"></script>
 <script type="module" src="modules/ouverture/ouverture.js"></script>
 </body>
 </html>
