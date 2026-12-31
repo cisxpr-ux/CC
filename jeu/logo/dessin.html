@@ -46,5 +46,7 @@ poser(X, 4.75, -.2, 0, .06, -.1, 0, 1.06);
 /* L'apostrophe : un petit cube qui tombe */
 poser(cube(.9, [ROSE, VERT, OCRE, BLEU, VERT, ROUGE]), 7.72, 3.02, .8, .5, -.62, -.3);
 poser(Z, 8.42, -2.58, 0, -.05, -.18, -.05, .97);
-r.render(s, oeil); document.title = 'fait';
+/* #n : une pièce seule, de gauche à droite ; logo/finir.py les ourle une par une, puis les espace toutes pareil */
+const pieces = s.children.filter(o => !o.isLight); if (location.hash) pieces.forEach((o, i) => { o.visible = i === +location.hash.slice(1); });
+r.render(s, oeil); document.title = `fait ${pieces.length}`;
 </script>

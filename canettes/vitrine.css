@@ -1,0 +1,42 @@
+/* La section de canettes d'un site, seule, dans l'écran de la console : une seule scène du haut au bas (Clément, 31/12/2026, 16 h 15). Chaque site garde sa police, ses couleurs et son décor ; ici, seulement les places :
+   son titre en haut, la canette, son nom au centre entre les flèches, et sur la dernière ligne les projets à gauche (posés par la console) et celui-ci à droite. --bande : la hauteur de cette ligne, donnée par la console. */
+html,body{height:100%;margin:0;overflow:clip;scrollbar-gutter:auto;overscroll-behavior:none;background:none}
+body{padding:0;opacity:1;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+img{-webkit-user-drag:none}
+:root{--bande:84px;--bas:clamp(76px,11vh,96px);--marge-v:clamp(20px,3.6vw,46px)}
+.projet{position:absolute;z-index:200;right:var(--marge-v);bottom:0;height:var(--bande);display:grid;align-items:center;margin:0;font-size:calc(var(--bande)*.34);line-height:1;white-space:nowrap;pointer-events:none;color:#fff}
+body>.boissons>.projet{position:absolute;z-index:200;color:inherit}
+.boissons .monte,.boissons .monte>*{opacity:1;transform:none;translate:none}
+.boissons>.boissons__fond{width:100%;height:100%}
+body>.boissons{position:absolute;inset:0;height:auto;min-height:0;margin:0;padding:0;border:0;--x:var(--marge-v)}
+/* la scène descend jusqu'au nom ; le décor, lui, va jusqu'en bas */
+body>.boissons>.boissons__scene{position:absolute;left:0;right:0;top:var(--ciel,2vh);width:100%;height:calc(100vh - var(--ciel,2vh) - var(--bande) - var(--bas));margin:0}
+body>.boissons>h2{position:absolute;left:var(--marge-v);top:4.4vh;width:max-content;margin:0;padding:0}
+body>.boissons>.boissons__pied{position:absolute;left:var(--marge-v);right:var(--marge-v);bottom:var(--bande);height:var(--bas);display:block;margin:0;padding:0}
+.boissons__rang,.boissons .fourchette,.boissons__ligne>b,#b-prix,.boissons__ligne h3 span,body>.boissons::before,body>.boissons::after{display:none}
+body>.boissons .boissons__ligne,body>.boissons .boissons__mots{position:absolute;inset:0 88px;width:auto;display:flex;flex-direction:row;align-items:center;justify-content:center;margin:0;padding:0;border:0}
+.boissons__gestes{position:static;margin:0}
+/* les flèches encadrent le nom, chacune dans sa case de 44 px au moins une fois à l'écran */
+.boissons__pied .boissons__fleches,.boissons__pied .fleches{position:absolute;inset:0;display:flex;justify-content:center;gap:var(--nom-l,min(560px,100% - 176px));align-items:center;pointer-events:none}
+.boissons__pied .boissons__fleches button,.boissons__pied .fleches button{flex:none;pointer-events:auto;margin:0}
+.seule .boissons__pied .boissons__fleches,.seule .boissons__pied .fleches{display:none}
+
+[data-projet=hashtag] .boissons h2{font-size:clamp(24px,3.4vw,42px)}
+[data-projet=hashtag] .projet{font-family:"Bowlby One",Impact,sans-serif;text-transform:uppercase}
+[data-projet=hashtag] .boissons h3{font-size:clamp(26px,3.6vw,44px)}
+[data-projet=gusto] .boissons>.projet{font-family:Caprasimo,serif;color:var(--brun)}
+[data-projet=gusto] .boissons h2{font-size:clamp(26px,3.6vw,44px)}
+[data-projet=gusto] .boissons__mots b{height:auto;font-size:clamp(30px,4.2vw,50px)}
+[data-projet=cheznous] .projet{font-family:"Chez Nous",Impact,sans-serif;text-transform:uppercase}
+[data-projet=cheznous] .boissons{--ciel:14vh}
+[data-projet=cheznous] .boissons .geant{top:3.6vh;left:0;right:0;width:auto;display:flex;justify-content:center;gap:clamp(12px,1.6vw,20px)}
+[data-projet=cheznous] .boissons .geant .mot{width:auto;height:clamp(30px,8vh,54px)}
+[data-projet=cheznous] .boissons__ligne h3{justify-content:center;font-size:clamp(34px,4.4vw,54px)}
+[data-projet=obg] #canettes{position:absolute;inset:0;overflow:clip;--haut:calc(100vh - var(--ciel) - var(--bande) - var(--bas));--ciel:15vh;--titre-obg:clamp(38px,min(6.2vw,10vh),74px);--nom-obg:clamp(32px,4vw,50px)}
+[data-projet=obg] .projet{font-family:bx-titan,Impact,sans-serif}
+@media(max-width:760px){
+  .projet{font-size:calc(var(--bande)*.25)}
+  body>.boissons{--ciel:13vh}
+  body>.boissons>h2{left:0;right:0;width:auto;text-align:center}
+  [data-projet=cheznous] .boissons{--ciel:17vh}
+}

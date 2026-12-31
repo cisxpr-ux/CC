@@ -88,11 +88,11 @@ const MENU = [
     { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0' },
   ] },
   { id: 'applis', nom: 'Applis', dit: 'Je code mes outils.', photo: s_('applis'), lignes: [
-    { id: 'carnet', nom: 'L’architecture', mot: 'SEA et ses bras', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff' },
+    { id: 'carnet', nom: 'L’architecture', mot: 'Sur demande', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff' },
     { id: 'maison', nom: 'Le responsive', mot: 'Tous les écrans', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff' },
   ] },
   { id: 'ia', nom: 'SEA', dit: 'SEA travaille avec moi.', photo: s_('ia'), lignes: [
-    { id: 'parole', nom: 'Son cerveau', mot: 'Pose une question', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1' },
+    { id: 'parole', nom: 'Ses outils', mot: 'Ceux d’aujourd’hui', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1' },
     { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1' },
   ] },
 ];

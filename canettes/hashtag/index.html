@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Copie du module de canettes de « #Bangers », montée par canettes/monter.mjs : ne rien corriger ici, on corrige chez le site. -->
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>#Bangers</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../vitrine.css">
+<script>{ const e = +new URLSearchParams(location.search).get('e') || 1, net = devicePixelRatio; Object.defineProperty(window, 'devicePixelRatio', { get: () => Math.max(.6, net * e) }); }   // la toile a la finesse de ce qu'on voit, pas de la page</script>
+<body data-projet="hashtag">
+<section class="boissons" id="boissons" aria-label="Nos drinks">
+  <div class="boissons__fond"></div>
+  <div class="boissons__flot"></div>
+  <div class="boissons__papier" aria-hidden="true"></div>
+  <h2>Nos drinks</h2>
+  <div
+    class="boissons__scene"
+    tabindex="0"
+    role="group"
+    aria-label="Glisse pour changer de boisson, appuie pour voir sa fiche, tiens-la pour la tourner"
+  >
+    <i class="boissons__tag" aria-hidden="true"></i><canvas aria-hidden="true"></canvas>
+    <div class="boissons__photos" aria-hidden="true"></div>
+    <p class="boissons__autres" aria-hidden="true">
+      <svg viewBox="0 0 120 74" aria-hidden="true">
+        <path d="M113 60C92 71 47 66 17 27" />
+        <path d="M43 25C33 26 23 24 13 19c1 11 1 21-3 32" /></svg
+      ><span>Touche là</span>
+    </p>
+  </div>
+  <div class="boissons__pied">
+    <div class="boissons__ligne" aria-live="polite">
+      <h3></h3>
+      <b></b>
+    </div>
+    <div class="boissons__gestes">
+      <div class="boissons__fleches">
+        <button aria-label="Boisson précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.6 8.4 12l6.2 6.4" /></svg></button
+        ><button aria-label="Boisson suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.6 15.6 12l-6.2 6.4" /></svg>
+        </button>
+      </div>
+      <a class="fourchette">Commander</a>
+    </div>
+    <div class="boissons__rang"></div>
+  </div>
+</section>
+<p class="projet">#Bangers</p>
+<script>window.HB={"fourchette":{"u":"i/a6f2f20116.webp","l":900,"h":149},"goutte":{"u":"i/bbab4ea8ae.webp","l":40,"h":40},"e-caprisun-dos":{"u":"i/66ec0c5de9.webp","l":840,"h":1200},"e-caprisun":{"u":"i/e40d4f08fd.webp","l":840,"h":1200},"e-dr-pepper-black-berry":{"u":"i/7f8214036a.webp","l":768,"h":1024},"e-dr-pepper-cherry":{"u":"i/b8e70221db.webp","l":768,"h":1024},"e-dr-pepper-coconut":{"u":"i/8773a4dc1f.webp","l":768,"h":1024},"e-dr-pepper-strawberry":{"u":"i/5e4ef59802.webp","l":768,"h":1024},"e-dr-pepper":{"u":"i/f442019959.webp","l":768,"h":1024},"e-evian":{"u":"i/4b929110ef.webp","l":1024,"h":571},"e-fanta-berry":{"u":"i/22e66d36e9.webp","l":768,"h":1024},"e-ice-tea":{"u":"i/d061fdd544.webp","l":768,"h":1024},"e-lettrage":{"u":"i/15ca64c741.webp","l":1383,"h":729},"e-oasis-pomme-poire":{"u":"i/e4d4c211d0.webp","l":768,"h":1024},"e-oasis-tropical":{"u":"i/ac9bdb5741.webp","l":768,"h":1024},"e-pepsi-cherry":{"u":"i/f557172bf8.webp","l":768,"h":1024},"e-pepsi-max-mango":{"u":"i/5bc4878688.webp","l":768,"h":1024},"e-pepsi-max":{"u":"i/9191b906bd.webp","l":768,"h":1024},"e-pepsi":{"u":"i/fb99ca25b9.webp","l":768,"h":1024},"e-san-pellegrino":{"u":"i/987965a521.webp","l":1024,"h":1965},"v-caprisun":{"u":"i/478b4d5498.webp","l":380,"h":640},"v-dr-pepper-black-berry":{"u":"i/132b95ea6d.webp","l":333,"h":640},"v-dr-pepper-cherry":{"u":"i/3c354bb53e.webp","l":333,"h":640},"v-dr-pepper-coconut":{"u":"i/e3815cf86f.webp","l":333,"h":640},"v-dr-pepper-strawberry":{"u":"i/93c87cf26e.webp","l":333,"h":640},"v-dr-pepper":{"u":"i/6dcae3d6eb.webp","l":248,"h":640},"v-evian":{"u":"i/eac1401d3c.webp","l":190,"h":640},"v-fanta-berry":{"u":"i/10637f717a.webp","l":333,"h":640},"v-ice-tea":{"u":"i/18f7eeeb07.webp","l":248,"h":640},"v-oasis-pomme-poire":{"u":"i/4068857962.webp","l":248,"h":640},"v-oasis-tropical":{"u":"i/3b3ffd5969.webp","l":248,"h":640},"v-pepsi-cherry":{"u":"i/e7874053b9.webp","l":248,"h":640},"v-pepsi-max-mango":{"u":"i/6648d654db.webp","l":248,"h":640},"v-pepsi-max":{"u":"i/da7e7ca815.webp","l":248,"h":640},"v-pepsi":{"u":"i/cdee5992d6.webp","l":248,"h":640},"v-san-pellegrino":{"u":"i/617d9bb558.webp","l":172,"h":640},"f-ananas":{"u":"i/27cf3d1f0b.webp","l":208,"h":198},"f-cerise":{"u":"i/a9aabb1d45.webp","l":108,"h":194},"f-cerises":{"u":"i/8c8475c559.webp","l":189,"h":192},"f-coco-morceau":{"u":"i/6c7cbee381.webp","l":192,"h":166},"f-coco":{"u":"i/d97781b6ec.webp","l":192,"h":188},"f-fraise-demi":{"u":"i/6abccc506c.webp","l":163,"h":187},"f-fraise":{"u":"i/4d31c93d3e.webp","l":149,"h":195},"f-framboises":{"u":"i/30edc9dc6e.webp","l":206,"h":142},"f-glace-eclat":{"u":"i/40c3d1e3cd.webp","l":201,"h":190},"f-glacon":{"u":"i/04fbf49d26.webp","l":179,"h":188},"f-glacons":{"u":"i/62edc73ef3.webp","l":264,"h":193},"f-gouttes":{"u":"i/aedc157316.webp","l":210,"h":222},"f-mangue-tranche":{"u":"i/d8b69c1599.webp","l":211,"h":142},"f-mangue":{"u":"i/8ff2cf8cc9.webp","l":211,"h":174},"f-mure":{"u":"i/150703dd90.webp","l":138,"h":158},"f-mures":{"u":"i/5593fa97c5.webp","l":204,"h":164},"f-myrtilles":{"u":"i/a40a3f4891.webp","l":184,"h":138},"f-orange-quartier":{"u":"i/174a21b0d6.webp","l":196,"h":180},"f-orange":{"u":"i/0140d0c53c.webp","l":194,"h":195},"f-passion":{"u":"i/afb4bdaa69.webp","l":183,"h":183},"f-peche-quartier":{"u":"i/26b3b03cf2.webp","l":189,"h":171},"f-peche":{"u":"i/1e8976f13b.webp","l":201,"h":195},"f-poire-demi":{"u":"i/cc08ae4f17.webp","l":156,"h":219},"f-poire":{"u":"i/0997dcfaeb.webp","l":146,"h":222},"f-pomme-tranche":{"u":"i/1d8f369a98.webp","l":186,"h":173},"f-pomme":{"u":"i/dd5a5df04f.webp","l":199,"h":206},"f-the-feuille":{"u":"i/34ddf58750.webp","l":159,"h":177},"f-the":{"u":"i/80d2ac230a.webp","l":224,"h":206},"k-ordi-feuille":{"u":"i/6daef5f58c.webp","l":1600,"h":1000},"k-tel-feuille":{"u":"i/aa10e39dfc.webp","l":840,"h":1820},"m-couvercle":{"u":"i/03989cb3a4.glb"},"m-poche":{"u":"i/9d71fd55b3.glb"},"scene3d":"scene3d.js"}</script>
+<script type="module" src="page.js"></script>
+<script src="../vitrine.js"></script>
+</html>
