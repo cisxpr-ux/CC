@@ -120,14 +120,13 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .osc__son .osc__muet,.osc__son[data-muet] .osc__onde{display:none}
 .osc__son[data-muet] .osc__muet{display:block}
 /* Ce que montre la ligne choisie, à droite ; debout, en bas */
-.osc__vue{position:absolute;right:6.5cqw;top:26cqh;width:min(43cqw,88cqh);height:60cqh;perspective:1400px;pointer-events:none}
+.osc__vue{--loin:1400px;position:absolute;right:6.5cqw;top:26cqh;width:min(43cqw,88cqh);height:60cqh;pointer-events:none}
 .osc__ecran:not(.est-la){visibility:hidden}
-.osc__ecran{position:absolute;inset:0;display:grid;align-items:center;transform-style:preserve-3d}
-.osc__ecran .fenetre{--barre:34px;--s:1.1;pointer-events:auto}
+.osc__ecran{position:absolute;inset:0;display:grid;align-items:center;perspective:var(--loin)}
+/* À plat dans sa perspective : sinon Chrome vise à côté de la page posée dedans, et ni la molette ni le clic ne l'atteignent */
+.osc__ecran .fenetre{transform-style:flat;--barre:34px;--s:1.1;pointer-events:auto}
 .osc__ecran .fenetre__corps{container-type:inline-size}
 .osc__ecran .fenetre__barre{white-space:nowrap}
-.osc__compte{display:grid;place-items:center;height:36px;padding:0 14px;border-radius:12px;background:rgb(0 0 0/.42);color:#fff;font:800 16px/1 Anybody,Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default}
-.osc__compte.est-gagne{background:#fff;color:#17181b}
 .osc__phrase,.osc__place{position:absolute;left:calc(19cqw - clamp(34px,9.4cqh,70px)/2);top:64cqh}
 .osc__place{width:29cqw;height:26cqh;visibility:hidden}   /* la place libre, à gauche de l'écran : la phrase s'y règle */
 .osc__phrase{margin:0;width:max-content;font-size:40px;line-height:1.14;white-space:nowrap;pointer-events:none}
@@ -228,13 +227,13 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .osc__lignes{position:relative;height:56px;font-size:14px}
 .osc__lignes .dmo__menu{position:relative;inset:auto}
 .osc__lignes .dmo__menu button{height:46px;padding:0 20px;font-size:16px;font-weight:700}
-.est-debout .osc__vue{left:0;right:0;top:218px;width:min(84cqw,620px);height:auto;bottom:92px;margin-inline:auto;perspective:1100px}
+.est-debout .osc__vue{left:0;right:0;top:218px;width:min(84cqw,620px);height:auto;bottom:92px;margin-inline:auto;--loin:1100px}
 .est-debout .osc__ecran{align-items:center}
 .est-debout .osc__ecran .fenetre{--barre:36px;--s:.55}
 .est-debout .osc__phrase,.est-debout .osc__place{left:24px;top:auto;bottom:20px}
 .est-debout .osc__phrase{right:24px;margin-inline:auto}
 .est-debout .osc__place{width:calc(100cqw - 48px);height:52px}
-.est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 390px))}
+.est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 288px - 33cqw))}   /* plus il est large, plus il penche : la phrase garde son air dessous */
 .est-debout .dsg{font-size:.8em}
 .est-debout .osc__data .dmo__menu{font-size:.8em}
 
@@ -280,7 +279,16 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .site__dit p{margin:16px 0 30px;white-space:nowrap}
 /* Son bouton à lui, repris de son site : même place, même hauteur, sa matière */
 /* Sa fiche : la direction artistique, les écrans, ce que Clément a fait (projets/) */
-.fiche{display:block;width:max-content;margin-top:34px;font-weight:700;text-decoration:underline wavy 2px var(--accent);text-underline-offset:7px}
+/* « Direction artistique » : un objet du site, large comme son bouton Visiter */
+.fiche{position:relative;display:grid;place-items:center;width:264px;margin-top:40px;white-space:nowrap;line-height:1}
+.fiche b{position:relative;font-weight:400}
+.fiche:active{scale:.96}
+.fiche--hashtag{height:74px;color:#1d0a22;font-family:"Knewave",Impact,sans-serif;font-size:23px}
+.fiche--hashtag::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat;mask:url(images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat}
+.fiche--hashtag b{rotate:-1.5deg}
+.fiche--gusto{height:62px;padding-top:6px;color:#8f0d17;font-family:Caprasimo,serif;font-size:21px}
+.fiche--gusto::before{content:"";position:absolute;inset:0;background:url(images/projets/gusto/carton.webp) 50% 37%/112% auto;clip-path:polygon(0 24%,5% 0,40% 0,42% 12%,58% 12%,60% 0,95% 0,100% 24%,100% 100%,0 100%)}
+.fiche--cheznous{height:119px;padding-top:26px;background:url(images/projets/cheznous/store.webp) 50%/100% 100% no-repeat;color:#d91e16;font-family:"Chez Nous",Impact,sans-serif;font-size:25px;text-transform:uppercase}
 .visite{position:relative;display:grid;align-items:center;width:264px;height:98px;text-align:left}
 .visite--hashtag{grid-template-columns:auto 62px;grid-template-rows:62px;column-gap:20px;justify-content:start;align-content:start;font:400 26px/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}
 .visite img{height:auto}
@@ -321,7 +329,8 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .dedans .barre{visibility:hidden}
 /* Au téléphone : l'écran d'abord, au milieu ; dessous, tout tient sur les deux marges : le nom et ce que c'est, le bouton et la fiche. Rien de petit au centre (Clément, 31/12/2026, 6 h 17) */
 @media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:46px;align-content:center;min-height:100svh;padding-block:104px 130px}.site .site__dit,.site--gauche .site__dit{order:1}.site__scene,.site--gauche .site__scene{width:min(74%,29svh);justify-self:center}.fenetre__vue{background-image:var(--tel)}
-.site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit .visite{zoom:.8}.fiche{margin:0;padding-block:12px;font-size:17px}}
+.site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit :is(.visite,.fiche){zoom:.62}.fiche{margin:0}}
+@media(max-width:380px){.site__dit :is(.visite,.fiche){zoom:.57}}
 
 /* ---------- SEA : le curseur, son nom, sa traînée ---------- */
 main{position:relative}
@@ -656,7 +665,8 @@ main{position:relative}
 .est-debout .pce iframe{height:91%}
 .est-debout :is(.pce--jeu,.pce--panier,.pce--cerveau) iframe{height:100%}
 .pce--jeu{background:#efe5d2 url(jeu/grande-jeux.webp) 50%/cover}
-.pce--panier{background:#eceae4}
+.pce--panier{background:#eceae4 url(images/stickers/panier.webp) 50%/auto 34% no-repeat}   /* le temps que la boutique arrive */
+[data-demo=paiement] .pce--panier{background-image:url(images/stickers/paiement.webp)}
 .pce__sauce{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .osc__data .pce__splash{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 3%;pointer-events:none;color:#fff;font:400 6.1em/1 "Bowlby One",Impact,sans-serif}
 .pce__splash span{display:flex}
@@ -691,9 +701,9 @@ main{position:relative}
 .robe__voir{grid-area:voir;justify-self:start;align-self:center;position:relative;display:block;white-space:nowrap;transition:scale .35s var(--glisse),rotate .35s var(--glisse)}
 .robe:active .robe__voir{scale:.95;rotate:-1.5deg}
 .robe__voir b{font-weight:400}
-.robe--hashtag .robe__voir{width:270px;padding-bottom:52px;font:400 25px/1.1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}.robe--hashtag .robe__voir img{position:absolute;left:0;bottom:0;width:100%;height:auto}
-.robe--gusto .robe__voir{width:290px}.robe--gusto .robe__voir img{width:100%;height:auto}.robe--gusto .robe__voir b{position:absolute;left:7%;top:0;width:60%;height:100%;display:grid;place-items:center;color:#3a1605;font:400 20px/1 Caprasimo,serif}
-.robe--cheznous .robe__voir{display:grid;place-items:center;width:262px;height:94px;background:url(images/boutons/ticket.webp) 50%/100% 100% no-repeat;rotate:-1.5deg;color:#d91e16;font:400 34px/1 "Chez Nous",Impact,sans-serif;text-transform:uppercase}
+.robe--hashtag .robe__voir{width:310px;padding-bottom:58px;font:400 20px/1.1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}.robe--hashtag .robe__voir img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.robe--gusto .robe__voir{width:350px}.robe--gusto .robe__voir img{width:100%;height:auto}.robe--gusto .robe__voir b{position:absolute;left:7%;top:0;width:60%;height:100%;display:grid;place-items:center;color:#3a1605;font:400 19.5px/1 Caprasimo,serif}
+.robe--cheznous .robe__voir{display:grid;place-items:center;width:262px;height:94px;background:url(images/boutons/ticket.webp) 50%/100% 100% no-repeat;rotate:-1.5deg;color:#d91e16;font:400 25px/1 "Chez Nous",Impact,sans-serif;text-transform:uppercase}
 .robe--cheznous .robe__voir::before{content:"";position:absolute;left:34%;top:-13px;width:32%;aspect-ratio:3.28;background:url(images/boutons/scotch.webp) 50%/100% 100% no-repeat}
 .robe--cab .robe__voir{display:flex;align-items:center;gap:14px;height:60px;padding:0 24px 0 28px;border-radius:14px;background:#17181b;color:#fff;font:600 20px/1 "Funnel Display",sans-serif}.robe--cab .robe__voir b{font-weight:600}.robe--cab .robe__voir svg{width:22px}
 /* À l'écran large, quatre mises en place */
