@@ -128,14 +128,14 @@
 .bx { all: initial; position: relative; display: block; width: 100%; overflow: hidden; isolation: isolate; padding: var(--bx-zone) 0; color: var(--bx-encre); font: 500 var(--bx-info)/1.2 var(--bx-texte-police); transition: color .3s .15s; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   --bx-haut: clamp(380px, 60vh, 680px); --bx-zone: clamp(48px, 7cqw, 120px); --bx-cote: clamp(20px, 5.2cqw, 92px); --bx-air: 28px; --bx-place: 0px;
   --bx-titre-police: Georgia, serif; --bx-texte-police: system-ui, sans-serif; --bx-titre: clamp(44px, 6.2cqw, 112px); --bx-nom: clamp(28px, 4cqw, 60px); --bx-info: clamp(17px, 1.4cqw, 22px); --bx-fleche: 56px; --bx-arrondi: 50%; --bx-vignette: 58px; --bx-forme-taille: 1.06 }
-button { all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button { all: unset; box-sizing: border-box; cursor:default; -webkit-tap-highlight-color: transparent }
 svg { display: block }
 .bx-fond, .bx-nappe { position: absolute; inset: 0 }
 .bx-fond { overflow: hidden }
 .bx-nappe { will-change: transform, opacity }
 .bx-forme { position: absolute; left: 50%; top: var(--bx-foyer); width: calc(var(--bx-haut) * var(--bx-forme-taille)); height: calc(var(--bx-haut) * var(--bx-forme-taille)); translate: -50% -50% }
 .bx-titre { position: relative; z-index: 2; width: max-content; padding: 0 var(--bx-cote); font: 400 var(--bx-titre)/1.08 var(--bx-titre-police); white-space: nowrap }
-.bx-scene { position: relative; height: var(--bx-haut); cursor: grab; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.bx-scene { position: relative; height: var(--bx-haut); cursor:default; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
 .bx-scene.tient { cursor: grabbing }
 .bx-scene canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .bx-scene:focus-visible ~ .bx-pied .bx-fleches { outline: 3px solid; outline-offset: 6px; border-radius: var(--bx-arrondi) }
@@ -157,7 +157,7 @@ svg { display: block }
 .bx-rang img { height: var(--bx-vignette); width: auto; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.2); -webkit-user-drag: none }
 .bx-peu .bx-rang { justify-content: flex-start; gap: 24px }
 .bx-rang [aria-pressed=true] img { transform: scale(1.28) }
-.bx-action { display: inline-grid; place-items: center; height: var(--bx-fleche); padding: 0 34px; border-radius: 18px; background: var(--bx-encre); color: var(--bx-sur); font: 400 calc(var(--bx-info) * 1.05)/1 var(--bx-titre-police); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .3s cubic-bezier(.2, .9, .3, 1.4) }
+.bx-action { display: inline-grid; place-items: center; height: var(--bx-fleche); padding: 0 34px; border-radius: 18px; background: var(--bx-encre); color: var(--bx-sur); font: 400 calc(var(--bx-info) * 1.05)/1 var(--bx-titre-police); text-decoration: none; white-space: nowrap; cursor:default; transition: transform .3s cubic-bezier(.2, .9, .3, 1.4) }
 h2 { font: inherit; letter-spacing: inherit }
 .bx [hidden] { display: none }
 .bx-calme.bx, .bx-calme.bx * { transition: none }

@@ -40,7 +40,7 @@ for (const [id, p] of Object.entries(PROJETS)) {
   await batir(p.entree, join(la, 'page.js'), src); await batir(`export * from ${JSON.stringify('./' + basename(p.scene[0]))};`, join(la, p.scene[2]), dirname(join(WEB, p.scene[0])));
   // Tout le style du site bâti : ses polices, ses variables, sa section
   const style = [...page.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'); let manque = 0;
-  writeFileSync(join(la, 'site.css'), style.replace(/url\((['"]?)(i\/[^)'"]+)\1\)/g, (t, q, u) => { try { return `url(${copier(u)})`; } catch { manque++; return t; } }));
+  writeFileSync(join(la, 'site.css'), style.replace(/cursor: ?(pointer|grab)(?=[;}! ])/g, 'cursor:default').replace(/url\((['"]?)(i\/[^)'"]+)\1\)/g, (t, q, u) => { try { return `url(${copier(u)})`; } catch { manque++; return t; } }));
   writeFileSync(join(la, 'index.html'), `${tete(p.nom, '<link rel="stylesheet" href="site.css">\n')}<body data-projet="${id}">\n${html.replace('monte"', 'monte vu"')}<p class="projet">${p.nom}</p>\n<script>window.${p.carte}=${JSON.stringify(carte)}</script>\n<script type="module" src="page.js"></script>\n<script src="../vitrine.js"></script>\n</html>\n`);
   console.log(id, liste.ids.length, 'boissons', Object.keys(carte).length, 'images', manque || '');
 }

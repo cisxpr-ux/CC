@@ -10,7 +10,7 @@ main{position:fixed;inset:calc(var(--laque) + 10px) 0;display:grid;align-content
 main>img{width:min(340px,62vw,46svh);height:auto}
 h1{font:inherit}
 .plis{--c:min(15vw,190px,30svh);display:grid;grid-template-columns:repeat(6,var(--c))}
-.plis button{display:grid;place-items:center;width:var(--c);height:var(--c);min-width:56px;min-height:56px;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.plis button{display:grid;place-items:center;width:var(--c);height:var(--c);min-width:56px;min-height:56px;padding:0;border:0;background:none;color:inherit;cursor:default;touch-action:none;-webkit-tap-highlight-color:transparent}
 .plis button:focus-visible{outline:3px dashed #ffc629;outline-offset:-6px;border-radius:26px}
 .plis svg{width:86%;height:86%;overflow:visible}
 .plis button:nth-child(even){translate:0 9%}

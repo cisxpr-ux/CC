@@ -46,7 +46,7 @@
     <a href="#applis">Applis</a>
     <a href="#agence">Agence</a>
   </nav>
-  <a class="bombe" href="#parler"><span class="bombe__tache"><b>Parler de ton site</b></span><img class="bombe__corps" src="images/enseigne/bombe.webp" alt="" width="150" height="327" draggable="false"></a>
+  <div class="barre__droite"><a class="bombe" href="#parler"><span class="bombe__tache"><b>Parler de ton site</b></span><img class="bombe__corps" src="images/enseigne/bombe.webp" alt="" width="150" height="327" draggable="false"></a><button class="plein" type="button" data-plein></button></div>
 </header>
 
 <main>
@@ -60,12 +60,13 @@
       <canvas class="bureau__yeux" aria-hidden="true"></canvas>
     </div>
     <canvas class="ouverture__lettres" aria-hidden="true"></canvas>
+    <button class="plein ouverture__plein" type="button" data-plein></button>
     <div class="osc" tabindex="0" role="application" aria-label="La console : flèches pour choisir, Entrée pour toucher, Échap pour sortir">
       <button class="osc__exit" type="button" aria-label="Sortir de la console"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><path d="m4 4 16 16M20 4 4 20"/></svg>EXIT</button>
       <div class="osc__vue"></div>
       <div class="osc__croisees"></div>
       <i class="osc__place" aria-hidden="true"></i><p class="osc__phrase"></p>
-      <div class="osc__etat"><button class="osc__compte" type="button" disabled aria-label="0 thème allumé sur 6">0 / 6</button><button class="osc__son" type="button" aria-label="Le son"><svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="osc__onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="osc__muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><time></time></div>
+      <div class="osc__etat"><button class="osc__compte" type="button" disabled aria-label="0 thème allumé sur 6">0 / 6</button><button class="osc__son" type="button" aria-label="Le son"><svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="osc__onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="osc__muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><time></time><button class="plein" type="button" data-plein></button></div>
       <output class="cache"></output>
     </div>
     <img class="ouverture__satin" src="images/cis.webp" alt="" width="1100" height="483">
@@ -218,6 +219,7 @@
 <script src="scripts/appareils.js"></script>
 <script src="scripts/vitrine.js"></script>
 <script src="scripts/bordures.js"></script>
+<script src="scripts/plein.js"></script>
 <script src="scripts/goutte.js"></script>
 <script src="scripts/tete.js"></script>
 <script src="scripts/boule.js"></script>

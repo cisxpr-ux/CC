@@ -29,6 +29,7 @@ scripts/agence.js             « Ton commerce, en grand » : trois mots géants 
 scripts/mur.js                le mur de « Comment ça se passe » : quatre dessins à la craie, un par ligne du ticket, que le peintre couvre quand le ticket sort ; images/mur/ : une planche ChatGPT (fiche Codex « cis-mur »), les murs de briques (nuit, jour) et les commerces, nos objets découpés en autocollants
 scripts/parler.js             « On fait le tien ? » : on touche son commerce et ses envies (COMMERCES, ENVIES, donnees.js), l'affiche s'écrit, l'enveloppe l'avale et s'envole, le message s'ouvre (WHATSAPP, sinon e-mail)
 scripts/vitrine.js            « Mes projets » : quatre grandes pages, chacune dans sa robe, vers sa fiche (projets-donnees.js, une seule source)
+scripts/plein.js              le plein écran : tous les boutons data-plein (devant le Mac, dans la console, dans la tête) ; caché si le navigateur ne sait pas ; le curseur, lui, n'est une main que quand on tire
 scripts/vol.js                « Une idée ? » : le facteur traverse des nuages de lettres au défilement, de la nuit à l'orange (ETAPES_VOL, donnees.js)
 scripts/parler.js             « On fait le tien ? » en trois pas : commerce, envies, rendez-vous proposé (HEURES) ; l'affiche s'écrit, l'enveloppe l'emporte ; WHATSAPP rempli, le message part là et le lien « Plutôt WhatsApp » s'affiche
 scripts/ticket.js             « Comment ça se passe » : des lettres flottent, le bouton les fait tisser le ticket ; une fois sorti, il reste (ETAPES, donnees.js)
