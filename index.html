@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charles Clément, portfolio</title>
+<meta name="claude:search" content="Portfolio d'un créateur de sites à Roubaix. Un MacBook en 3D s'ouvre, on entre dans son écran, puis ses sites passent en pages inclinées. Une figurine de poupée sur son socle, une boule d'objets à tourner, des applications en 3D, un message prêt à envoyer.">
+<meta name="description" content="Sites animés, objets en 3D et applications, faits sur mesure à Roubaix.">
+<link rel="icon" href="images/figurines/purple-tete.webp">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+
+<header class="barre">
+  <a class="barre__nom" href="#debut">Charles Clément</a>
+  <nav aria-label="Le site">
+    <a href="#sites">Sites</a>
+    <a href="#figurines">Figurines</a>
+    <a href="#boule">Objets</a>
+    <a href="#applis">Applis</a>
+  </nav>
+  <a class="appel appel--petit" href="#parler">Parler de ton site</a>
+</header>
+
+<main>
+<!-- Le Mac s'ouvre, on entre dans l'écran, les sites défilent : une seule scène, tenue par scripts/scene.js -->
+<section class="scene" id="debut" aria-label="Mes sites">
+  <span class="scene__repere" id="sites"></span>
+  <div class="scene__cadre">
+    <canvas class="scene__mac" aria-hidden="true"></canvas>
+    <div class="scene__titre">
+      <h1>Des sites qui donnent <span class="mot"><img src="images/objets/burger-scandal.webp" alt="" width="560" height="560" draggable="false"><b>faim</b></span></h1>
+      <p>Sites animés, objets en 3D et applis.</p>
+    </div>
+    <div class="fenetres"></div>
+    <div class="textes"></div>
+  </div>
+</section>
+
+<!-- Les figurines : la section se montre dès qu'il y en a une dans scripts/donnees.js -->
+<section class="figurines" id="figurines" aria-labelledby="figurine-nom" hidden>
+  <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z"/></svg>
+  <p class="figurines__geant" aria-hidden="true"></p>
+  <div class="figurines__scene"></div>
+  <div class="figurines__dit"><h2 id="figurine-nom"></h2><p></p><a class="appel" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/" target="_blank" rel="noopener" data-entrer="WoKp">Entrer chez WoKp</a></div>
+  <dl class="figurines__faits"></dl>
+  <div class="figurines__rang"></div>
+</section>
+
+<section class="boule" id="boule" aria-labelledby="boule-titre">
+  <h2 id="boule-titre">Attrape ce que tu veux</h2>
+  <canvas class="sphere__toile" aria-hidden="true"></canvas>
+  <ul class="cache"></ul>
+  <div class="sphere__fiche" aria-live="polite"><h3></h3><p></p></div>
+  <button class="sphere__fermer" type="button" aria-label="Reposer l'objet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="sphere__barre">
+    <div data-pour="boule"></div>
+    <div data-pour="mur"><button type="button" data-fait="reculer">Prendre du recul</button></div>
+    <div data-pour="objet"><button type="button" data-fait="ranger">Dans la boîte <b></b></button></div>
+  </div>
+</section>
+
+<section class="applis" id="applis" aria-labelledby="applis-titre">
+  <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V62C190 8 372 4 566 46s352 62 540 22 254-62 334-34v86z"/></svg>
+  <h2 id="applis-titre">Des applis aussi</h2>
+  <div class="applis__pages">
+    <figure class="page page--gauche">
+      <div class="page__ecran"><video src="films/coran.mp4" poster="images/affiches/coran.jpg" muted loop playsinline preload="metadata"></video></div>
+      <figcaption><h3>Dinislam</h3><p>Le Coran en 3D, avec ses vraies pages.</p></figcaption>
+    </figure>
+    <figure class="page page--droite">
+      <div class="page__ecran"><iframe title="Le carnet de notes en 3D" data-src="applis/carnet.html"></iframe></div>
+      <figcaption><h3>Le carnet</h3><p>Touche-le, il s'ouvre.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="savoir" aria-labelledby="savoir-titre">
+  <h2 id="savoir-titre">Ce que je fais</h2>
+  <dl></dl>
+</section>
+
+<section class="parler" id="parler" aria-labelledby="parler-titre">
+  <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V40c150-44 330-32 520 14s338 60 520 20S1330 6 1440 44v76z"/></svg>
+  <h2 id="parler-titre">On fait le tien ?</h2>
+  <form>
+    <label for="metier">Ton activité</label>
+    <input id="metier" name="metier" autocomplete="organization-title" placeholder="Une pizzeria, une boutique de jouets">
+    <fieldset><legend>Ce que tu veux</legend><div class="choix"></div></fieldset>
+    <div class="envoyer">
+      <a class="appel" id="envoi" href="mailto:cisxpr@gmail.com">Envoyer le message</a>
+      <button class="appel appel--clair" id="copie" type="button">Copier le message</button>
+    </div>
+    <p class="adresse">cisxpr@gmail.com</p>
+  </form>
+  <footer>
+    <p>Charles Clément, Roubaix</p>
+    <button type="button" id="credits-ouvrir">Crédits</button>
+  </footer>
+</section>
+</main>
+
+<div class="entree" hidden><div class="entree__barre"><span></span><button type="button">Sortir du site</button></div><iframe title="Le site"></iframe></div>
+
+<dialog class="credits" aria-labelledby="credits-titre">
+  <button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2 id="credits-titre">Crédits</h2>
+  <ul>
+    <li>Les sites montrés sont des maquettes, pas les sites officiels.</li>
+    <li>iPhone : fiedleradam358, CC BY 4.0, modifié.</li>
+    <li>PlayStation 5 : rtql8d et FredDrabble, CC BY 4.0, modifié.</li>
+    <li>Nintendo Switch : gabrieljuan0322, CC BY 4.0, modifié.</li>
+    <li>Casque : ngexo3, CC BY 4.0, modifié.</li>
+    <li>AirPods : MageZ, CC BY 4.0, modifié.</li>
+    <li>Photos des boissons : Open Food Facts, CC BY-SA.</li>
+    <li>Livre 3D : d'après Mushaf 3D d'Ahmad Alim, MIT.</li>
+    <li>Three.js, MIT.</li>
+  </ul>
+</dialog>
+
+<script src="scripts/donnees.js"></script>
+<script src="scripts/boule.js"></script>
+<script src="scripts/figurines.js"></script>
+<script src="scripts/page.js"></script>
+<script type="module" src="scripts/scene.js"></script>
+</body>
+</html>

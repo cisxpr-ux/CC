@@ -1,0 +1,160 @@
+// Copie branchée ici de la pièce « sphere » de SEA (outils/sites/pieces/sphere) : ses objets et ses familles viennent de donnees.js.
+// La boule d'objets. Ce n'est pas une boule : c'est un mur d'objets sans fin, enroulé sur lui-même. Un objet reste toujours face à nous, seule sa place se courbe ; une photo détourée suffit donc.
+//   Relevé du modèle (savoir/motion/boule-en-mur.md) : un objet tous les 18,5° en largeur et 14° en hauteur ; neuf rangées pour tout, cinq pour un filtre ; le bord pâlit.
+//   c, la courbure : 1, la boule ; 0, le mur à plat. Une case à n pas du centre est à pas × sin(n·angle·c) / (angle·c) : la même formule enroule et déroule, sans raccord.
+// Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle s'envole).
+// Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur tous les écrans.
+{
+  document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false">${nom}</button>`).join('');
+  document.querySelector('.boule .cache').innerHTML = OBJETS.map((o, i) => `<li><button type="button" data-objet="${i}">${o.nom}</button></li>`).join('');
+  const zone = document.querySelector('.boule'), toile = zone.querySelector('.sphere__toile'), g = toile.getContext('2d'), barre = zone.querySelector('.sphere__barre'), fiche = zone.querySelector('.sphere__fiche');
+  const objets = OBJETS, boite = { ouvert: 'images/objets/coffret-ouvert.webp', couvercle: 'images/objets/couvercle.webp', ferme: 'images/objets/coffret-nu.webp' }, CALME = matchMedia('(prefers-reduced-motion: reduce)').matches, PAS = { x: 18.5 * Math.PI / 180, y: 14 * Math.PI / 180 }, BORD = 80 * Math.PI / 180;
+  const SUITE = .5, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = (a, b, v) => { const t = borner((v - a) / (b - a)); return t * t * (3 - 2 * t); }, meler = (a, b, t) => a + (b - a) * t;
+  const reste = (a, n) => ((a % n) + n) % n, lancer = (c, r, k) => { const s = Math.sin(c * 127.1 + r * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };   // un hasard, toujours le même pour une case
+
+  // --- Les images, gardées aussi en petit : une grande photo réduite d'un coup scintille quand elle bouge ---
+  const charger = src => new Promise(fini => { const im = new Image(); im.onload = () => fini(im); im.onerror = () => fini(null); im.src = src; });
+  const tailles = im => { const t = [im]; while (t.at(-1).width > 90) { const a = t.at(-1), c = document.createElement('canvas'); c.width = a.width >> 1; c.height = a.height >> 1; const p = c.getContext('2d'); p.imageSmoothingQuality = 'high'; p.drawImage(a, 0, 0, c.width, c.height); t.push(c); } return t; };
+  const photos = objets.map(() => null), coffret = {};
+  function poser(vues, x, y, large, voir) {
+    if (!vues || voir < .01 || large < 1) return;
+    const px = large * L.dpr, im = vues.findLast(v => v.width >= px) ?? vues[0], h = large * im.height / im.width;
+    g.globalAlpha = voir; g.drawImage(im, x - large / 2, y - h / 2, large, h);
+  }
+
+  // --- L'état : ce qui est, et vers quoi ça va ---
+  const L = { l: 0, h: 0, dpr: 1 }, centre = { x: 0, y: 0, vx: 0, vy: 0 }, main = { tient: false, bouge: 0 };
+  let choix = 'tout', liste = objets.map((_, i) => i), ancienne = null, rangs = 4, souffle = 1, proche = 0, versProche = 0, pris = null, devant = 0, range = -1, dedans = 0, visible = false, image = 0, avant = 0, glisse = null;
+  const objetDe = (c, r, l = liste) => l[reste(c + r * Math.max(1, Math.round(l.length * .38)), l.length)];   // chaque rangée part d'un autre objet : jamais deux pareils l'un sous l'autre
+  const etat = () => { zone.classList.toggle('est-boule', versProche === 0 && !pris); zone.classList.toggle('est-mur', versProche === 1); zone.classList.toggle('est-objet', !!pris); mesurerBarre(); };
+  const mesurerBarre = () => { const vue = [...barre.children].find(d => d.dataset.pour === (pris ? 'objet' : versProche ? 'mur' : 'boule')); barre.style.setProperty('--large', `${Math.ceil(vue.scrollWidth) + 2}px`); };
+
+  function tailler() {
+    L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
+    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.15, L.h * .34), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .535, pris: Math.min(L.h * .36, L.l * .6, 330) });
+    zone.style.setProperty('--pris', `${L.pris}px`);
+    
+    decor = null; mesurerBarre(); dessiner();
+  }
+
+  // --- Le fond : des courbes de niveau, à peine là, calculées une fois ---
+  let decor = null;
+  function relief() {
+    const t = document.createElement('canvas'); t.width = toile.width; t.height = toile.height; const p = t.getContext('2d'), m = 14 * L.dpr, C = Math.ceil(t.width / m), R = Math.ceil(t.height / m), u = 1 / (330 * L.dpr);
+    const haut = (c, r) => { const x = c * m * u, y = r * m * u; return Math.sin(x * 1.7 + Math.sin(y * 1.3)) + Math.sin(y * 2.1 + Math.cos(x * 1.1) * 1.4) + .6 * Math.sin((x + y) * 1.9); };
+    p.strokeStyle = getComputedStyle(zone).getPropertyValue('--nuit-3'); p.globalAlpha = .5; p.lineWidth = L.dpr; p.beginPath();
+    for (const niveau of [-1.5, -.75, 0, .75, 1.5]) for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const v = [haut(c, r), haut(c + 1, r), haut(c + 1, r + 1), haut(c, r + 1)].map(a => a - niveau), coupes = [[0, 1, c, r, 1, 0], [1, 2, c + 1, r, 0, 1], [3, 2, c, r + 1, 1, 0], [0, 3, c, r, 0, 1]].filter(([a, b]) => v[a] * v[b] < 0).map(([a, b, x, y, dx, dy]) => { const k = v[a] / (v[a] - v[b]); return [(x + dx * k) * m, (y + dy * k) * m]; });
+      if (coupes.length > 1) { p.moveTo(...coupes[0]); p.lineTo(...coupes[1]); }
+    }
+    p.stroke(); return t;
+  }
+
+  // --- Où va une case. v : 0 posée, 1 soufflée au loin ---
+  function place(dc, dr, c, v, hx, hy) {
+    const ax = dc * PAS.x * c, ay = dr * PAS.y * c; if (Math.abs(ax) > BORD || Math.abs(ay) > BORD) return null;
+    const px = meler(L.mur, L.rx * PAS.x, c), py = meler(L.mur, L.ry * PAS.y, c), k = c > .001, cy = Math.cos(ay), z = cy * Math.cos(ax);
+    let x = (k ? px * Math.sin(ax) / (PAS.x * c) : px * dc) * meler(1, cy, c), y = k ? py * Math.sin(ay) / (PAS.y * c) : py * dr;
+    const loin = 1 + v * 1.1; x = x * loin + (hx - .5) * v * L.rx * .7; y = y * loin + (hy - .5) * v * L.rx * .7;
+    return { x: L.l / 2 + x, y: L.y + y, z, large: meler(L.mur * .74, L.rx * .235, c) * meler(1, .52 + .48 * z, c) * (1 - v * .55), voir: (1 - v) * (1 - doux(BORD * .84, BORD, Math.max(Math.abs(ax), Math.abs(ay)))) };
+  }
+  function cases(l, n, v) {
+    const c = 1 - proche, faites = [], mx = Math.ceil(Math.min(BORD / (PAS.x * Math.max(c, .01)), L.l / 2 / Math.min(L.mur, L.rx * PAS.x) + 1)), my = Math.ceil(Math.min(BORD / (PAS.y * Math.max(c, .01)), L.h / 2 / Math.min(L.mur, L.ry * PAS.y) + 1));
+    const c0 = Math.round(centre.x), r0 = Math.round(centre.y);
+    for (let r = r0 - my; r <= r0 + my; r++) for (let q = c0 - mx; q <= c0 + mx; q++) {
+      const dr = r - centre.y, p = place(q - centre.x, dr, c, v, lancer(q, r, 1), lancer(q, r, 2)); if (!p) continue;
+      p.voir *= meler(1, 1 - doux(n + .1, n + .6, Math.abs(dr)), c);            // la boule a son nombre de rangées ; le mur n'en a pas
+      if (p.x < -p.large || p.x > L.l + p.large || p.y < -p.large || p.y > L.h + p.large) continue;
+      faites.push({ ...p, c: q, r, o: objetDe(q, r, l) });
+    }
+    return faites.sort((a, b) => a.z - b.z);
+  }
+
+  let vues = [];
+  function dessiner() {
+    if (!L.l) return; decor ??= relief();
+    g.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, L.l, L.h); g.drawImage(decor, 0, 0, L.l, L.h); g.imageSmoothingQuality = 'high';
+    const recule = doux(0, 1, devant), petit = 1 - recule * .5, pale = 1 - recule * .62;
+    // souffle : jusqu'à 1, l'ancienne liste s'en va ; dès SUITE, la nouvelle se pose ; au repos, 2. Les deux se croisent : l'écran n'est jamais vide
+    const parties = souffle < 1 && ancienne ? cases(ancienne.liste, ancienne.rangs, doux(0, 1, souffle)) : [];
+    vues = souffle > SUITE ? cases(liste, rangs, (1 - borner((souffle - SUITE) / (2 - SUITE))) ** 3 * .75) : []; parties.forEach(p => poser(photos[p.o], p.x, p.y, p.large, p.voir));
+    const mots = L.h * .51 + L.pris / 2 + 52, lisible = p => 1 - recule * (1 - doux(0, 24, Math.max(Math.abs(p.y - mots) - 40 - p.large * petit / 2, Math.abs(p.x - L.l / 2) - 170 - p.large * petit / 2)));   // les cases sous le nom se vident, pour le laisser lire
+    for (const p of vues) if (!(pris && p.c === pris.c && p.r === pris.r)) poser(photos[p.o], p.x, p.y, p.large * petit, p.voir * pale * lisible(p));
+    if (!pris) return;
+    const p = place(pris.c - centre.x, pris.r - centre.y, 1 - proche, 0, 0, 0) ?? { x: L.l / 2, y: L.y, large: 10 }, x = meler(p.x, L.l / 2, devant), y = meler(p.y, L.h * .51, devant), large = meler(p.large, L.pris, devant);
+    if (range < 0) poser(photos[pris.o], x, y + Math.sin(avant / 900) * 5 * devant * (CALME ? 0 : 1), large, 1); else mettreEnBoite(x, y, large);
+  }
+
+  // --- La boîte, en secondes : elle monte, l'objet se soulève et tombe dedans, le couvercle se pose, elle s'envole ; un autre objet pareil reprend la place ---
+  // Le bord de devant du coffret, relevé sur sa photo (600 px) : l'objet ne se voit qu'au-dessus, il entre donc vraiment dedans
+  const BORD_BOITE = [[-300, -900], [900, -900], [900, 262], [545, 288], [180, 326], [57, 224], [-300, 200]], DUREE = 3.1;
+  function mettreEnBoite(x, y, large) {
+    const t = range, B = L.pris * 1.25, u = B / 600, vient = 1 - (1 - borner(t / .5)) ** 3, part = doux(2.2, 2.85, t) ** 1.4, bx = x + part * L.l * .42, by = y + B * .12 + (1 - vient) * B * .35 - part * (L.h * .62) - Math.sin(part * Math.PI) * L.h * .06, e = 1 - part * .72, voir = vient * (1 - doux(2.65, 2.9, t));
+    g.save(); g.translate(bx, by); g.rotate(part * .35); g.scale(e, e);
+    const ferme = doux(1.62, 1.7, t); poser(coffret.ouvert, 0, 0, B, voir * (1 - ferme));
+    if (t < 1.7) {
+      const monte = Math.sin(borner((t - .25) / .5) * Math.PI / 2) * (1 - borner((t - .75) / .5)), tombe = borner((t - .75) / .5) ** 2, w = meler(large, B * .5, doux(.2, 1.1, t));
+      g.save(); g.beginPath(); if (t > .75) BORD_BOITE.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo']((a - 300) * u, (b - 300) * u)); else g.rect(-L.l, -L.h, L.l * 2, L.h * 2); g.clip();
+      poser(photos[pris.o], 0, -B * .12 - monte * B * .42 - doux(.2, .75, t) * B * .1 + tombe * B * .33, w, 1); g.restore();
+    }
+    const pose = borner((t - 1.2) / .45); if (pose > 0 && ferme < 1) poser(coffret.couvercle, 0, -(1 - pose * pose) * B * .6, B, voir * doux(0, .3, pose) * (1 - ferme));
+    poser(coffret.ferme, 0, t < 1.95 && t > 1.65 ? Math.sin((t - 1.65) / .3 * Math.PI) * B * .012 : 0, B, voir * ferme); g.restore();
+    const neuf = 1 - (1 - borner((t - 2.5) / .5)) ** 3; poser(photos[pris.o], x, y, large * meler(.7, 1, neuf), neuf);
+  }
+
+  // --- La boucle : elle ne tourne qu'à l'écran ---
+  const vers = (a, b, vite, dt) => Math.abs(b - a) < .0004 ? b : b + (a - b) * Math.exp(-vite * dt);
+  function tourner(t) {
+    image = 0; if (!visible) return; const dt = Math.min((t - avant) / 1000, .05); avant = t;
+    proche = vers(proche, versProche, 5.2, dt); devant = vers(devant, pris && !pris.part ? 1 : 0, 7, dt); if (pris?.part && devant < .004) { pris = null; devant = 0; etat(); }
+    if (souffle < 2) { souffle += dt / (souffle < 1 ? .42 : .7); if (souffle >= 1) ancienne = null; }
+    if (range >= 0 && (range += dt) >= DUREE) { range = -1; zone.classList.remove('est-rangement'); }
+    if (glisse) { centre.x = vers(centre.x, glisse.x, 6, dt); centre.y = vers(centre.y, glisse.y, 6, dt); if (centre.x === glisse.x && centre.y === glisse.y) glisse = null; }
+    else if (!main.tient) { const f = Math.exp(-2.6 * dt); centre.x += centre.vx * dt; centre.y += centre.vy * dt; centre.vx = centre.vx * f + (!pris && versProche === 0 ? .16 * (1 - f) : 0); centre.vy *= f; }   // lâchée, elle glisse puis garde une rotation très lente
+    dessiner(); image = requestAnimationFrame(tourner);
+  }
+  function reveiller() { if (!visible) return; if (CALME) { proche = versProche; devant = pris && !pris.part ? 1 : 0; if (pris?.part) { pris = null; etat(); } souffle = 2; ancienne = null; if (glisse) { centre.x = glisse.x; centre.y = glisse.y; glisse = null; } if (range >= 0) { range = -1; zone.classList.remove('est-rangement'); } dessiner(); } else if (!image) { avant = performance.now(); image = requestAnimationFrame(tourner); } }
+
+  // --- Les gestes ---
+  function filtrer(cle) {
+    if (cle === choix) return; ancienne = { liste, rangs }; choix = cle; liste = objets.map((o, i) => i).filter(i => cle === 'tout' || objets[i].famille === cle); rangs = cle === 'tout' ? 4 : 2; souffle = 0; centre.vy = 0; glisse = { x: centre.x, y: Math.round(centre.y) };
+    zone.querySelectorAll('[data-filtre]').forEach(f => f.setAttribute('aria-pressed', f.dataset.filtre === cle)); reveiller();
+  }
+  function approcher(c, r) { versProche = 1; centre.vx = centre.vy = 0; glisse = { x: c ?? Math.round(centre.x), y: r ?? Math.round(centre.y) }; etat(); reveiller(); }
+  function reculer() { versProche = 0; glisse = { x: centre.x, y: Math.round(centre.y) }; etat(); reveiller(); }
+  function prendre(p) {
+    pris = { c: p.c, r: p.r, o: p.o }; centre.vx = centre.vy = 0; glisse = { x: p.c, y: p.r }; versProche = 1;
+    fiche.children[0].textContent = objets[p.o].nom; fiche.children[1].textContent = objets[p.o].phrase; etat(); reveiller();
+  }
+  function poserObjet() { if (!pris || range >= 0) return; pris.part = true; zone.classList.remove('est-objet'); mesurerBarre(); reveiller(); }
+  function ranger() { if (!pris || pris.part || range >= 0) return; range = 0; dedans++; zone.classList.add('est-rangement'); zone.querySelector('[data-fait=ranger] b').textContent = dedans; mesurerBarre(); reveiller(); }
+  const sous = (x, y) => vues.findLast(p => p.voir > .4 && Math.hypot(p.x - x, p.y - y) < p.large * .6);
+
+  toile.addEventListener('pointerdown', ev => { if (pris) return; main.tient = true; main.bouge = 0; main.x = ev.clientX; main.y = ev.clientY; main.t = ev.timeStamp; glisse = null; centre.vx = centre.vy = 0; toile.setPointerCapture(ev.pointerId); toile.classList.add('tient'); reveiller(); });
+  toile.addEventListener('pointermove', ev => {
+    if (!main.tient) return; const dx = ev.clientX - main.x, dy = ev.clientY - main.y, dt = Math.max(ev.timeStamp - main.t, 1) / 1000, pas = { x: meler(L.mur, L.rx * PAS.x, 1 - proche), y: meler(L.mur, L.ry * PAS.y, 1 - proche) };
+    main.x = ev.clientX; main.y = ev.clientY; main.t = ev.timeStamp; main.bouge += Math.abs(dx) + Math.abs(dy); centre.x -= dx / pas.x; centre.y -= dy / pas.y; centre.vx = meler(centre.vx, -dx / pas.x / dt, .4); centre.vy = meler(centre.vy, -dy / pas.y / dt, .4); if (CALME) dessiner();
+  });
+  const lacher = ev => {
+    if (pris) { if (ev.type === 'pointerup') poserObjet(); return; } if (!main.tient) return; main.tient = false; toile.classList.remove('tient');
+    if (ev.timeStamp - main.t > 90 || CALME) centre.vx = centre.vy = 0; centre.vx = borner(centre.vx, -14, 14); centre.vy = borner(centre.vy, -14, 14);
+    if (ev.type !== 'pointerup' || main.bouge > 6) return;
+    const b = toile.getBoundingClientRect(), p = sous(ev.clientX - b.left, ev.clientY - b.top); if (versProche) { if (p) prendre(p); } else if (p) approcher(p.c, p.r);
+  };
+  toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
+  zone.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.filtre) filtrer(b.dataset.filtre); else if (b.dataset.fait) ({ approcher, reculer, ranger })[b.dataset.fait](); else if (b.matches('.sphere__fermer')) poserObjet();
+    else if (b.dataset.objet) { const o = +b.dataset.objet; if (!liste.includes(o)) filtrer('tout'); const r = Math.round(centre.y); let c = Math.round(centre.x); while (objetDe(c, r) !== o) c++; prendre({ c, r, o }); }   // au clavier, la liste des noms mène au même objet
+  });
+  addEventListener('keydown', ev => {
+    if (!visible) return; if (ev.key === 'Escape') { if (pris) poserObjet(); else if (versProche) reculer(); return; }
+    const sens = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (sens && !pris) { glisse = { x: Math.round(centre.x) + sens, y: centre.y }; reveiller(); }
+  });
+
+  zone.querySelector('[data-filtre=tout]')?.setAttribute('aria-pressed', 'true'); zone.classList.add('est-boule'); souffle = 2;
+  new ResizeObserver(tailler).observe(zone); document.fonts?.ready.then(tailler);
+  objets.forEach(async (o, i) => { const im = await charger(o.image); photos[i] = im && tailles(im); if (CALME) dessiner(); });
+  Object.entries(boite).forEach(async ([nom, src]) => { const im = await charger(src); coffret[nom] = im && tailles(im); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; reveiller(); }).observe(zone);
+}
