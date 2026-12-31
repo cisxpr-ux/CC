@@ -34,7 +34,7 @@ body:not([data-etat=partie]) .croix{translate:140% 0}
 .bas p{padding:.3em .8em;border-radius:.8em;background:#1c1917}
 body:is([data-etat=partie],[data-etat=naissance]) .bas{translate:-50% 180%}
 body:not([data-etat=fin]) .bas :is(strong,p){display:none}
-@media(max-aspect-ratio:1/1){:root{--u:clamp(8px,4.6vmin,15px)}.croix{display:none}.carnet{gap:calc(var(--u)*.7);padding-right:var(--u)}.temps{min-width:calc(var(--u)*4.6);padding-inline:calc(var(--u)*.7)}.mot{top:32%;font-size:calc(var(--u)*4)}.carnet b{font-size:calc(var(--u)*2.1)}}
+@media(max-aspect-ratio:1/1){:root{--u:clamp(8px,4.6vmin,15px)}.croix{display:none}.temps{right:auto;left:calc(var(--u)*1.2);top:calc(var(--u)*9.5)}body:not([data-etat=partie]) .temps{translate:0 -340%}.bas{left:43%}.mot{left:43%}.carnet{gap:calc(var(--u)*.7);padding-right:var(--u)}.temps{min-width:calc(var(--u)*4.6);padding-inline:calc(var(--u)*.7)}.mot{top:32%;font-size:calc(var(--u)*4)}.carnet b{font-size:calc(var(--u)*2.1)}}
 </style>
 <body data-etat="naissance">
 <div class="carnet" aria-live="polite"><div class="face" aria-hidden="true"></div><div><small>Score</small><b class="score">0</b></div></div>

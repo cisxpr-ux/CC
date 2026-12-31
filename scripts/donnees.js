@@ -77,11 +77,11 @@ const MENU = [
   ] },
   { id: '3d', nom: '3D', dit: 'Ça sort de l’écran.', photo: s_('3d'), lignes: [
     { id: 'boissons', nom: 'Les canettes', mot: 'De vrais objets', photo: s_('canette'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Interagis avec l’objet' },
-    { id: 'jeu', nom: 'Le jeu', mot: 'Je l’ai codé', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Interagis avec le cube' },
+    { id: 'jeu', nom: 'Le jeu', mot: 'Je l’ai codé', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Interagis' },
   ] },
   { id: 'commande', nom: 'Commande', dit: 'Ça commande tout seul.', photo: s_('commande'), lignes: [
-    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis avec un produit' },
-    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis avec la boîte' },
+    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis' },
+    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis' },
   ] },
   { id: 'applis', nom: 'Applis', dit: 'Je code mes outils.', photo: s_('applis'), lignes: [
     { id: 'carnet', nom: 'Les outils', mot: 'Le mien, en marche', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Donne un travail' },

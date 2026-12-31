@@ -54,7 +54,8 @@ window.JEU = (() => {
   }
   /* Une ligne : sa rangée éclate, la planète s'écrit depuis ses pieds, les feuilles partent en cercle. */
   function ligne(c) {
-    suite = horloge - derniere < 12 ? Math.min(3, suite + 1) : 1; derniere = horloge; const gain = 100 * suite; if (etat === 'partie') { points += gain; reste = Math.min(DUREE, reste + Math.max(0, 3 - Math.floor(faites++ / 2))); } crier(suite > 1 ? `Ligne x${suite}` : 'Ligne');
+    if (etat !== 'partie') return;
+    suite = horloge - derniere < 12 ? Math.min(3, suite + 1) : 1; derniere = horloge; const gain = 100 * suite; points += gain; reste = Math.min(DUREE, reste + Math.max(0, 3 - Math.floor(faites++ / 2))); crier(suite > 1 ? `Ligne x${suite}` : 'Ligne');
     const { p } = s.marche; if (!calme) { CabEncre.matiere.commun.cabCode.value = 0; CabEncre.matiere.commun.cabJardin.value.copy(p); s.lieux.ecrire(true, 2.4); } for (let i = 0; i < 9; i++) s.lieux.fete(autour(p, .12 + (i % 3) * .05, i / 9 * 6.283), 9, 1.25); s.cube.couronne(s.marche.ciel(), 6);
     cases.slice(c * 3, c * 3 + 3).forEach((e, i) => { const fin = () => e.classList.toggle('est-plein', i < rangs[c]); if (calme) { fin(); return; } e.animate([{ scale: 1 }, { scale: 1.45, rotate: '12deg', offset: .3 }, { scale: 0, rotate: '90deg', offset: .7 }, { scale: 1, rotate: '90deg' }], { duration: 520, delay: i * 70, easing: 'ease-in-out' }).finished.then(fin); });
     temps.animate([{ scale: 1 }, { scale: 1.18, offset: .4 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });

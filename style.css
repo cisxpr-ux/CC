@@ -264,6 +264,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 /* ---------- Les sites, sur le côté ---------- */
 .sites{position:relative;overflow-x:clip}
 .site{position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;min-height:max(100svh,680px);padding:clamp(92px,12vh,150px) var(--cote) clamp(140px,19vh,210px);background:var(--fond)}
+/* Le fond de chacun vient de chez lui : ses tags, sa nappe, ses graffitis, ton sur ton */
+.site::before{content:"";position:absolute;inset:0;pointer-events:none}
+.site>.site__dit,.site>.site__scene{position:relative}
+#site-hashtag::before{background:var(--accent);opacity:.17;-webkit-mask:url(images/fonds/hashtag.webp) 50% 30%/1180px;mask:url(images/fonds/hashtag.webp) 50% 30%/1180px}
+#site-gusto::before{background:url(images/fonds/gusto.webp) 50% 0/520px var(--fond);background-blend-mode:multiply;opacity:.62}
+#site-cheznous::before{background:var(--accent);opacity:.13;-webkit-mask:url(images/fonds/cheznous.svg) 50% 20%/760px;mask:url(images/fonds/cheznous.svg) 50% 20%/760px}
 .site--gauche{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
 .site--gauche .site__dit{order:2}
 .site__dit h2{font:400 calc(clamp(36px,4.1vw,70px)*var(--facteur))/1.05 var(--police),Anybody,sans-serif;font-stretch:normal;letter-spacing:-.01em}

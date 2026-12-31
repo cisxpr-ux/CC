@@ -57,8 +57,9 @@ h2{font:900 calc(var(--u)*3.4)/1 Anybody,Impact,sans-serif;font-stretch:84%;lett
 .etapes li{padding-top:calc(var(--u)*1.4);color:#8b897f;transition:color .3s}
 .etapes li::before{content:"";display:block;height:calc(var(--u)*.9);margin-bottom:calc(var(--u)*.8);border-radius:9em;background:linear-gradient(var(--action),var(--action)) 0/0% 100% no-repeat #d5d2c8;transition:background-size .5s}
 .etapes .est-fait{color:#1c1d20}.etapes .est-fait::before{background-size:100% 100%}
-@media(max-aspect-ratio:1/1){:root{--u:clamp(6px,2.9vw,10px)}
-.magasin{grid-template:minmax(0,1fr) auto/1fr}.magasin .tiroir{grid-template:auto auto/1fr;gap:calc(var(--u)*.8)}.magasin .lignes,.magasin .vide{display:none}.plus{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}.produit{padding:calc(var(--u)*.9)}.produit img{padding:calc(var(--u)*2) calc(var(--u)*.4) calc(var(--u)*.4)}.produit p{display:grid;gap:.1em;line-height:1.05}.produit b{justify-self:end}
+/* Au téléphone, le shell sort un peu de l'écran à droite : rien d'utile n'y est */
+@media(max-aspect-ratio:1/1){:root{--u:clamp(5px,2.7vw,10px)}.magasin,.caisse{padding-right:17vw}.magasin h2{font-size:calc(var(--u)*2.9)}
+.magasin{grid-template:minmax(0,1fr) auto/1fr}.magasin .tiroir{grid-template:auto auto/1fr;gap:calc(var(--u)*.8)}.magasin .lignes,.magasin .vide{display:none}.plus{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}.produit{padding:calc(var(--u)*.9)}.produit img{padding:calc(var(--u)*2) calc(var(--u)*.4) calc(var(--u)*.4)}.produit p{display:grid;grid-template-columns:1fr;justify-content:stretch;gap:.1em;line-height:1.05}.produit b{justify-self:end}
 .caisse{grid-template:minmax(0,1fr) auto/1fr}.caisse .lignes{display:none}.caisse .tiroir{grid-template-rows:auto auto}.caisse .tete{display:none}.quai canvas{right:calc(var(--u)*-1.8);width:calc(100% + var(--u)*3.6);height:calc(100% + var(--u)*1.8)}}
 </style>
 <body>
