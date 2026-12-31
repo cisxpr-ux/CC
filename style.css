@@ -55,11 +55,11 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .barre nav a{position:relative;display:grid;place-items:center;height:42px;min-width:92px;padding:0 18px;border-radius:21px;color:#fff;font:850 18px/1 Anybody,Impact,sans-serif;font-stretch:88%;white-space:nowrap}
 .bombe{position:relative;justify-self:end;display:flex;align-items:flex-start;gap:4px;margin-right:-14px}
 .bombe__tache{position:relative;width:232px;aspect-ratio:620/204;margin-top:4px;background:url(images/enseigne/tache.webp) 50%/100% 100% no-repeat}
-.bombe b{position:absolute;left:48.4%;top:57.5%;translate:-50% -50%;color:#17060f;font:900 17px/1 Anybody,Impact,sans-serif;font-stretch:63%;letter-spacing:-.005em;white-space:nowrap}
+.bombe b{position:absolute;left:49.8%;top:57.5%;translate:-50% -50%;color:#17060f;font:900 17px/1 Anybody,Impact,sans-serif;font-stretch:63%;letter-spacing:-.005em;white-space:nowrap}
 .bombe__corps{width:44px;height:auto;margin-top:4px;rotate:8deg;transform-origin:50% 80%}
 .jet{position:fixed;z-index:30;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:1080px){.barre__nom img{width:146px}.barre nav a{min-width:0;padding:0 14px;font-size:16px}.bombe__tache{width:196px}.bombe b{font-size:14.5px}}
-@media(max-width:820px){.barre{--plein:26px;--tuile:820px;--haute:98px;grid-template-columns:1fr auto;padding:0 12px}.barre nav{display:none}.barre__nom{margin-left:0}.barre__nom img{width:132px}.bombe{margin-right:0}.bombe__tache{width:160px;margin-top:6px}.bombe b{font-size:12.5px;font-stretch:58%}.bombe__corps{width:35px;margin-top:6px}}
+@media(max-width:820px){.barre{--plein:26px;--tuile:820px;--haute:98px;grid-template-columns:1fr auto;padding:0 12px}.barre nav{display:none}.barre__nom{margin-left:0}.barre__nom img{width:132px}.bombe{margin-right:0}.bombe__tache{width:160px;margin-top:6px}.bombe b{left:48.4%;font-size:12.5px;font-stretch:58%}.bombe__corps{width:35px;margin-top:6px}}
 
 /* ---------- L'ouverture ---------- */
 /* Le chargeur : un fond anthracite, les yeux de SEA, la faille */
@@ -511,7 +511,7 @@ main{position:relative}
 .est-peint:has(.dessin:last-of-type.est-fait) .mur__couronne,.deroule:has(.dessin:nth-of-type(4).est-fait) .mur__couronne{scale:1;transition:scale .5s .8s cubic-bezier(.2,1.8,.4,1)}
 @media(prefers-reduced-motion:reduce){.est-vu .mur__peintre{animation:none}}
 /* Le bouton est un talon de ticket : deux encoches, une couture, son code ; au clic, il se détache */
-.talon{position:relative;display:grid;grid-template-columns:auto 58px;align-items:center;height:92px;padding-left:30px;background:#ffc629;color:var(--encre);--n:11px;--c:calc(100% - 78px);rotate:-3deg;border-radius:14px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat}
+.talon{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 78px;place-items:center;height:92px;background:#ffc629;color:var(--encre);--n:11px;--c:calc(100% - 78px);rotate:-3deg;border-radius:14px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat}
 .talon b{position:relative;font:900 clamp(25px,2.3vw,31px)/1 Anybody,Impact,sans-serif;font-stretch:84%;letter-spacing:-.01em;white-space:nowrap}
 .talon::before{content:"";position:absolute;left:calc(var(--c) - 1.5px);top:17px;bottom:17px;width:3px;background:repeating-linear-gradient(#17181b 0 7px,#17181b00 7px 14px)}
 .talon i{width:34px;height:52px;background:repeating-linear-gradient(#17181b 0 3px,#17181b00 3px 5px,#17181b 5px 6px,#17181b00 6px 10px,#17181b 10px 14px,#17181b00 14px 17px)}
@@ -537,7 +537,7 @@ main{position:relative}
 .ticket__lignes img{width:clamp(56px,8.6svh,72px);height:auto;rotate:7deg}
 .ticket__lignes li:nth-child(even) img{rotate:-7deg}
 /* La souche se détache : deux encoches, une couture ; son bas est festonné, tout rond */
-.ticket__souche{position:relative;padding:20px 26px 32px;background:#fffdf6;--n:13px;--f:9.4px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/51% 60% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 100% 0/51% 60% no-repeat,linear-gradient(#000 0 0) 0 100%/100% calc(40% - var(--f) + 1px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--f) - .5px),#0000 var(--f)) 0 100%/5% var(--f) repeat-x;-webkit-mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%;mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%}
+.ticket__souche{position:relative;padding:20px 26px 32px;background:#fffdf6;--n:13px;--f:9.4px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/51% 60% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 100% 0/51% 60% no-repeat,linear-gradient(#000 0 0) 0 100%/100% calc(40% - var(--f) + 6px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--f) - .5px),#0000 var(--f)) 0 100%/5% var(--f) repeat-x;-webkit-mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%;mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%}
 .ticket__souche::before{content:"";position:absolute;inset:-1.5px 22px auto;height:3px;background:repeating-linear-gradient(90deg,#c9c3b4 0 9px,#c9c3b400 9px 17px)}
 .ticket__total{display:flex;justify-content:space-between;align-items:baseline;font:900 clamp(19px,1.7vw,24px)/1 Anybody,Impact,sans-serif;font-stretch:86%;white-space:nowrap}
 .ticket__code{display:flex;justify-content:space-between;height:40px;margin-top:16px}
@@ -547,7 +547,7 @@ main{position:relative}
 .metiers__dit{top:92px;translate:none}
 .metiers__liste{margin:14px 0 0}.metiers__liste b{font-size:min(11.4vw,46px)}.metiers__liste span{margin:3px 0 6px}
 .metiers__plus{margin-top:-2px;font-size:21px}
-.deroule{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:44px;padding-top:138px;background-size:auto 1150px;background-repeat:repeat-y}.deroule::before{height:98px;background-size:100% 43px,820px auto}.deroule h2{justify-self:start}.deroule__bouton{width:290px;margin-left:-145px;padding-left:22px}.deroule__place{width:100%}.mur__scene{order:3;width:min(100%,430px)}
+.deroule{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:44px;padding-top:138px;background-size:auto 1150px;background-repeat:repeat-y}.deroule::before{height:98px;background-size:100% 43px,820px auto}.deroule h2{justify-self:start}.deroule__bouton{width:290px;margin-left:-145px}.deroule__place{width:100%}.mur__scene{order:3;width:min(100%,430px)}
 .metiers__ecrans{left:calc(var(--cote) + 10px);right:calc(var(--cote) + 10px);top:auto;bottom:max(40px,calc(100svh - 730px));width:auto;translate:none}
 
 .ticket{width:min(100%,360px)}.ticket__corps,.ticket__souche{padding-inline:20px}.ticket__lettres{inset:-40px -14px;width:calc(100% + 28px);height:calc(100% + 80px)}
@@ -692,3 +692,11 @@ main{position:relative}
 @media(max-width:999px) and (max-height:700px){.robe__voir{zoom:.84}}
 /* Un téléphone couché : tout ne tient pas dans la hauteur, les pages se suivent au lieu de se recouvrir */
 @media(max-height:560px){.robe{position:relative;height:auto;margin-bottom:0}.robe__dedans{height:auto}.robe{--hm:300px;--ht:300px}.robe h3{--part:.24}.vitrine::after{display:none}}
+
+/* ---------- La tablette debout : les mots en haut, l'écran dessous, à toute la largeur ---------- */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+.metiers__dit{top:7svh;translate:none}.metiers__liste{margin:14px 0 6px}.metiers__liste b{font-size:8.2vw}.metiers__liste span{margin:4px 0 8px;font-size:19px}
+.metiers__ecrans{left:calc(var(--cote) + 3vw);right:calc(var(--cote) + 3vw);top:auto;bottom:5svh;width:auto;translate:none}
+.wokp__cadre{--w:86vw;--hv:min(104vw,58svh)}.wokp__entete,.wokp__page{width:150%;max-width:none}
+.garde__cadenas{width:46px;margin-top:0}.garde b{font-size:29px}.coeur{width:56px;margin-top:4px}
+}

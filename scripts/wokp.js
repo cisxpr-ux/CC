@@ -55,7 +55,7 @@
     return [B[0] - A[0] + g * B[0], B[1] - A[1] + g * B[1], g, D[0] - A[0] + h * D[0], D[1] - A[1] + h * D[1], h, A[0], A[1], 1];
   };
   async function lire() {   // relu à chaque taille d'écran, là où se tient la statue
-    const L = toile.clientWidth, H = toile.clientHeight, i = new Image(); i.src = image('riese', ''); await i.decode(); if (!L || !l) return;
+    const L = toile.clientWidth, H = toile.clientHeight, i = new Image(); i.src = image('riese', ''); await i.decode(); if (!L || !l) return; if (!corps?.offsetHeight) { lue = null; return; }   // la statue n'est pas encore posée : on relira
     const ppp = Math.min(devicePixelRatio, 2), h = corps.offsetHeight, w = h * i.width / i.height, s = scene.getBoundingClientRect(), b = toile.getBoundingClientRect(), x0 = s.left - b.left + s.width / 2 - w / 2, y0 = s.top - b.top + corps.offsetTop, cl = Math.max(2.5, w / 118), ch = cl * 1.4, C = Math.floor(w / cl), R = Math.floor(h / ch), c = Object.assign(document.createElement('canvas'), { width: C, height: R }).getContext('2d', { willReadFrequently: true }), eux = []; c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, C, R); const px = c.getImageData(0, 0, C, R).data;
     for (let k = 0; k < C * R; k++) { const o = k * 4; if (px[o + 3] < 120) continue; const r = [px[o] / 255, px[o + 1] / 255, px[o + 2] / 255], clair = r[0] * .3 + r[1] * .59 + r[2] * .11, vif = Math.min(1.8, .8 / Math.max(.2, ...r)), y = Math.floor(k / C); eux.push({ x: x0 + (k % C + .5) * cl, y: y0 + (y + .5) * ch, encre: r.map(v => Math.min(1, v * vif)), plein: Math.min(.98, .3 + clair), h: (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296, v: y / R }); }
     // Une maille par lettre, ou presque ; celles d'en haut tissent le haut, celles de gauche la gauche
