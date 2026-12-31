@@ -23,7 +23,7 @@ export function vivant(zone, { large: largeur, cache }) {
   const section = () => cadre.contentDocument.querySelector(cible.endroit.ou ?? 'main');
   function caler() {
     const w = cadre.contentWindow, s = section(); if (!s) return false; const b = s.getBoundingClientRect(), h = w.innerHeight, { ou, plus = 0 } = cible.endroit;
-    w.scrollTo({ top: !ou ? 0 : w.scrollY + b.top + (plus * h || Math.min(0, (b.height - h) / 2)), behavior: 'instant' }); return b.height > 80;
+    w.scrollTo({ top: !ou ? 0 : w.scrollY + b.top + (b.height > h ? Math.min(plus * h, b.height - h) : (b.height - h) / 2), behavior: 'instant' }); return b.height > 80;
   }
   // Prêt : la page est lue, plus rien (loader, voile) ne couvre le milieu, et les images de l'écran sont là (ce qui traîne ne retient pas l'écran plus de cinq secondes)
   function pret(patience) {
