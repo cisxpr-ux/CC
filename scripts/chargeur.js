@@ -6,7 +6,7 @@
 window.CHARGEUR = (() => {
   const boite = document.querySelector('.chargeur'), yeux = [...boite.querySelectorAll('.chargeur__oeil')], trait = boite.querySelector('.chargeur__trait'), fond = boite.querySelector('.chargeur__fond'), page = document.documentElement;
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, PATIENCE = 12000, SE_RANGER = .62, FEND = .42, OUVRE = 1.95;   // secondes : les lettres se rangent, la faille se trace, le fond se consume
-  const RAMPE = [...'.-:~+=cvsoxaCS3ABE8#%@M'], PLEINES = [...'#@M8%BE'], alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const RAMPE = [...'cvsxaoCS3AE8B#%@M'], PLEINES = [...'#@M8%BE'], alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   const attendre = ms => new Promise(ok => setTimeout(ok, ms)), borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)); let pret, ceder; const la = new Promise(ok => { pret = ok; }), ouvert = new Promise(ok => { ceder = ok; });
 
   /* ---------- Les traits : les mêmes lettres font les deux yeux, puis la faille ---------- */
