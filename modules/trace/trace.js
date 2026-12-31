@@ -17,7 +17,9 @@
     const P = []; arrets = []; const o = document.querySelector('.ouverture'); let x = M; P.push([M, haut(o) + o.offsetHeight - innerHeight * .13]);
     const aller = (nx, y) => { P.push([x, y], [nx, y]); x = nx; };
     document.querySelectorAll('[data-etape]').forEach(e => { const y = haut(e), air = parseFloat(getComputedStyle(e).paddingTop), c = e.dataset.cote === 'droite' ? D : marge; aller(c, y + (air > 60 ? 30 : -46)); arrets.push(y); });
-    const envoi = document.querySelector('#envoi'), y = haut(envoi) + envoi.offsetHeight / 2; let ex = 0; for (let e = envoi; e && e !== main; e = e.offsetParent) ex += e.offsetLeft; P.push([x, y], [x < ex ? ex - 16 : ex + envoi.offsetWidth + 16, y]);
+    // Au bout de la route, l'enveloppe ; sans elle, le bas de la page
+    const envoi = document.querySelector('#envoi');
+    if (envoi) { const y = haut(envoi) + envoi.offsetHeight / 2; let ex = 0; for (let e = envoi; e && e !== main; e = e.offsetParent) ex += e.offsetLeft; P.push([x, y], [x < ex ? ex - 16 : ex + envoi.offsetWidth + 16, y]); } else P.push([x, main.offsetHeight - 80]);
     /* La route en points serrés, ses coins en courbe, puis un point tous les PAS : tout se calcule ici, un tracé SVG interrogé point par point bloquait la page deux secondes */
     const F = [P[0]]; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i], n = P[i + 1], t = Math.hypot(c - a, e - b); if (!t) continue; if (!n) { F.push([c, e]); continue; } const t2 = Math.hypot(n[0] - c, n[1] - e); if (!t2) continue; const r = Math.min(R, t / 2, t2 / 2), A = [c - (c - a) / t * r, e - (e - b) / t * r], B = [c + (n[0] - c) / t2 * r, e + (n[1] - e) / t2 * r]; for (let k = 0; k <= 12; k++) { const u = k / 12, v = 1 - u; F.push([v * v * A[0] + 2 * v * u * c + u * u * B[0], v * v * A[1] + 2 * v * u * e + u * u * B[1]]); } }
     X = [F[0][0]]; Y = [F[0][1]]; long = 0; for (let i = 1; i < F.length; i++) { const [a, b] = F[i - 1], [c, e] = F[i], t = Math.hypot(c - a, e - b); for (let s = X.length * PAS - long; s <= t; s += PAS) { X.push(a + (c - a) * s / t); Y.push(b + (e - b) * s / t); } long += t; }
