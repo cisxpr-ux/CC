@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Charles Clément</title>
+<link rel="icon" href="../images/figurines/purple-tete.webp"><link rel="preload" as="image" href="../images/enseigne/nom.webp">
+<style>
+@font-face{font-family:Anybody;src:url(../polices/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+*{box-sizing:border-box;margin:0}
+html{height:100%;background:#120a1c;color:#fff;color-scheme:dark}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;font:900 20px/1 Anybody,Impact,sans-serif}
+.coulee{position:fixed;inset:0 0 auto;height:min(24svh,190px);background:url(../images/enseigne/coulee.webp) 50% 100%/auto 100% repeat-x}
+form{position:relative;display:grid;justify-items:center;gap:30px;padding:24px}
+img{width:min(330px,70vw);height:auto;user-select:none;-webkit-user-drag:none}
+.cases{position:relative;display:flex;gap:10px}
+.cases i{display:grid;place-items:center;width:min(52px,13vw);height:66px;border-radius:16px;background:#2a1838;font-style:normal;font-size:30px}
+.cases i.est-la{background:#ff5a2b;color:#17181b}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+p{height:20px;font-size:17px;font-stretch:84%;color:#ffc629}
+.non{animation:non .4s}
+@keyframes non{20%,60%{translate:-10px}40%,80%{translate:10px}}
+</style>
+</head>
+<body>
+<div class="coulee" aria-hidden="true"></div>
+<form autocomplete="off"><img src="../images/enseigne/nom.webp" alt="Charles Clément"><div class="cases"><i></i><i></i><i></i><i></i><i></i><i></i><input inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Le code, six chiffres" autofocus></div><p aria-live="polite"></p></form>
+<script>
+// Le code n'est écrit nulle part : seule son empreinte est ici (PBKDF2). En changer : README, « La porte ».
+const SEL = '479bd612584eb80a9938675c', EMPREINTE = '07093ec5b015e5594e9e4c0ce1e930bb14651f9f48eba9f26c77d1cdf1e16788', champ = document.querySelector('input'), cases = [...document.querySelectorAll('.cases i')], dit = document.querySelector('p'), form = document.querySelector('form');
+const octets = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+async function juste(code) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']), b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: octets(SEL), iterations: 400000 }, k, 256); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join('') === EMPREINTE; }
+champ.oninput = async () => {
+  champ.value = champ.value.replace(/\D/g, '').slice(0, 6); cases.forEach((c, i) => { c.textContent = champ.value[i] ? '•' : ''; c.classList.toggle('est-la', !!champ.value[i]); }); dit.textContent = ''; if (champ.value.length < 6) return;
+  if (await juste(champ.value)) { sessionStorage.setItem('cis-porte', 'ouverte'); const racine = new URL('../', location.href), vers = new URL(new URLSearchParams(location.search).get('vers') || '', racine); location.replace(vers.href.startsWith(racine.href) ? vers : racine); return; }
+  dit.textContent = 'Ce n’est pas ça'; form.classList.add('non'); setTimeout(() => { form.classList.remove('non'); champ.value = ''; champ.oninput(); }, 700);
+};
+form.onsubmit = e => e.preventDefault();
+</script>
+</body>
+</html>

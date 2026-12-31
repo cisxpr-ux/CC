@@ -43,5 +43,5 @@
   }
   const suivre = () => { if (!demande && visible && !sorti) demande = requestAnimationFrame(battre); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible || sorti) return; if (!l) { if (calme) return; monter(); if (!l) return; new ResizeObserver(() => { if (l && !depart) lire(); }).observe(ticket); } lire(); suivre(); }, { rootMargin: '30% 0px' }).observe(ticket);
-  bouton.onclick = () => { if (depart || sorti) return; zone.classList.add('est-parti'); const b = ticket.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) ticket.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); if (!pret) { finir(); return; } depart = performance.now(); };
+  bouton.onclick = () => { if (depart || sorti) return; zone.classList.add('est-parti'); zone.dispatchEvent(new Event('ticket')); const b = ticket.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) ticket.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); if (!pret) { finir(); return; } depart = performance.now(); };
 }

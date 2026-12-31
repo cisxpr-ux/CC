@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * Le casse-tête 3 × 3, héros des Jeux : vingt-six petits cubes, un seul dessin (chacun a sa matrice, encre.js › blocs).
  *   CabCube(cote)      { corps, tourner(axe, rang, quart, vif), couronne(ciel, tours), melanger(n), resoudre(), vivre(dt), naitre(k), deplier(k, places), occupe, mele }   corps se pose où l'on veut, centré sur son milieu
@@ -69,12 +70,38 @@ window.CabCube = (cote) => {
 	/* ailleurs : où ils vont, quand ils ne sont plus un cube. Chacun part à son tour, passe au large, et se pose. */
 	let ailleurs = null, ecart = 0;
 	const brin = new THREE.Object3D(), lisse = (x) => x * x * (3 - 2 * x);
-	const ecrire = () => blocs.forEach((b, i) => {
+	/*
+	 * Il grandit. seul() : il n'est plus qu'un petit cube, un coin ; prendre(p) : un autre arrive de p, un point du monde, et se pose sur lui ; au bout de huit il est un cube de deux, au bout de vingt-six, entier. perdre() rend celui qu'on lui arrache.
+	 * T : son côté, 1 pour le cube entier · compte : combien il en a, 0 quand il n'a jamais été seul · arrive : le dernier est posé
+	 */
+	const grandi = { ordre: [], n: 0, g1: 0, g2: 0, T: 1, vols: new Map(), bat: 0 }, noyau = new THREE.Mesh(CabEncre.moule().pave(P * 2.1, P * 2.1, P * 2.1, 0, 0, 0, '#1c1917').fondre(), matiere({ grain: .1, franc: true })), depuis = new V();
+	noyau.visible = false; corps.add(noyau);
+	const bouts = (b) => [b.ou.x, b.ou.y, b.ou.z].filter((x) => Math.round(x)).length;
+	function seul() { const rangs = blocs.map((b, i) => i); grandi.ordre = [3, 2, 1].flatMap((n) => { const l = rangs.filter((i) => bouts(blocs[i]) === n); for (let i = l.length - 1; i > 0; i -= 1) { const j = Math.floor(h() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }); blocs.forEach((b) => { b.position.copy(b.ou).multiplyScalar(P); b.scale.setScalar(1); }); grandi.n = 1; grandi.vols.clear(); grandi.g1 = grandi.g2 = 0; grandi.T = .56; ecrire(); }
+	function prendre(p) { if (!grandi.n || grandi.n >= 26) return; const i = grandi.ordre[grandi.n]; grandi.n += 1; grandi.vols.set(i, { t: 0, de: p.clone() }); }
+	function perdre() { if (grandi.n < 2) return false; grandi.n -= 1; grandi.vols.delete(grandi.ordre[grandi.n]); grandi.bat = 1; return true; }
+	const vise = () => { const { n, g1, g2, bat } = grandi, T = .56 + .2 * g1 + .24 * g2; return { u: T * (1 + .1 * Math.sin(bat * Math.PI)), loin: T * (g1 * (1 - g2) * .75 + g2), gros: T * ((1 - g1) * 3 + g1 * ((1 - g2) * 1.5 + g2)) }; };
+	function croitre(dt) {
+		const { n, vols } = grandi, vers = (a, b) => a + (b - a) * (1 - Math.exp(-dt * 9));
+		grandi.g1 = vers(grandi.g1, n > 1 ? 1 : 0); grandi.g2 = vers(grandi.g2, n > 8 ? 1 : 0); grandi.bat = Math.max(0, grandi.bat - dt * 4); grandi.T = .56 + .2 * grandi.g1 + .24 * grandi.g2;
+		for (const [i, v] of vols) { v.t += dt / .46; if (v.t >= 1) { vols.delete(i); grandi.bat = 1; } }
+		ecrire();
+	}
+	function ecrireGrandi() {
+		const { u, loin, gros } = vise(), la = new Set(grandi.ordre.slice(0, grandi.n)); if (grandi.vols.size) corps.updateWorldMatrix(true, false);
+		blocs.forEach((b, i) => {
+			brin.position.copy(b.position).multiplyScalar(loin * (u / grandi.T) * (1 + ecart)); brin.quaternion.copy(b.quaternion); let e = la.has(i) ? gros * (u / grandi.T) : 1e-4; const v = grandi.vols.get(i);
+			if (v) { const k = lisse(Math.min(1, v.t)); corps.worldToLocal(depuis.copy(v.de)); depuis.lerp(brin.position, k); brin.position.copy(depuis).addScaledVector(b.ou, Math.sin(k * Math.PI) * cote * .5); brin.rotateY((1 - k) * 7); brin.rotateX((1 - k) * 5); e *= .75 + .25 * k + .5 * Math.sin(k * Math.PI); }
+			brin.scale.setScalar(e); brin.updateMatrix(); matrices[i].copy(brin.matrix);
+		});
+		noyau.visible = grandi.g2 > .05 && grandi.n < 26; noyau.scale.setScalar(Math.max(1e-3, grandi.g2) * (1 + ecart)); ombre.scale.setScalar(u);
+	}
+	const ecrire = () => (grandi.n && !ailleurs ? ecrireGrandi() : blocs.forEach((b, i) => {
 		if (!ailleurs) { if (ecart) { brin.position.copy(b.position).multiplyScalar(1 + ecart); brin.quaternion.copy(b.quaternion); brin.scale.copy(b.scale); brin.updateMatrix(); matrices[i].copy(brin.matrix); return; } b.updateMatrix(); matrices[i].copy(b.matrix); return; }
 		const { p, q, e } = ailleurs.places[i], k = lisse(Math.max(0, Math.min(1, ailleurs.k * 1.6 - i / 25 * .6))), large = Math.sin(k * Math.PI) * cote * .7, a = i * 2.4;
 		brin.position.copy(b.position).lerp(p, k); brin.position.x += Math.cos(a) * large; brin.position.z += Math.sin(a) * large;
 		brin.quaternion.copy(b.quaternion).slerp(q, k); brin.scale.setScalar(b.scale.x + (e - b.scale.x) * k); brin.updateMatrix(); matrices[i].copy(brin.matrix);
-	});
+	}));
 	function deplier(k, places) { if (!k && !ailleurs) return; ailleurs = k ? { k, places } : null; ombre.scale.setScalar(Math.max(1e-3, 1 - k * 1.5)); ecrire(); }
 	/* En l'air, ses petits cubes s'écartent les uns des autres, puis se rassemblent. k : de combien, 0 pour un cube entier. */
 	function ecarter(k) { if (k === ecart) return; ecart = k; ecrire(); }
@@ -88,6 +115,7 @@ window.CabCube = (cote) => {
 		geste = { axe, quart, t: 0, duree: vif ? DUREE.vif : DUREE.calme, tranche: blocs.filter((b) => Math.round(b.ou.getComponent(axe)) === rang).map((b) => ({ b, de: b.quaternion.clone(), p: b.position.clone() })) };
 	}
 	function vivre(dt) {
+		if (grandi.n) croitre(dt);
 		if (!geste && file.length) lancer(file.shift());
 		if (!geste) return;
 		geste.t += dt;
@@ -115,6 +143,7 @@ window.CabCube = (cote) => {
 	/* Il se matérialise : ses vingt-six blocs arrivent de loin, l'un après l'autre, et s'emboîtent. k : de 0, rien, à 1, entier. */
 	function naitre(k) {
 		corps.visible = k > 0;
+		if (grandi.n) { const e = k < 1 ? k * k * (3 - 2 * k) * (1 + .5 * Math.sin(k * Math.PI)) : 1; ecrire(); peau.scale.setScalar(Math.max(1e-3, e)); peau.rotation.set((1 - k) * 4, (1 - k) * 6, 0); peau.position.y = (1 - k) * cote * 3; ombre.scale.setScalar(Math.max(1e-3, k * grandi.T)); return; }
 		blocs.forEach((b, i) => {
 			const x = Math.max(0, Math.min(1, k * 1.8 - i / blocs.length * .8)), e = 1 - (1 - x) ** 3, a = (1 - e) * 5 + i;
 			/* Chacun tombe en spirale, et claque à sa place : un rien trop loin, puis juste. */
@@ -124,5 +153,5 @@ window.CabCube = (cote) => {
 		ombre.scale.setScalar(Math.max(1e-3, k)); ecrire();
 	}
 	ecrire();
-	return { corps, blocs, deplier, ecarter, tourner, couronne, resoudre, melanger, vivre, naitre, get occupe() { return !!geste || file.length > 0; }, get reste() { return (file.length + (geste ? 1 : 0)) * DUREE.vif; }, get mele() { return faits.length; }, hasard: h };
+	return { seul, prendre, perdre, peau, noyau, get T() { return grandi.n ? grandi.T : 1; }, get compte() { return grandi.n; }, get arrive() { return !grandi.vols.size; }, corps, blocs, deplier, ecarter, tourner, couronne, resoudre, melanger, vivre, naitre, get occupe() { return !!geste || file.length > 0; }, get reste() { return (file.length + (geste ? 1 : 0)) * DUREE.vif; }, get mele() { return faits.length; }, hasard: h };
 };

@@ -35,7 +35,7 @@
     g.globalAlpha = 1;
   }
   // Dans une section qui reste en place pendant qu'on défile (l'agence, WoKp), SEA aussi : figée à l'écran, seules ses lettres vivent ; elle repart d'où elle était dès que la page bouge (Clément, 31/12/2026, 5 h 37)
-  const tenues = document.querySelectorAll('.metiers, .wokp'); let fige = -1, defile0 = scrollY;
+  const tenues = document.querySelectorAll('.metiers, .wokp, .vitrine'); let fige = -1, defile0 = scrollY;
   const tenue = () => [...tenues].find(e => { const b = e.getBoundingClientRect(); return b.top <= 0 && b.bottom >= innerHeight; });
   const liberer = () => { if (fige < 0) return; ou = Math.max(0, Math.min(long - 1, ou + scrollY - fige)); fige = -1; boite.style.position = boite.style.top = ''; };
   function battre(t) {

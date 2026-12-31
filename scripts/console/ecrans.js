@@ -13,13 +13,13 @@ const ECRANS = (() => {
   };
   // Un seul menu, d'un bloc ; une goutte y nage d'un mot à l'autre : la tête part, la queue suit, elles se refondent (Clément, 31/12/2026, 5 h 31)
   const choix = (mots, n = 0) => `<div class="dmo__choix dmo__menu"><span class="dmo__eau" aria-hidden="true"><i></i><i></i></span>${mots.map((m, i) => `<button type="button" data-n="${i}"${i === n ? ' class="est-pris"' : ''}>${m}</button>`).join('')}</div>`;
-  const mouiller = (m, net) => { const b = m.querySelector('.est-pris'); if (!b?.offsetWidth) return; m.classList.toggle('est-net', !!net); for (const [n, v] of [['x', b.offsetLeft], ['y', b.offsetTop], ['l', b.offsetWidth], ['h', b.offsetHeight]]) m.style.setProperty(`--${n}`, `${v}px`); if (net) { void m.offsetWidth; m.classList.remove('est-net'); } };
+  const mouiller = (m, net) => { const b = m.querySelector('.est-pris'); m.classList.toggle('est-vide', !b); if (!b?.offsetWidth) return; m.classList.toggle('est-net', !!net); for (const [n, v] of [['x', b.offsetLeft], ['y', b.offsetTop], ['l', b.offsetWidth], ['h', b.offsetHeight]]) m.style.setProperty(`--${n}`, `${v}px`); if (net) { void m.offsetWidth; m.classList.remove('est-net'); } };
   const nager = new ResizeObserver(l => l.forEach(({ target }) => mouiller(target, true)));
-  const prendre = (e, b) => { for (const x of e.querySelectorAll('.dmo__choix button')) x.classList.toggle('est-pris', x === b); const m = b?.closest('.dmo__menu'); if (m) mouiller(m); };
+  const prendre = (e, b) => { for (const x of e.querySelectorAll('.dmo__choix button')) x.classList.toggle('est-pris', x === b); const m = e.querySelector('.dmo__menu'); if (m) mouiller(m); };
   const rien = { montrer() {}, cacher() {} };
 
   /* ---------- Design : une affiche et sa police, à la palette choisie à la ligne d'après ; la matière des palettes est dans pieces.js ---------- */
-  const POLICES = [['Bowlby One', .92], ['Pacifico', 1], ['Caprasimo', 1.06], ['Anybody', 1.06], ['Instrument Sans', 1]];
+  const POLICES = [['Bowlby One', .92], ['Pacifico', 1], ['Caprasimo', 1.06], ['Anybody', 1.06], ['Gabarito', 1]];
   const police = (e, gagner) => {
     e.innerHTML = `<div class="dsg"><strong>Chez toi</strong><div class="dmo__choix dsg__choix">${POLICES.map(([f], i) => `<button type="button" data-n="${i}" aria-label="${f}" style="font-family:'${f}',sans-serif">Aa</button>`).join('')}</div></div>`; let p = 0; const m = e.querySelector('strong');
     const poser = () => { const [f, k] = POLICES[p], { vif, nuit } = PIECES.accord.ton(); e.style.setProperty('--fond', vif); e.style.setProperty('--encre', nuit); m.style.fontFamily = `"${f}",sans-serif`; m.style.fontSize = `${k * 5.6}em`; prendre(e, e.querySelector(`[data-n="${p}"]`)); }; poser(); PIECES.accord.suivre(poser);
@@ -41,26 +41,17 @@ const ECRANS = (() => {
     });
   };
 
-  /* ---------- Applis : un vrai outil (outil.js), puis une liste sur deux écrans ---------- */
-  const NOTES = [['Acheter le pain', true], ['Rappeler Papa', false], ['Changer la carte', false], ['Fermer à 22 h', false]], listes = [], noter = () => listes.forEach(e => e.querySelectorAll('[data-n]').forEach(b => { b.classList.toggle('est-fait', NOTES[b.dataset.n][1]); b.setAttribute('aria-pressed', NOTES[b.dataset.n][1]); }));
-  const ligneDe = ([mot], i) => `<button type="button" data-n="${i}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7"/></svg></i><span>${mot}</span></button>`;
-  const notes = (e, gagner) => { e.innerHTML = `<div class="duo"><div class="duo__un"><small>Ordinateur</small>${NOTES.map(ligneDe).join('')}</div><div class="duo__un"><small>Téléphone</small>${NOTES.map(ligneDe).join('')}</div></div>`; listes.push(e); noter(); e.addEventListener('click', ev => { const b = ev.target.closest('[data-n]'); if (!b) return; NOTES[b.dataset.n][1] = !NOTES[b.dataset.n][1]; noter(); gagner(); }); return rien; };
-
-  /* ---------- SEA : elle répond, elle fabrique ---------- */
-  const REPONSES = [['Tu es ouvert ?', 'Oui, jusqu’à 22 h.'], ['C’est piquant ?', 'Non, sauf si tu veux.'], ['Je viens à 8 ?', 'Parfait, table pour 8.']];
-  const parole = (e, gagner) => {
-    e.innerHTML = `<div class="ia"><div class="ia__yeux" aria-hidden="true"><i></i><i></i></div><p class="ia__dit" aria-live="polite">Demande-moi.</p>${choix(REPONSES.map(r => r[0]), -1)}</div>`; const dit = e.querySelector('.ia__dit'), yeux = e.querySelector('.ia__yeux'); let n = 0;
-    e.querySelector('.dmo__choix').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; prendre(e, b); clearInterval(n); const mot = REPONSES[b.dataset.n][1]; let i = 0; if (calme) dit.textContent = mot; else { dit.textContent = '\u00a0'; yeux.classList.remove('parle'); void yeux.offsetWidth; yeux.classList.add('parle'); n = setInterval(() => { dit.textContent = mot.slice(0, ++i); if (i >= mot.length) { clearInterval(n); yeux.classList.remove('parle'); } }, 34); } gagner(); }; return { montrer() {}, cacher() { clearInterval(n); } };
-  };
+  /* ---------- SEA : son cerveau répond (cerveau.js), et elle fabrique. Applis : son architecture (architecture.js) et le responsive (responsive.js) ---------- */
   const METIERS = [['Une pizzeria', 'La pâte du matin', '#8f0d17', '#fff', 'Caprasimo', 'pizza-reine'], ['Un café', 'Le premier du jour', '#ffc629', '#2b1a10', 'Pacifico', 'cafe'], ['Un burger', 'Bien grillé, minute', '#ff5fa8', '#2a0f2e', 'Bowlby One', 'burger-cheezy']];
   const magie = (e, gagner) => {
     e.innerHTML = `<div class="mag"><div class="mag__page"></div>${choix(METIERS.map(m => m[0]))}</div>`; const page = e.querySelector('.mag__page'); let ici = 0; const faire = () => { const [, dit, fond, encre, police, o] = METIERS[ici]; page.innerHTML = `<div style="--fond:${fond};--encre:${encre}"><strong style="font-family:'${police}',sans-serif">${dit}</strong><b>Commander</b>${objet(o)}</div>`; };
     e.querySelector('.dmo__choix').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; ici = +b.dataset.n; prendre(e, b); faire(); gagner(); }; return { montrer: faire, cacher() {} };
   };
 
-  const DEMOS = { police, couleur: PIECES.matiere, ressort, burger: PIECES.burger, boissons: PIECES.boissons, jeu: JEU_CONSOLE, panier: PANIER, paiement: CAISSE, carnet: (e, gagner) => OUTIL(e, gagner, choix, prendre), maison: notes, parole, magie };
-  return (ligne, gagner, teinter) => {
+  const DEMOS = { police, couleur: PIECES.matiere, ressort, burger: PIECES.burger, boissons: PIECES.boissons, jeu: JEU_CONSOLE, panier: PANIER, paiement: CAISSE, carnet: ARCHITECTURE, maison: (e, gagner) => RESPONSIVE(e, gagner, choix, prendre), parole: (e, gagner) => CERVEAU(e, gagner, choix, prendre), magie };
+  const monter = (ligne, gagner, teinter) => {
     const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${ligne.barre}</span></div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;
     const vie = DEMOS[ligne.id](boite.querySelector('.osc__data'), gagner, teinter); boite.querySelectorAll('.dmo__menu').forEach(m => nager.observe(m)); return { boite, montrer: vie.montrer, cacher: vie.cacher, preparer: vie.preparer };
   };
+  return Object.assign(monter, { choix, prendre, nager });   // son menu à goutte sert aussi aux lignes de la console, au téléphone
 })();

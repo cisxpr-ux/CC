@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * La démarche du cube : tout son caractère est là. Il bascule de face en face, sans glisser, dans la direction qu'on veut ; il se penche dans les virages, prend de l'élan, se tâte au bord de l'eau, saute, s'écrase un peu en retombant, et gigote quand on l'oublie.
  *   const m = CabMarche(cube, cote)
@@ -8,8 +9,10 @@
  *   m.p · m.cap · m.sol · m.air  où il est, au milieu de son pas ; où il regarde ; le rayon du sol sous lui ; sa hauteur au-dessus
  * Une case libre l'est pour tout le monde : relief.js › libre. Il n'entre jamais ailleurs, et peut toujours revenir d'où il vient.
  */
-window.CabMarche = (cube, cote) => {
-	const { appui, libre, chemin, LARGE, eau } = CabRelief, V = THREE.Vector3, D = cote / 2, Q = Math.PI / 2, { corps } = cube;
+window.CabMarche = (cube, COTE) => {
+	/* Le cube grandit (cube.js, T) : son pas aussi. cote : la longueur d'un pas, prise au départ de chacun ; D : la moitié de son côté, à chaque image. */
+	let cote = COTE * cube.T, D = cote / 2;
+	const { appui, libre, chemin, LARGE } = CabRelief, eau = MONDE.gele ? () => 1 : CabRelief.eau, V = THREE.Vector3, Q = Math.PI / 2, { corps } = cube;
 	const socle = new THREE.Group(), neuf = () => new THREE.Object3D().quaternion, M = new THREE.Object3D().matrix, X = new V(1, 0, 0), Y = new V(0, 1, 0), Z = new V(0, 0, 1);
 	socle.add(corps);
 	const lisse = (k) => k * k * (3 - 2 * k), borner = (x) => Math.max(0, Math.min(1, x));
@@ -42,7 +45,7 @@ window.CabMarche = (cube, cote) => {
 	/* Écrire la pose : le socle au point du sol, puis le corps au-dessus, dans le repère du socle. */
 	const q1 = neuf(), q2 = neuf();
 	/* Ses arêtes sont rondes (cube.js, ROND) : quand il bascule, c'est leur rond qui roule sur le sol. a : de combien il est penché ; rend de combien il descend. */
-	const ROND = cote * .17, rouler = (a) => ROND * (Math.cos(a) + Math.abs(Math.sin(a)) - 1);
+	const rouler = (a) => D * .34 * (Math.cos(a) + Math.abs(Math.sin(a)) - 1);
 	function ecrire(o, q, roule, { lacet = 0, penche = 0, lever = 0, cote: arete = null, vrille = null } = {}) {
 		socle.position.copy(o); socle.quaternion.copy(q);
 		const e = Math.max(.55, 1 + s), l = 1 / Math.sqrt(e);
@@ -130,7 +133,7 @@ window.CabMarche = (cube, cote) => {
 			return bord ? 'bord' : 'bute';
 		}
 		const reste = viser(v.g), vers = cadre(v.q, tangent(v.g, v.q));
-		pas = { a: ici, b: vers, reste, d: ici.p.distanceTo(v.q), temps: .27 - .1 * elan };
+		pas = { a: ici, b: vers, reste, d: ici.p.distanceTo(v.q), temps: (.27 - .1 * elan) * (.22 + .78 * cube.T) };
 		etat = 'roule'; t = cale = 0; elan = Math.min(1, elan + .22);
 		return '';
 	}
@@ -197,6 +200,7 @@ window.CabMarche = (cube, cote) => {
 
 	m.avancer = (dt, vers, saut) => {
 		let quoi = '';
+		D = COTE * cube.T / 2; if (etat === 'repos') cote = D * 2;
 		t += dt; bute = Math.max(0, bute - dt);
 		/* Le ressort de son écrasement. */
 		for (let i = 0; i < 3; i += 1) { const e = dt / 3; vs += (-s * 520 - vs * 20) * e; s += vs * e; }

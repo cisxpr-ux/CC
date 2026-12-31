@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * Ce qu'il y a à trouver en se promenant, et ce qui se passe quand on y est. Rien ne se perd, rien ne se compte à l'écran : la planète garde la trace.
  *   - trois lettres, S, E et A, sur la colline, sur l'îlot, au-dessus du tambour : prises, elles volent jusqu'à l'hologramme du jardin (hologramme.js), et la caméra va les y voir arriver : la première lève une vague, la deuxième l'autre, la troisième en fait le vrai logo de SEA,
@@ -82,7 +83,7 @@ window.CabLieux = ({ planete, marche, cube, camera, dire, question = '', calme =
 	/* La caméra va voir le jardin, d'où le cube vient, le temps qu'il s'y passe quelque chose. */
 	let visite = null;
 	const voirJardin = (temps) => { const J = LIEUX.jardin, v = marche.p.clone().addScaledVector(J, -marche.p.dot(J)).normalize(), p = J.clone().multiplyScalar(Math.cos(.36)).addScaledVector(v, Math.sin(.36)); visite = { p, cap: J.clone().sub(p), temps }; };
-	function prendre(l) { l.prise = 1; l.t = 0; l.de.copy(l.o.position); fete(l.p, 14, .8); marche.danser(); voirJardin(3); dire(lettres.map((x) => (x.prise ? x.nom : '_')).join('')); }
+	function prendre(l) { l.prise = 1; l.t = 0; l.de.copy(l.o.position); fete(l.p, 14, .8); if (!marche.sansOnde) { marche.danser(); voirJardin(3); } dire(lettres.map((x) => (x.prise ? x.nom : '_')).join('')); }
 
 	/* --- Le tambour : une caisse de laque, une peau crème, ses clous. --- */
 	const PEAU = .05, tambour = debout(LIEUX.tambour, LIEUX.jardin);
@@ -187,7 +188,7 @@ window.CabLieux = ({ planete, marche, cube, camera, dire, question = '', calme =
 	/* Le bouton de l'hologramme : dès que le cube est dessus, il s'élève et devient la vague. Resté là sans qu'on le touche, il recommence. */
 	marche.dalle(LIEUX.jardin, .072);
 	let onde = false, attente = 0;
-	const surHolo = () => p.distanceTo(LIEUX.jardin) < .02, elever = () => { if (visite) return; marche.devenir(holo.haut - .045); if (marche.etat !== 'onde') return; onde = true; holo.ranger(cube.blocs, cube.corps); fete(LIEUX.jardin, 6, .6); };
+	const surHolo = () => p.distanceTo(LIEUX.jardin) < .02, elever = () => { if (visite || marche.sansOnde) return; marche.devenir(holo.haut - .045); if (marche.etat !== 'onde') return; onde = true; holo.ranger(cube.blocs, cube.corps); fete(LIEUX.jardin, 6, .6); };
 	function onduler(dt, temps, actif) {
 		attente = actif && marche.etat !== 'onde' && surHolo() ? attente + dt : 0;
 		if (attente > 1.6 && !cube.occupe) elever();

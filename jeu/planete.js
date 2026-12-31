@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * La planète d'encre des Jeux : une terre de papier dont on fait tout le tour, et un casse-tête 3 × 3 qui y vit (Clément, 26/12/2026, 20 h 59 ; 27/12/2026, 1 h 58 : « qu'il devienne un vrai personnage »). L'esprit est celui de la planète d'Orbit ; chaque pièce est modelée ici, en code, sans fichier ni image.
  *   const s = await CabPlanete({ calme, question });   null sans WebGL ; calme : ni plongée, ni vent, ni feuilles ; question : l'image posée sur le tambour
@@ -24,7 +25,7 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 	const LOIN = { champ: 26, z: 7.2, y: .16, pres: 6.7, perdu: 8.2, ombre: 1.6, soleil: [1.34, .82, -9.2], disque: .86 }, PRES = { champ: 37, haut: .82, recul: .68, pres: 1.25, perdu: 2.35, ombre: .8, soleil: [.62, 1.34, -9.2], disque: 1.5 };
 	const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(LOIN.champ, 1, .1, 20), commun = matiere.commun;
 	scene.add(camera);
-	const lampe = new THREE.DirectionalLight('#fffaf0', 2.35), jour = new THREE.HemisphereLight('#ffffff', '#b9b0a2', 1);
+	const lampe = new THREE.DirectionalLight(...MONDE.lampe), jour = new THREE.HemisphereLight(...MONDE.jour);
 	lampe.castShadow = true;
 	Object.assign(lampe.shadow.camera, { near: 1, far: 9 });
 	lampe.shadow.mapSize.set(1536, 1536);
@@ -36,12 +37,14 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 	const h = hasard(5);
 	const papier = peindre(1024, 640, (p, l, H) => {
 		p.fillStyle = PAPIER; p.fillRect(0, 0, l, H);
+		if (MONDE.ciel) { MONDE.ciel(p, l, H, h); return; }
 		for (let i = 0; i < 90; i += 1) { const x = h() * l, y = h() * H, r = 60 + h() * 170, g = p.createRadialGradient(x, y, 0, x, y, r), a = .05 + h() * .06, t = h() < .5 ? '255 252 243' : '205 184 150'; g.addColorStop(0, `rgb(${t} / ${a})`); g.addColorStop(1, `rgb(${t} / 0)`); p.fillStyle = g; p.fillRect(x - r, y - r, 2 * r, 2 * r); }
 		/* Les fibres du mûrier. */
 		for (let i = 0; i < 520; i += 1) { const x = h() * l, y = h() * H, a = h() * 6.3, d = 14 + h() * 60; p.strokeStyle = h() < .6 ? `rgb(255 253 246 / ${.12 + h() * .3})` : `rgb(150 122 84 / ${.05 + h() * .13})`; p.lineWidth = .4 + h() * 1; p.beginPath(); p.moveTo(x, y); p.quadraticCurveTo(x + Math.cos(a) * d * .5 + h() * 18 - 9, y + Math.sin(a) * d * .5 + h() * 18 - 9, x + Math.cos(a) * d, y + Math.sin(a) * d); p.stroke(); }
 	});
 	const soleil = peindre(512, 512, (p, l) => {
-		p.fillStyle = '#d5321b'; p.beginPath(); p.arc(l / 2, l / 2, l / 2 - 4, 0, 7); p.fill();
+		p.fillStyle = MONDE.astre; p.beginPath(); p.arc(l / 2, l / 2, l / 2 - 4, 0, 7); p.fill();
+		if (MONDE.peindreAstre) { MONDE.peindreAstre(p, l, h); return; }
 		p.globalCompositeOperation = 'destination-out';
 		/* L'encre s'épuise vers le bas, par passages du rouleau. */
 		const g = p.createLinearGradient(0, l * .45, 0, l); g.addColorStop(0, 'rgb(0 0 0 / 0)'); g.addColorStop(1, 'rgb(0 0 0 / .62)'); p.fillStyle = g; p.fillRect(0, 0, l, l);
@@ -60,11 +63,11 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 	const tisser = (m, nom, avant, apres = '') => { const faire = m.onBeforeCompile; m.onBeforeCompile = (s) => { faire(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>${avant}`).replace('float eau =', `${apres}\n float eau =`); }; m.customProgramCacheKey = () => `encre-${nom}`; return m; };
 	const J = LIEUX.jardin.toArray().map((v) => v.toFixed(4)).join(',');
 	/* Le sable du jardin : le râteau y a tracé ses cercles. */
-	const sol = tisser(matiere({ grain: .34, trait: .5 }), 'sol', '', `
+	const sol = tisser(matiere({ grain: .34, trait: MONDE.trait }), 'sol', '', MONDE.sol ?? `
 		float a = distance(normalize(vLieu), vec3(${J})), sable = 1. - smoothstep(${(JARDIN - .035).toFixed(3)}, ${(JARDIN - .01).toFixed(3)}, a);
 		recu = mix(recu, recu * .62 + .36 + .1 * sin(a * 300.), sable);`);
 	/* L'eau : un lavis d'indigo, des filets de papier qui suivent le courant, l'écume au bord. vColor : l'arc, l'écart au milieu, et si c'est l'étang. */
-	const onde = tisser(matiere({ grain: .1, clair: .5 }), 'onde', `
+	const onde = tisser(matiere({ grain: .1, clair: MONDE.sol ? .75 : .5 }), 'onde', MONDE.onde ?? `
 		float etang = vColor.b, bord = abs(vColor.g), s = vColor.r, t = cabTemps;
 		float fil = cabB(vec3(s * 13. - t * .9, vColor.g * 5. + sin(s * 22. - t) * .3, t * .15)), trait = smoothstep(.61, .67, fil) * (1. - smoothstep(.7, .95, bord));
 		float cercle = smoothstep(.86, .97, sin(s * 210. - t * 1.3 + cabB(vLieu * 9.) * 5.) * .5 + .5) * smoothstep(.35, .62, cabB(vLieu * 22. + t * .1));
@@ -82,18 +85,18 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 	const COTE = .09, cube = CabCube(COTE), marche = CabMarche(cube, COTE);
 	scene.add(marche.socle);
 	marche.sage = calme;
-	const lieux = CabLieux({ planete: terreSeule, marche, cube, camera, calme, question, dire: (mot) => s.signaler?.('mot', mot) });
+	const lieux = (MONDE.planter ? CabLieuxNus : CabLieux)({ planete: terreSeule, marche, cube, camera, calme, question, dire: (mot) => s.signaler?.('mot', mot) });
 	await souffler();
 
 	/* --- Les feuilles au vent et les oiseaux, dans le ciel de la caméra. --- */
 	const feuille = moule();
-	CabDecor.feuille(feuille, new THREE.Object3D().matrix, '#d9341d');
-	const FEUILLES = 14, vol = new THREE.InstancedMesh(feuille.fondre(), new THREE.MeshBasicMaterial({ color: '#d9341d', side: THREE.DoubleSide, toneMapped: false }), FEUILLES), pose = new THREE.Object3D();
-	const chutes = Array.from({ length: FEUILLES }, () => ({ x: h() * 2 - 1, y: h(), z: .4 + h() * .8, v: .028 + h() * .03, t: .012 + h() * .013, s: h() * 6 }));
+	CabDecor.feuille(feuille, new THREE.Object3D().matrix, MONDE.brin);
+	const FEUILLES = MONDE.brins, vol = new THREE.InstancedMesh(feuille.fondre(), new THREE.MeshBasicMaterial({ color: MONDE.brin, side: THREE.DoubleSide, toneMapped: false }), FEUILLES), pose = new THREE.Object3D();
+	const chutes = Array.from({ length: FEUILLES }, () => ({ x: h() * 2 - 1, y: h(), z: .4 + h() * .8, v: .028 + h() * .03, t: (.012 + h() * .013) * MONDE.grosBrin, s: h() * 6 }));
 	vol.frustumCulled = false; camera.add(vol);
 	const oiseaux = Array.from({ length: 7 }, () => {
 		const o = new THREE.Group(), ailes = [-1, 1].map((c) => { const m = moule(); m.tri([.02, 0, 0], [-.035, 0, 0], [-.012, .012, c * .07], '#1d1a19').tri([.012, .006, c * .04], [-.022, .008, c * .055], [-.05, -.004, c * .15], '#1d1a19'); const a = new THREE.Mesh(m.fondre(), new THREE.MeshBasicMaterial({ color: '#1d1a19', side: THREE.DoubleSide })); o.add(a); return a; });
-		o.scale.setScalar(.42 + h() * .34); camera.add(o);
+		o.scale.setScalar(.42 + h() * .34); o.visible = MONDE.oiseaux; camera.add(o);
 		return { o, ailes, x: (h() - .5) * .62, y: (h() - .5) * .42, p: h() * 6 };
 	});
 
@@ -175,9 +178,13 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 			const quoi = ne ? marche.avancer(dt, force > .2 && !lieux.visite ? coucher(cap, marche.p).clone() : null, envie) : '';
 			envie = false;
 			if (force > .2 && ne && !lieux.visite) { orbiter(manette.x * (manette.y < -.3 ? .3 : .62) * dt * marche.elan); }
+			/* Dans une partie, le cube se construit : ses sauts ne le mêlent pas et ne le résolvent pas. */
+			if (s.partie) { if (quoi === 'touche') s.signaler?.('touche'); if (quoi === 'part' || quoi === 'touche') bourrasque = Math.max(bourrasque, .6); }
+			else {
 			if (quoi === 'part') { if (!cube.occupe && cube.mele) cube.resoudre(); bourrasque = Math.max(bourrasque, .6); }
 			if (quoi === 'touche') { bourrasque = 1; s.signaler?.('touche'); if (!cube.occupe && cube.mele < 5) { const [a, b] = marche.ciel(); cube.tourner((a + 1) % 3, b, 1, true); } }
 			if (quoi === 'reve' && !cube.occupe) { const [axe, sens] = marche.ciel(); if (cube.mele < 12) cube.tourner(axe, sens, cube.hasard() < .5 ? -1 : 1); }
+			}
 			if (quoi) lieux.arrive(quoi);
 			cube.vivre(dt);
 		}
@@ -198,7 +205,7 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 		const k = lisse(plongee), large = 1.66 * ratio;
 		vol.visible = !calme;
 		chutes.forEach((c, i) => {
-			const y = (c.y + temps * c.v) % 1;
+			const x = (c.y + temps * c.v) % 1, y = MONDE.monte ? 1 - x : x;
 			pose.position.set((c.x * .95 + .3 * (y - .5)) * large + Math.sin(temps * .7 + c.s) * .05, 1.59 - 3.4 * y, c.z - LOIN.z).multiplyScalar(melange(1, .8, k));
 			pose.rotation.set(temps * .9 + c.s, c.s + temps * .5, temps * .7);
 			pose.scale.setScalar(c.t * melange(1, 1.3, k)); pose.updateMatrix(); vol.setMatrixAt(i, pose.matrix);
@@ -215,7 +222,7 @@ window.CabPlanete = async ({ calme = false, question = '' } = {}) => {
 		if (dessiner) rendu.render(scene, camera);
 	}
 	const s = {
-		toile, cadrer, tourner, lacher: () => { tenue = false; }, retenir: () => { elan.x = elan.y = 0; }, lancer, ranger, piloter, sauter, saluer: () => { if (ne) { marche.danser(); cube.couronne(marche.ciel()); } }, vivre, signaler: null,
+		partie: false, toile, cadrer, tourner, lacher: () => { tenue = false; }, retenir: () => { elan.x = elan.y = 0; }, lancer, ranger, piloter, sauter, saluer: () => { if (ne) { marche.danser(); cube.couronne(marche.ciel()); } }, vivre, signaler: null,
 		get la() { return la; }, get ne() { return ne; }, cube, marche, lieux, camera, regard, finesse: (k) => { part = k; cadrer(taille.l, taille.h); }, get part() { return part; }, rendu,
 	};
 	cadrer(2, 2); vivre(0, false);

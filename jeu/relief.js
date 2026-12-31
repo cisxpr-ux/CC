@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * La carte de la planète : une boule de rayon 1, ses chemins, sa rivière, son étang, ses montagnes, et où l'on peut rouler.
  * Une place s'écrit en degrés, [latitude, longitude] : 0, 0 est au milieu de la face qu'on voit en ouvrant les Jeux, 90 est en haut, 180 est derrière. LIEUX les nomme toutes ; CHEMINS les relie. Là où un chemin croise l'eau, un pont se lève seul.
@@ -77,7 +78,7 @@ window.CabRelief = (() => {
 	/* Les ponts : partout où une ligne passe l'eau. Le grand est deux fois plus long, et plus haut. */
 	const PONTS = [];
 	CHEMINS.forEach((c, i) => {
-		const dans = c.p.map(eau);
+		const dans = MONDE.gele ? [] : c.p.map(eau);   // gelée, l'eau se traverse à pied
 		for (let a = 0; a < dans.length; a += 1) if (dans[a] < 0) { let b = a; while (dans[b + 1] < 0) b += 1; const m = (a + b) / 2, long = (b - a + 1) * c.pas; PONTS.push({ i, s: m * c.pas, long: long / 2 + .13, haut: .035 + long * .28, p: c.p[Math.round(m)] }); a = b; }
 		c.k = c.p.map((_, n) => { let k = 0, h = 0; for (const o of PONTS) if (o.i === i) { let e = Math.abs(n * c.pas - o.s); if (c.ferme) e = Math.min(e, c.longueur - e); if (e < o.long) { k = Math.cos(e / o.long * PI / 2) ** 2; h = o.haut * k; } } return [k, h]; });
 	});
@@ -95,17 +96,23 @@ window.CabRelief = (() => {
 		h += (.036 - h) * (1 - doux(.05, .2, e));
 		return h + (.034 - h) * (1 - doux(JARDIN - .01, JARDIN + .1, jardin(p)));
 	}
+	/* Un volcan, s'il y en a un : là où il gêne le moins. */
+	let volcan = null;
+	if (MONDE.volcan) { let n = 0; for (let i = 0; i < 5000; i += 1) { const z = 1 - 2 * (i + .5) / 5000, a = i * 2.39996, w = Math.sqrt(1 - z * z), p = new V(w * Math.cos(a), w * Math.sin(a), z), r = Math.min(chemin(p).d - LARGE - .05, eau(p) - .07, ...degage.map(([q, d]) => p.distanceTo(q) - d)); if (r > n) { n = r; volcan = { p, r }; } } }
 	/* Les montagnes, de 0 à 1 : loin des chemins, de l'eau et des lieux. */
 	function massif(p, c = chemin(p), e = eau(p)) {
 		const m = doux(.49, .6, fbm(p.x * 1.9 + 3, p.y * 1.9 + 8, p.z * 1.9, 2)) * doux(LARGE + .05, LARGE + .15, c.d) * doux(.07, .17, e);
+		if (volcan && p.distanceTo(volcan.p) < volcan.r) return 1;
 		return m && degage.reduce((k, [q, r]) => k * doux(r, r + .1, p.distanceTo(q)), m);
 	}
 	function hauteur(p) {
 		const c = chemin(p), e = eau(p), m = massif(p, c, e);
 		let h = pays(p, e) + .006 * (fbm(p.x * 14, p.y * 14, p.z * 14, 2) - .5) * doux(JARDIN, JARDIN + .05, jardin(p)) * doux(LARGE, LARGE + .06, c.d);
 		/* Sous les planches, le sol se creuse un peu : elles sont droites, lui est rond. */
-		h -= .007 * (1 - doux(LARGE - .015, LARGE + .012, c.d));
-		if (m) { const w = fbm(p.x * 2 + 9, p.y * 2, p.z * 2, 2) * .5; h += m * (.03 + .2 * crete(p.x * 2.8 + w, p.y * 2.8 + w, p.z * 2.8 + w, 5) ** 1.4); }
+		if (MONDE.planches) h -= .007 * (1 - doux(LARGE - .015, LARGE + .012, c.d));
+		if (m) { const w = fbm(p.x * 2 + 9, p.y * 2, p.z * 2, 2) * .5; h += m * (.03 + .2 * crete(p.x * 2.8 + w, p.y * 2.8 + w, p.z * 2.8 + w, 5) ** 1.4) * MONDE.pics; }
+		if (MONDE.marches && m) h = Math.floor(h / .032) * .032 + .032 * doux(.55, 1, h / .032 % 1);   // le basalte monte par marches
+		if (volcan) { const d = p.distanceTo(volcan.p) / volcan.r; if (d < 1) h += .62 * ((1 - d) ** 1.5 - 1.9 * Math.max(0, .24 - d)); }
 		return h + (NIVEAU - .045 - h) * (1 - doux(-.03, .026, e));
 	}
 	/* Les planches : un rien au-dessus du sol, et l'arche du pont. */
@@ -113,7 +120,7 @@ window.CabRelief = (() => {
 	const pierres = [], porter = (o) => pierres.push(o);
 	/* Au bord exact de ce qu'on voit, jamais en pente douce entre les deux : il flottait au-dessus de l'herbe, le long des planches (Clément, 27/12/2026, 15 h 41). Une pierre haute ne porte que celui dont le milieu est dessus. */
 	function appui(p, centre = p) {
-		const c = chemin(p), h = c.d < (c.k > .02 ? LARGE + .03 : LARGE * .98) ? planches(p, c) : hauteur(p);
+		const c = chemin(p), h = c.k > .02 ? (c.d < LARGE + .03 ? planches(p, c) : hauteur(p)) : MONDE.planches && c.d < LARGE * .98 ? planches(p, c) : MONDE.gele ? Math.max(hauteur(p), NIVEAU) : hauteur(p);
 		for (const o of pierres) if (o.p.distanceToSquared(p) < o.r * o.r && (o.haut < .02 || o.p.distanceToSquared(centre) < o.r * o.r)) return Math.max(h, pays(o.p) + o.haut);
 		return h;
 	}
@@ -126,7 +133,7 @@ window.CabRelief = (() => {
 		const c = chemin(p);
 		if (c.k > .1 && c.d < LARGE + .05) return c.d < LARGE - .028 && !heurte(p, air);
 		const e = eau(p);
-		return e > RIVE && massif(p, c, e) < .16 && !heurte(p, air);
+		return (MONDE.gele || e > RIVE) && massif(p, c, e) < .16 && !heurte(p, air);
 	}
 
 	/* Une boule aux triangles égaux : l'icosaèdre, coupé n fois. */
@@ -148,9 +155,9 @@ window.CabRelief = (() => {
 		/* La pente dit la teinte : à plat, le papier ; raide, la pierre ; sous l'eau, l'indigo. */
 		p.forEach((d, i) => {
 			const pente = 1 - (n.getX(i) * d.x + n.getY(i) * d.y + n.getZ(i) * d.z), roche = doux(.04, .34, pente), k = .97 - .52 * roche - .1 * doux(.12, .3, hauts[i]), b = 1 - doux(NIVEAU - .02, NIVEAU + .012, hauts[i]);
-			teintes.setXYZ(i, k * (1 - .55 * b), k * (.955 - .4 * b), k * (.87 - .14 * b));
+			teintes.setXYZ(i, ...(MONDE.teinte?.(roche, hauts[i], b) ?? [k * (1 - .55 * b), k * (.955 - .4 * b), k * (.87 - .14 * b)]));
 		});
 		return g;
 	}
-	return { LARGE, JARDIN, NIVEAU, ETANG, ILET, LIEUX, CHEMINS, PONTS, fleuve, largeur, vers, autour, chemin, eau, massif, pays, hauteur, planches, appui, porter, libre, heurte, gener, jardin, terre, doux };
+	return { LARGE, JARDIN, NIVEAU, ETANG, ILET, LIEUX, CHEMINS, PONTS, fleuve, largeur, vers, autour, chemin, eau, massif, pays, hauteur, planches, appui, porter, libre, heurte, gener, jardin, terre, doux, volcan };
 })();

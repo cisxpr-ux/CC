@@ -33,7 +33,7 @@
 
   function tailler() {
     L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
-    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .275), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
+    const debout = L.h > L.l * 1.3, r = debout ? L.l * .5 : Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: debout ? Math.min(r * 1.4, L.h * .31) : Math.min(r * 1.1, L.h * .275), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
     zone.style.setProperty('--pris', `${L.pris}px`);
     const titre = zone.querySelector('h2'); L.haut = titre.offsetTop + titre.offsetHeight + 10; L.bas = L.h - (L.l < 760 ? 104 : 124) - Math.max(14, Math.min(30, L.h * .03)) - 8; L.mur = Math.min((L.bas - L.haut) / 3, L.l * .36); L.milieu = (L.haut + L.bas) / 2;   // le mur tient entre le titre et le bouton : trois rangées entières
     decor = null; mesurerBarre(); mouiller(true); dessiner();

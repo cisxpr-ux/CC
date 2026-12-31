@@ -18,12 +18,14 @@ images/boutons/               les boutons « Visiter », pris chez eux : fourche
 scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot, jusqu'à son pied (bande de chantier, calque, sans tampon ni bouton) ; les pochons de sa boutique choisissent la statue, chaque WoKp caché derrière le sien, à moitié dehors (images/wokp/corps-*.webp, repris de Site-WoKp) ; images/wokp/ : pochons, béton et cadenas, repris du vrai site
 scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le mode se choisit dans le titre ; les familles, en autocollants sans texte (images/choix/), sur une vraie goutte d'eau (scripts/goutte.js) ; la boîte se ferme pleine, puis se défait en lettres beiges, sur place
 scripts/tete.js               la tête : la laque qui coule, l'autocollant « Charles Clément », le menu où nage la goutte (goutte.js), la bombe qui peint l'écran jusqu'à #parler ; images/enseigne/ : une planche ChatGPT, fiche Codex « cis-enseigne »
-jeu/                          l'écran « Le jeu » de la console : la planète d'encre et le cube de Clément, copiés de Cab Store (modules/quotidien/planete, à corriger là-bas) ; ici, seulement la partie (partie.js) : une minute, trois cubes pareils font une ligne ; branché par scripts/console/jeu.js
+jeu/                          l'écran « Le jeu » de la console : la planète et le cube de Clément, repris de Cab Store (modules/quotidien/planete) ; on naît petit cube et on grandit jusqu'au cube entier (Clément, 31/12/2026, 6 h 09). mondes.js : les trois mondes, encre, glace, lave, et leur difficulté ; partie.js : la partie ; carte-*.webp : leurs vignettes, photographiées ; ce que chaque fichier repris y gagne se lit dans MONDE ; branché par scripts/console/jeu.js
 panier/                       « Le panier » et « Le paiement » : les boîtes en 3D de Cab Store (modules/emballage, étagère/volumes ; le mot de la bande est « Merci ») ; magasin.js les deux écrans, scripts/console/panier.js ce qu'ils partagent
 projets/<id>/                 la fiche de chaque projet : direction artistique, écrans, ce que Clément a fait ; textes dans scripts/projets-donnees.js, rendu dans scripts/projet.js et projet.css
 scripts/page.js               les clips, le message, les crédits
-scripts/console/              ecrans.js (les écrans, et leur menu d'un bloc à goutte : `choix`), pieces.js (canettes, burger, matière des palettes), splash.js (SPLASH et la sauce, derrière le burger), outil.js (le vrai pipeline de SEA), jeu.js, panier.js ; le shell ne bouge jamais, seul son contenu change
+scripts/console/              ecrans.js (les écrans, et leur menu d'un bloc à goutte : `choix`), pieces.js (canettes, burger, matière des palettes), splash.js (SPLASH et la sauce, derrière le burger), architecture.js (la pieuvre de SEA ; iris/, copie de SEA), responsive.js (MacBook, iPad, iPhone), cerveau.js (pose la page cerveau/, copie de SEA, outils/galaxie/anneaux), jeu.js, panier.js ; le shell ne bouge jamais, seul son contenu change
 scripts/agence.js             « Ton commerce, en grand » : trois mots géants et, à droite, le vrai travail (METIERS, donnees.js). Un clip avec `etapes` avance d'un cran de défilement à l'autre et recule par son film retourné (films/hashtag*.mp4)
+scripts/mur.js                le mur de « Comment ça se passe » : quatre dessins à la craie, un par ligne du ticket, que le peintre couvre quand le ticket sort ; images/mur/ : une planche ChatGPT (fiche Codex « cis-mur »), les murs de briques (nuit, jour) et les commerces, nos objets découpés en autocollants
+scripts/parler.js             « On fait le tien ? » : on touche son commerce et ses envies (COMMERCES, ENVIES, donnees.js), l'affiche s'écrit, l'enveloppe l'avale et s'envole, le message s'ouvre (WHATSAPP, sinon e-mail)
 scripts/ticket.js             « Comment ça se passe » : des lettres flottent, le bouton les fait tisser le ticket ; une fois sorti, il reste (ETAPES, donnees.js)
 scripts/chargeur.js           le chargeur : deux petits traits en lettres blanches, une faille, le fond qui se consume en lettres ; le Mac s'ouvre dessous ; la page attend dessous (classes en-charge et avant-entree, posées dans index.html) ;
 scripts/trace.js              SEA : le curseur à sa vraie taille, sans son nom, et un serpent de lettres qui ne se touchent jamais ; une section qui porte data-etape et data-cote est sur sa route
@@ -32,7 +34,7 @@ scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot,
 films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip » ; toujours à 60 images par seconde, sinon Chrome ralentit toute la page à 30 ; celui du Coran est flouté dans le fichier
 images/loaders/               la première image du loader de chaque site, ordinateur et téléphone : à refaire si le loader change
 images/ecrans/                vrais écrans de nos sites et de « Ma carte » ; WoKp y est sans texte
-polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous, Ultra (WoKp)
+polices/                      Anybody (titres), Gabarito (tous les petits textes ; licence OFL), Knewave (l'affiche), Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous, Ultra (WoKp)
 ```
 
 - **Essayer** : `python3 -m http.server` dans ce dossier, puis ouvrir l'adresse. Il faut un serveur (modules, films).
@@ -44,3 +46,5 @@ polices/                      Anybody, Instrument Sans, Pacifico, et celles des 
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).
 
 Sous chaque nom : « Site web » ou « Application », rien de plus (Clément, 31/12/2026, 5 h 17).
+
+**La porte** : le site ne s'ouvre qu'avec un code à six chiffres (entree/, scripts/porte.js), une fois par onglet. En changer : `python3 -c "import hashlib,secrets;s=secrets.token_hex(12);print(s,hashlib.pbkdf2_hmac('sha256',b'NOUVEAU',bytes.fromhex(s),400000).hex())"`, puis SEL et EMPREINTE dans entree/index.html. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.

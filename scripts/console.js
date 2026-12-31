@@ -9,7 +9,7 @@ function CONSOLE(poste, sortir) {
   const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id), t => teinter(l, t))]))), allumes = new Set(), calmer = b => b.getAnimations().forEach(a => a.cancel()), compte = $('.osc__compte'), phrase = $('.osc__phrase'); for (const e of ecrans.values()) { e.boite.inert = true; vue.append(e.boite); }
   const casesDe = () => pile.firstElementChild.querySelectorAll('.osc__travers .osc__case'), eclairer = () => casesDe().forEach((b, i) => { b.classList.toggle('est-allumee', allumes.has(MENU[i].id)); b.classList.toggle('est-ici', MENU[i].id === osc.cat.id); });
   function allumer(id) {
-    if (allumes.has(id)) return; allumes.add(id); eclairer(); bruits.jouer('entrer'); const n = allumes.size, tout = n === MENU.length; compte.textContent = tout ? 'On se parle' : `${n} / ${MENU.length}`; compte.classList.toggle('est-gagne', tout); compte.disabled = !tout; compte.setAttribute('aria-label', tout ? 'Tout est allumé : on se parle' : `${n} thèmes allumés sur ${MENU.length}`);
+    if (allumes.has(id)) return; allumes.add(id); eclairer(); barrer(osc.cat, osc.ligne); bruits.jouer('entrer'); const n = allumes.size, tout = n === MENU.length; compte.textContent = tout ? 'On se parle' : `${n} / ${MENU.length}`; compte.classList.toggle('est-gagne', tout); compte.disabled = !tout; compte.setAttribute('aria-label', tout ? 'Tout est allumé : on se parle' : `${n} thèmes allumés sur ${MENU.length}`);
     if (!calme) for (const e of [compte, casesDe()[MENU.findIndex(c => c.id === id)]?.querySelector('img')]) e?.animate([{ scale: 1 }, { scale: 1.35, rotate: '-9deg', offset: .35 }, { scale: .94, rotate: '3deg', offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 620, easing: 'ease-out' });
   }
   compte.onclick = () => { bruits.jouer('entrer'); sortir('#parler'); }; $('.osc__exit').onclick = () => { bruits.jouer('entrer'); sortir(); };
@@ -17,6 +17,13 @@ function CONSOLE(poste, sortir) {
   function teinter(ligne, { couleur, vif }) { Object.assign(ligne, { couleur, vif }); if (osc.ligne.id === ligne.id) { vagues?.teindre(CabVagues.heure(couleur, heure())); poste.style.setProperty('--accent', vif); } }
   // La ligne choisie, encore : l'écran prend la main, et le dit d'un petit rebond
   const donner = () => { if (!ecran) return; bruits.jouer('entrer'); (ecran.boite.querySelector('.osc__data button:not([disabled])') ?? poste).focus({ preventScroll: true }); if (!calme) ecran.boite.animate([{ scale: 1 }, { scale: 1.035, offset: .4 }, { scale: 1 }], { duration: 380, easing: 'ease-out' }); };
+  // Au téléphone, la croix d'OSC cède la place à une vraie barre : les six thèmes, tous visibles, et les deux lignes dans le menu à goutte ; l'écran a toute la largeur dessous (Clément, 31/12/2026, 6 h 09)
+  const barre = document.createElement('div'); barre.className = 'osc__barre'; barre.innerHTML = `<div class="osc__themes">${MENU.map((c, i) => `<button type="button" data-cat="${i}" aria-label="${c.nom}"><img src="${c.photo}" alt="" draggable="false"></button>`).join('')}</div><div class="osc__lignes"></div>`; $('.osc__croisees').after(barre); const lignes = barre.lastElementChild;
+  barre.onclick = e => { const b = e.target.closest('button'); if (!b || glisse) return; const bouge = osc.viser(b.dataset.cat ? { cat: +b.dataset.cat } : { ligne: +b.dataset.n }); if (bouge) bruits.jouer(b.dataset.cat ? 'rayon' : 'appareil'); };
+  const barrer = (cat, ligne) => {
+    barre.querySelectorAll('button[data-cat]').forEach((b, i) => { b.setAttribute('aria-pressed', MENU[i].id === cat.id); b.classList.toggle('est-allumee', allumes.has(MENU[i].id)); });
+    if (lignes.dataset.cat !== cat.id) { lignes.dataset.cat = cat.id; lignes.innerHTML = ECRANS.choix(cat.lignes.map(l => l.nom), cat.lignes.indexOf(ligne)); ECRANS.nager.observe(lignes.firstElementChild); } else ECRANS.prendre(lignes, lignes.querySelectorAll('button')[cat.lignes.indexOf(ligne)]);
+  };
   const osc = CabOsc(MENU.map(c => ({ ...c, lignes: c.lignes.map(l => ({ ...l, lien: l.id })) })), { partir: donner, changer: ({ dx, dy }) => { if (la) suivre(dx, dy); } });
   const heure = () => { const t = new Date(); return t.getHours() + t.getMinutes() / 60; }, dater = () => { $('time').textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }; dater(); setInterval(dater, 20000);
   // Ce qu'il dit au client, en grand, dans la police du thème : deux lignes, réglées sur la place libre à gauche de l'écran
@@ -31,7 +38,7 @@ function CONSOLE(poste, sortir) {
     const { cat, ligne, cats } = osc;
     croix.poser(0, { cle: 'menu', rang: cats.indexOf(cat), cases: cats }, { cle: cat.id, rang: cat.lignes.indexOf(ligne), cases: cat.lignes.map(l => ({ nom: l.nom, mot: l.mot, photo: l.photo, entre: true })) }, [dx, dy]);
     vagues?.teindre(CabVagues.heure(ligne.couleur, heure())); dit.textContent = `${cat.nom}. ${ligne.nom}. ${ligne.mot}`;
-    eclairer(); parler(cat);
+    eclairer(); barrer(cat, ligne); parler(cat);
     if (ligne.id === montre) return; montre = ligne.id; poste.style.setProperty('--accent', ligne.vif);
     // Le shell ne bouge jamais, penché à la même place (Clément, 31/12/2026, 5 h 30) : seul son contenu change, le nouveau recouvre l'ancien d'un bord à l'autre. Une opacité ou un déplacement sur la boîte aplatirait sa 3D : il se redresserait
     const vieux = [...ecrans.values()].filter(e => e.boite.classList.contains('est-la')); ecran = ecrans.get(ligne.id); const neuf = ecran, corps = neuf.boite.querySelector('.fenetre__corps'), retirer = () => { for (const e of vieux) if (e !== neuf && e !== ecran) e.boite.classList.remove('est-la'); };
@@ -51,8 +58,7 @@ function CONSOLE(poste, sortir) {
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { geste = null; });
   const son = () => $('.osc__son').toggleAttribute('data-muet', bruits.coupe); son();
   const manette = CabManette({ aller, entrer: () => { if (la) osc.entrer(); }, revenir: () => { if (la) sortir(); }, menu() {}, suivant: n => aller(n, 0), pres() {}, tourner() {}, branchee() {} });
-  // Debout, la croix tient dans la moitié gauche : l'écran reste à droite du texte
-  const cadrer = () => { const l = poste.clientWidth, h = poste.clientHeight; if (l) { croix.cadrer(h > l ? l * .56 : l, h); poste.classList.toggle('est-debout', h > l); regler(); } }; new ResizeObserver(cadrer).observe(poste); cadrer();
+  const cadrer = () => { const l = poste.clientWidth, h = poste.clientHeight; if (l) { croix.cadrer(l, h); poste.classList.toggle('est-debout', h > l); regler(); } }; new ResizeObserver(cadrer).observe(poste); cadrer();
   vagues?.teindre(MENU[0].lignes[0].couleur, true);
   for (const c of MENU) for (const s of [c.photo, ...c.lignes.map(l => l.photo)]) new Image().src = s;   // tout est là d'avance : rien ne se fait attendre
   return {

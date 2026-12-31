@@ -1,3 +1,4 @@
+/* Repris de Cab Store ; ce que le jeu y ajoute se lit dans MONDE (mondes.js) : une même planète, plusieurs mondes. */
 /*
  * Ce qui pousse et ce qu'on a bâti sur la planète : chemins et ponts, eau, pagodes, portiques, lanternes, rochers, érables, pins, herbe.
  *   planter(planete, tas)     tout poser, en peu de dessins : un modèle par espèce, répété ; tas reçoit chaque espèce, dont trier(vers, seuil) ne garde que la face qu'on voit
@@ -5,7 +6,7 @@
  */
 window.CabDecor = (() => {
 	const { hasard, fbm, crete, moule, matiere } = CabEncre, { LARGE, JARDIN, NIVEAU, ETANG, ILET, LIEUX, CHEMINS, PONTS, fleuve, largeur, vers, autour, chemin, eau, massif, pays, jardin, hauteur, gener } = CabRelief;
-	const V = THREE.Vector3, PI = Math.PI, ROUGE = '#cf2a17', VIF = '#e23a22', SOMBRE = '#8d1a10', ENCRE = '#26221f', CREME = '#efe6d6';
+	const V = THREE.Vector3, PI = Math.PI, [ROUGE, VIF, SOMBRE] = MONDE.pont, ENCRE = '#26221f', CREME = '#efe6d6';
 	const M = new THREE.Object3D().matrix.constructor, tour = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * 2 * PI, i));
 	const placer = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => { const o = new THREE.Object3D(); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.set(sx, sy, sz); o.updateMatrix(); return o.matrix; };
 
@@ -115,7 +116,7 @@ window.CabDecor = (() => {
 	 * Une sur neuf est cassée d'un côté, en échardes ; une sur quinze manque et laisse voir dessous ; quelques-unes se soulèvent. Sur l'eau, un pont rouge, entier, ses mains courantes et ses pieux.
 	 */
 	function chemins() {
-		const m = moule(), h = hasard(77), L = LARGE, gris = ['#9d9080', '#b3a693', '#8c8070', '#c2b6a3', '#a59a8c'], rouges = [ROUGE, '#bd2413', VIF], FER = '#3b342d', DESSOUS = '#4c4238', TRANCHE = '#6b5f50';
+		const m = moule(), h = hasard(77), L = LARGE, gris = ['#9d9080', '#b3a693', '#8c8070', '#c2b6a3', '#a59a8c'], rouges = [ROUGE, MONDE.pont[3], VIF], FER = '#3b342d', DESSOUS = '#4c4238', TRANCHE = '#6b5f50';
 		const nuance = (t, k) => { const c = new THREE.Color(t); return [c.r * k, c.g * k, c.b * k]; };
 		CHEMINS.forEach((c, i) => {
 			const N = Math.round(c.longueur / .031), pas = c.longueur / N;
@@ -125,6 +126,7 @@ window.CabDecor = (() => {
 				/* À un carrefour, le premier chemin garde ses planches ; l'autre s'arrête à son bord. */
 				if (!rouge && CHEMINS.slice(0, i).some((o) => o.p.some((q) => q.distanceTo(u.q.clone().normalize()) < L * .96))) continue;
 				const e = .013, P = (a, d, y) => sur(c, a, d, y).p;
+				if (!rouge && !MONDE.planches) continue;
 				if (!rouge) {
 					/* Les deux longerons, qu'on voit là où une planche manque. */
 					for (const d of [-L * .6, L * .6]) m.tube([P(s - .001, d, -e - .003), P(s + pas + .001, d, -e - .003)], .0062, DESSOUS, 4);
@@ -191,7 +193,8 @@ window.CabDecor = (() => {
 	function* planter(planete, tas) {
 		const h = hasard(41), pierre = matiere({ grain: .7, trait: .3 }), bois = matiere({ grain: .3 }), flore = matiere({ grain: .22, double: true });
 		const poser = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; planete.add(o); };
-		poser(chemins().fondre(), bois);
+		if (MONDE.planches || PONTS.length) poser(chemins().fondre(), bois);
+		if (MONDE.planter) { yield* MONDE.planter({ planete, tas, semer, h, pierre, bois, flore, tour, touffe }); return; }
 		/* Le bord du jardin : des galets d'encre, jamais deux pareils, qui s'ouvrent où un chemin arrive. */
 		{ const galet = (graine) => { const g = hasard(graine), m = moule(), pans = 7, a = tour(pans, (w) => [Math.cos(w) * (.8 + g() * .3), Math.sin(w) * (.6 + g() * .3)]); for (let i = 0; i < pans; i += 1) { const n = (i + 1) % pans, k = .3 + g() * .22, t = [k, k * .97, k * .92], p = (q, r, y) => [q[0] * r, y, q[1] * r]; m.quad(p(a[i], 1, -.35), p(a[i], .96, .2), p(a[n], .96, .2), p(a[n], 1, -.35), t).quad(p(a[i], .96, .2), p(a[i], .58, .5), p(a[n], .58, .5), p(a[n], .96, .2), t.map((x) => x * 1.35)).tri(p(a[i], .58, .5), [0, .56, 0], p(a[n], .58, .5), t.map((x) => x * 1.6)); } return m; };
 			const bords = []; for (let w = 0; w < 2 * PI;) { const r = .5 + h() * .75, taille = .0165 * r, p = autour(LIEUX.jardin, JARDIN + .004 + (h() - .5) * .012, w); if (chemin(p).d > LARGE + .012) bords.push({ p, taille, cap: h() * 6.3, penche: (h() - .5) * .2, fond: .002 }); w += (taille * 1.9 + .003) / JARDIN; }

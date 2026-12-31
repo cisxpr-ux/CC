@@ -2,12 +2,14 @@
 <html lang="fr" class="avant-entree en-charge">
 <head>
 <meta charset="utf-8">
+<script src="scripts/porte.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charles Clément, portfolio</title>
 <meta name="claude:search" content="Portfolio de Charles Clément, créateur de sites à Roubaix. Un MacBook entouré de peinture et de vagues écrites en lettres ; on entre dans l'écran, CIS s'écrit, un menu de console s'ouvre : sites, agence, 3D, applis, contact.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Sites animés, objets en 3D et applications, faits sur mesure à Roubaix.">
 <link rel="icon" href="images/figurines/purple-tete.webp">
+<link rel="stylesheet" href="appareils.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <!-- Le chargeur attend le Mac et sa matière : leurs fichiers partent tous ensemble, dès maintenant -->
@@ -111,6 +113,12 @@
   <div class="applis__pages"></div>
 </section>
 
+<!-- Les projets finis, un par un, chacun dans sa robe : scripts/vitrine.js, contenu dans scripts/projets-donnees.js -->
+<section class="vitrine" id="projets" data-etape="Projets" data-cote="droite" aria-labelledby="projets-titre">
+  <i class="lisiere" data-m="cheddar" aria-hidden="true"></i>
+  <h2 id="projets-titre">Mes projets</h2>
+</section>
+
 <section class="agence" id="agence" data-etape="Agence" data-cote="gauche" aria-labelledby="agence-titre">
   <i class="lisiere" data-m="carnet" aria-hidden="true"></i>
   <!-- Ce que Clément fait, avec ses vrais travaux dans la fenêtre : scripts/agence.js -->
@@ -126,32 +134,45 @@
   </div>
   <!-- Le ticket, tissé en lettres : scripts/ticket.js -->
   <div class="deroule">
-    <div class="deroule__dit"><h2>Comment<br>ça se passe</h2><button class="talon deroule__bouton" type="button"><b>Sors le ticket</b><i aria-hidden="true"></i></button></div>
+    <i class="mur__sol" aria-hidden="true"></i>
+    <h2>Comment ça se passe</h2>
+    <!-- Le mur : quatre dessins à la craie, que le peintre couvre pendant que le ticket sort (scripts/mur.js) -->
+    <div class="mur__scene" aria-hidden="true"><svg viewBox="0 0 680 640"></svg><canvas></canvas><img class="mur__peintre" src="images/mur/peintre.webp" alt="" width="680" height="508" loading="lazy" draggable="false"><img class="mur__pots" src="images/mur/pots.webp" alt="" width="420" height="333" loading="lazy" draggable="false"><img class="mur__couronne" src="images/mur/couronne.webp" alt="" width="340" height="299" loading="lazy" draggable="false"></div>
     <div class="deroule__place">
       <div class="ticket">
         <div class="ticket__haut"><p class="ticket__tete">Ton site</p>
-          <svg class="ticket__dessins" viewBox="0 0 440 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M36 24l4.500 9.500 10.500 1.500-7.500 7.500 1.800 10.500-9.300-5-9.300 5 1.800-10.500-7.500-7.500 10.500-1.500z"/><path d="M24 78c6-8 10 5 16-2s9 5 15-2"/><path d="M404 26c-6-7-17 0-11 8.500l11 10.500 11-10.500c6-8.500-5-15.500-11-8.500z"/><path d="M392 64l21 8.500-9 3-3.500 9z"/></svg>
+          <svg class="ticket__dessins" viewBox="0 0 440 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M36 24l4.500 9.500 10.500 1.500-7.500 7.500 1.800 10.500-9.300-5-9.300 5 1.800-10.500-7.500-7.500 10.500-1.500z"/><path d="M24 78c6-8 10 5 16-2s9 5 15-2"/><path d="M404 26c-6-7-17 0-11 8.500l11 10.500 11-10.500c6-8.500-5-15.500-11-8.500z"/><path d="M392 64l21 8.500-9 3-3.500 9z"/></svg>
         </div>
         <div class="ticket__corps"><ol class="ticket__lignes"></ol></div>
         <div class="ticket__souche"><p class="ticket__total"><span>Total</span><b>Tu gardes la main</b></p><div class="ticket__code" aria-hidden="true"></div></div>
       </div>
       <canvas class="ticket__lettres" aria-hidden="true"></canvas>
+      <button class="talon deroule__bouton" type="button"><b>Sors le ticket</b><i aria-hidden="true"></i></button>
     </div>
   </div>
 </section>
 
-<section class="parler" id="parler" data-etape="Ton site" data-cote="gauche" aria-labelledby="parler-titre">
+<section class="parler" id="parler" data-etape="Ton site" data-cote="droite" aria-labelledby="parler-titre">
   <i class="lisiere" data-m="croute" aria-hidden="true"></i>
-  <h2 id="parler-titre">On fait le tien ?</h2>
   <form>
-    <label for="metier">J’ai</label>
-    <input id="metier" name="metier" autocomplete="organization-title" placeholder="une pizzeria">
-    <fieldset><legend>Il me faut</legend><div class="choix"></div></fieldset>
-    <div class="envoyer">
-      <a class="bulle" id="envoi" href="mailto:cisxpr@gmail.com"><svg viewBox="0 0 400 128" preserveAspectRatio="none" aria-hidden="true"><path d="M34 8C120 2 290 3 366 9c18 2 27 14 27 34 0 22-3 40-26 44-64 7-150 8-226 7-20 16-46 27-80 30 17-11 25-21 27-32-26-1-44-2-56-4C12 85 6 70 6 44 6 22 14 10 34 8z"/></svg><b>Envoyer le message</b><img src="images/stickers/parole.webp" alt="" width="256" height="256" draggable="false"></a>
-      <button class="copier" id="copie" type="button">Copier le message</button>
+    <div class="parler__choix">
+      <h2 id="parler-titre">On fait le tien ?</h2>
+      <fieldset><legend>J’ai</legend><div class="objets commerces"></div></fieldset>
+      <fieldset><legend>Il me faut</legend><div class="objets envies"></div></fieldset>
     </div>
-    <p class="adresse">cisxpr@gmail.com</p>
+    <div class="parler__envoi">
+      <img class="facteur" src="images/mur/facteur.webp" alt="" width="720" height="510" loading="lazy" draggable="false">
+      <div class="affiche">
+        <p>Bonjour Charles,</p>
+        <p class="affiche__ai"><label for="metier">J’ai</label> <input id="metier" name="metier" autocomplete="organization-title" placeholder="une pizzeria"></p>
+        <p>Il me faut</p>
+        <ul class="affiche__lignes est-vide" aria-live="polite"></ul>
+        <p class="affiche__fin">On en parle ?</p>
+        <img class="affiche__objet" src="images/mur/pizzeria.webp" alt="" width="256" height="256" draggable="false" hidden>
+      </div>
+      <a class="envoi" id="envoi" href="mailto:cisxpr@gmail.com"><span><b>Envoyer le message</b></span><img src="images/mur/lettre.webp" alt="" width="420" height="169" draggable="false"></a>
+      <div class="parler__sinon"><button class="copier" id="copie" type="button">Copier le message</button><p class="adresse">cisxpr@gmail.com</p></div>
+    </div>
   </form>
   <footer>
     <p>Charles Clément, Roubaix</p>
@@ -183,6 +204,9 @@
 
 <script src="scripts/donnees.js"></script>
 <script src="scripts/sites.js"></script>
+<script src="scripts/projets-donnees.js"></script>
+<script src="scripts/appareils.js"></script>
+<script src="scripts/vitrine.js"></script>
 <script src="scripts/bordures.js"></script>
 <script src="scripts/goutte.js"></script>
 <script src="scripts/tete.js"></script>
@@ -192,6 +216,8 @@
 <script src="scripts/trace.js"></script>
 <script src="scripts/glyphes.js"></script>
 <script src="scripts/ticket.js"></script>
+<script src="scripts/mur.js"></script>
+<script src="scripts/parler.js"></script>
 <script src="scripts/wokp.js"></script>
 <script src="scripts/lettres.js"></script>
 <script src="scripts/bureau.js"></script>
@@ -204,7 +230,9 @@
 <script src="scripts/console/pieces.js"></script>
 <script src="scripts/console/jeu.js"></script>
 <script src="scripts/console/panier.js"></script>
-<script src="scripts/console/outil.js"></script>
+<script src="scripts/console/architecture.js"></script>
+<script src="scripts/console/responsive.js"></script>
+<script src="scripts/console/cerveau.js"></script>
 <script src="scripts/console/ecrans.js"></script>
 <script src="scripts/console.js"></script>
 <script type="module" src="scripts/ouverture.js"></script>

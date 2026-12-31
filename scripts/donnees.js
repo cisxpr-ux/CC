@@ -40,12 +40,14 @@ const APPLIS = [
 // L'agence (agence.js) : ce que Clément fait, montré par ses vrais travaux, jamais par un dessin (Clément, 31/12/2026, 5 h 02). bande : la page, en hauteur, que le défilement fait passer ; film : un clip ; etapes : les secondes où il s'arrête, une par cran de défilement, et retour, le même film à l'envers ; nom : ce qui est écrit sur la fenêtre
 const METIERS = [
   { mot: 'Site web', dit: 'Ta vitrine, animée, à ton image.', nom: 'Hashtag Bangers', film: 'films/hashtag.mp4', retour: 'films/hashtag-retour.mp4', etapes: [.05, 4.25, 9.88, 15.55, 21.18], affiche: 'images/affiches/hashtag-heros.webp', accent: '#ff3f96', ancre: 'offre-1' },
-  { mot: 'Boutique en ligne', dit: 'Ton stock, tes prix, la commande.', nom: 'Cab Store', film: 'films/cabstore.mp4', affiche: 'images/affiches/cabstore.webp', fond: '#f3f1ec', accent: '#b7d36b', ancre: 'offre-2' },
+  { mot: 'Boutique en ligne', dit: 'Ton stock, tes prix, la commande.', nom: 'Cab Store', film: 'films/cabstore.mp4', affiche: 'images/affiches/cabstore.webp', fond: '#f3f2ec', accent: '#b7d36b', ancre: 'offre-2' },
   { mot: 'Application', dit: 'Un outil à toi, partout avec toi.', nom: 'Le carnet', film: 'films/carnet.mp4', affiche: 'images/affiches/carnet.webp', accent: '#f0a5b4', ancre: 'offre-3' },
 ];
 // Comment ça se passe, sur le ticket : [ligne, détail, sticker]
-const ETAPES = [['On se parle', 'Ton commerce, tes envies.', 'parole'], ['Tu vois ta maquette', 'Un vrai site, à essayer.', 'design'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.', 'ressort'], ['Il est en ligne', 'Ordinateur et téléphone.', 'maison']];
-const ENVIES = [['Un site animé', 'animation'], ['De la 3D', '3d'], ['Une commande en ligne', 'panier'], ['Une boutique', 'paiement'], ['Une application', 'applis']];
+const ETAPES = [['On se parle', 'Ton commerce, tes envies.', 'parole'], ['Tu vois ta maquette', 'Un vrai site, à essayer.', 'design'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.', 'ressort'], ['Il est en ligne', 'Responsive.', 'maison']];
+// « On fait le tien ? » (parler.js) : [nom, ce qui s'écrit après « J'ai », image]
+const COMMERCES = [['Pizzeria', 'une pizzeria'], ['Burger', 'un burger'], ['Kebab', 'un kebab'], ['Café', 'un café'], ['Pâtisserie', 'une pâtisserie'], ['Restaurant', 'un restaurant'], ['Téléphones', 'un magasin de téléphones'], ['Épicerie', 'une épicerie']].map(([n, d]) => [n, d, n === 'Épicerie' ? 'images/stickers/commande.webp' : `images/mur/${n.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase()}.webp`]);
+const ENVIES = [['Site animé', 'un site animé', 'animation'], ['En 3D', 'de la 3D', '3d'], ['Commande', 'une commande en ligne', 'panier'], ['Boutique', 'une boutique', 'paiement'], ['Application', 'une application', 'applis']];   // [nom, ce qui s'écrit, sticker]
 
 // La console, dans l'écran du Mac (console.js) : ce que Clément sait faire, un thème par case, sans jamais montrer une maquette ni nommer un client ; il parle au visiteur (31/12/2026, 4 h 19). Les réalisations sont dans la page.
 // dit : sa phrase, sous le thème, toujours sur une ligne (5 h 35) ; photos : images/stickers/<id>.webp ; couleur : les rubans du fond ; vif : le cadre de l'écran ; barre : ce qu'il y a à y toucher ; la chose elle-même : console/ecrans.js, par l'id de la ligne
@@ -84,11 +86,11 @@ const MENU = [
     { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis' },
   ] },
   { id: 'applis', nom: 'Applis', dit: 'Je code mes outils.', photo: s_('applis'), lignes: [
-    { id: 'carnet', nom: 'Les outils', mot: 'Le mien, en marche', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Donne un travail' },
-    { id: 'maison', nom: 'Partout', mot: 'Ordi et téléphone', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Coche d’un côté' },
+    { id: 'carnet', nom: 'L’architecture', mot: 'SEA et ses bras', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Architecture' },
+    { id: 'maison', nom: 'Le responsive', mot: 'Tous les écrans', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Responsive' },
   ] },
   { id: 'ia', nom: 'SEA', dit: 'SEA travaille avec moi.', photo: s_('ia'), lignes: [
-    { id: 'parole', nom: 'Elle répond', mot: 'Je lui apprends', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Pose une question' },
+    { id: 'parole', nom: 'Son cerveau', mot: 'Pose une question', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Cerveau' },
     { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Choisis un métier' },
   ] },
 ];

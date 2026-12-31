@@ -50,7 +50,7 @@
 		const la = await Promise.race([Promise.all([preparer(rayon), copie.decode().then(() => true, () => false)]), new Promise((suite) => { setTimeout(suite, 1000); })]);
 		if (!la?.[0][0] || !la[1] || !la[0][1] || !la[0][2]) { jeu = null; return; }
 		try { scene ??= monter(); } catch { jeu = null; return; }
-		const { toile, rendu, camera } = scene, W = innerWidth, Z = innerHeight, petit = Math.min(1, W / 480, Z / 590), milieu = -Z * .1;
+		const { toile, rendu, camera } = scene, W = innerWidth, Z = innerHeight, petit = Math.min(1, W / 490, Z / 640), milieu = -Z * .1;
 		rendu.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); rendu.setSize(W, Z, false);
 		Object.assign(camera, { aspect: W / Z, fov: Math.atan(Z / 2 / OEIL) * 360 / Math.PI }); camera.updateProjectionMatrix();
 

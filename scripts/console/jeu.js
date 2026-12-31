@@ -1,4 +1,4 @@
-// Le jeu de la console : la planète d'encre et le cube de Clément, repris de Cab Store, en une vraie partie (jeu/, dans sa page à elle : jeu/partie.js).
+// Le jeu de la console : la planète d'encre et le cube de Clément, repris de Cab Store, en un vrai jeu à trois mondes (jeu/, dans sa page à elle : jeu/partie.js) ; changer de monde recharge cette page.
 //   JEU_CONSOLE(e, gagner) → { montrer, cacher, preparer }   comme les pièces (pieces.js) ; rien ne tourne quand il ne se voit pas
 const JEU_CONSOLE = (e, gagner) => {
   e.innerHTML = '<div class="pce pce--jeu"></div><button type="button" class="cache" tabindex="-1">Jouer</button>'; const boite = e.firstElementChild, entree = e.lastElementChild; let cadre = null, vu = false, attente = 0;
