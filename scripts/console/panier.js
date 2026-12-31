@@ -16,8 +16,8 @@ const [PANIER, CAISSE] = (() => {
   addEventListener('console', () => setTimeout(() => { composer(); fetch(`${CAB}commander/`).catch(() => {}); }, 4600), { once: true });   // lu d'avance, une fois la console entrée
   return [['panier/', 'Le panier de Cab Store'], ['commander/', 'Le paiement de Cab Store']].map(([chemin, titre]) => (e, gagner) => {
     e.innerHTML = '<div class="pce pce--panier"></div>'; const boite = e.firstElementChild; let cadre = null, vu = false, connu = null, ou = 0;
-    // Sa vraie largeur, puis la nôtre : l'ordinateur dans un shell large (assez haut pour que la colonne de droite tienne en entier quand elle colle), son téléphone dans un shell étroit
-    const mesurer = () => { const l = boite.clientWidth, h = boite.clientHeight; if (!cadre || !l) return; const large = l < 440 ? Math.max(l, 320) : 1200, k = l / large; Object.assign(cadre.style, { width: `${large}px`, height: `${Math.ceil(h / k)}px`, transform: `scale(${k})`, transformOrigin: '0 0' }); };
+    // Sa vraie largeur, puis la nôtre : l'ordinateur dans un shell large (assez haut pour que la colonne de droite tienne en entier quand elle colle), sa version étroite dans un petit shell ou un shell debout
+    const mesurer = () => { const l = boite.clientWidth, h = boite.clientHeight; if (!cadre || !l) return; const large = l < 440 || h > l ? Math.max(l, 320) : 1200, k = l / large; Object.assign(cadre.style, { width: `${large}px`, height: `${Math.ceil(h / k)}px`, transform: `scale(${k})`, transformOrigin: '0 0' }); };
     new ResizeObserver(mesurer).observe(boite);
     const accueillir = d => {
       // Dans le shell, son bandeau de cookies ne s'affiche pas, et aucun choix n'est fait à la place du visiteur ; arrivé au bout, son défilement ne tire pas la console

@@ -233,7 +233,7 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .est-debout .osc__phrase,.est-debout .osc__place{left:24px;top:auto;bottom:20px}
 .est-debout .osc__phrase{right:24px;margin-inline:auto}
 .est-debout .osc__place{width:calc(100cqw - 48px);height:52px}
-.est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 390px))}
+.est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 288px - 33cqw))}   /* plus il est large, plus il penche : la phrase garde son air dessous */
 .est-debout .dsg{font-size:.8em}
 .est-debout .osc__data .dmo__menu{font-size:.8em}
 

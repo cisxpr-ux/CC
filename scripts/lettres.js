@@ -48,7 +48,7 @@ function LETTRES(toile, satin, mac, bureau) {
   // Une case de vague, claire sur noir : sa clarté fait la lettre
   const vague = (d, o) => { const c = [d[o] / 255, d[o + 1] / 255, d[o + 2] / 255], clair = Math.max(...c); if (clair < .16) return null; return { plein: Math.min(1, .2 + clair ** 1.5 * .85), encre: c.map(v => Math.min(1, v * (.75 + .5 * clair) / clair ** .35)) }; };
   // Des lettres vers des places, sans que tout se croise : le haut va en haut, la gauche à gauche
-  const ranger = (eux, places, poser) => { const R = 30, a = [...eux].sort((p, q) => p.y - q.y), b = [...places].sort((p, q) => p.y - q.y); for (let r = 0; r < R; r++) { const v = b.slice(Math.round(r / R * b.length), Math.round((r + 1) / R * b.length)).sort((p, q) => p.x - q.x), e = a.slice(Math.round(r / R * a.length), Math.round((r + 1) / R * a.length)).sort((p, q) => p.x - q.x); if (v.length) e.forEach((x, i) => poser(x, v[Math.min(v.length - 1, Math.floor((i + .5) / e.length * v.length))])); } };
+  const ranger = (eux, places, poser) => { const a = [...eux].sort((p, q) => p.y - q.y), b = [...places].sort((p, q) => p.y - q.y), R = Math.min(30, b.length); for (let r = 0; r < R; r++) { const v = b.slice(Math.round(r / R * b.length), Math.round((r + 1) / R * b.length)).sort((p, q) => p.x - q.x), e = a.slice(Math.round(r / R * a.length), Math.round((r + 1) / R * a.length)).sort((p, q) => p.x - q.x); if (v.length) e.forEach((x, i) => poser(x, v[Math.min(v.length - 1, Math.floor((i + .5) / e.length * v.length))])); } };
 
   async function tailler() {
     const moi = ++tour, [gauche, droite, haut, mer] = await images; if (moi !== tour) return; L = toile.clientWidth; H = toile.clientHeight; if (!L) return;
@@ -70,7 +70,7 @@ function LETTRES(toile, satin, mac, bureau) {
     const gl = debout ? 5.6 : 11.5, gh = gl * 1.4, G = Math.ceil(L / gl), N = Math.ceil(H / gh), dh = Math.min(H * 1.05, L * haut.height / haut.width), fond = carte(G, N, p => { p.fillStyle = '#fff'; p.fillRect(0, 0, G, N); p.setTransform(G / L, 0, 0, -N / H, 0, N); p.drawImage(haut, 0, 0, L, dh); });
     for (let k = 0; k < G * N; k++) { const c = peinture(fond, k * 4); if (c) lettres.push({ x: (k % G + .5) / G * L, y: (Math.floor(k / G) + .5) / N * H, ...c, hasard: tirer(k + 7e5), dedans: 1 }); }
     /* --- Le play et les yeux : peu de places, la première venue s'y voit, les autres se fondent en elle --- */
-    const cp = debout ? 4 : 5, vases = bureau.places(m.large, cp).map(([x, y]) => ({ x, y, pris: false })); ranger(lettres, vases, (e, o) => { e.ecran = o; e.resteE = o.pris ? 0 : 1; o.pris = true; });
+    const cp = Math.min(debout ? 4 : 5, m.large / 75), vases = bureau.places(m.large, cp).map(([x, y]) => ({ x, y, pris: false })); ranger(lettres, vases, (e, o) => { e.ecran = o; e.resteE = o.pris ? 0 : 1; o.pris = true; });
     /* --- Le nom --- */
     const large = m.large, w = large * .74, h = w * satin.naturalHeight / satin.naturalWidth, x0 = .13, l1 = .74, h1 = h / (large / 1.54), y0 = (1 - h1) / 2, tl = Math.max(debout ? 1.9 : 2.5, w / 140), th = tl * 1.36, nc = Math.floor(w / tl), nl = Math.floor(h / th), px = carte(nc, nl, p => p.drawImage(satin, 0, 0, nc, nl)), places = [];
     satin.style.width = `${w}px`; nom = { x: x0, y: y0, l: l1, h: h1, w, haut: h, trait: th * 1.3 / large };
