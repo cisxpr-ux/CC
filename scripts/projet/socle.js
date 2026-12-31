@@ -5,9 +5,9 @@ export const src = n => `${R}images/projets/${p.id}/${n.includes('.') ? n : `${n
 export async function copier(code) { try { await navigator.clipboard.writeText(code); return true; } catch { return false; } }   // presse-papiers fermé : le code reste lisible
 
 /* ---------- Une section, et la matière posée sur son bord du haut ---------- */
-// arete : la part de l'image au-dessus de la ligne. La matière couvre toujours la ligne entière : aucun jour, et rien ne la coupe (aucune section ne rogne en hauteur)
+// arete : la part de l'image au-dessus de la ligne, puis sa taille si elle est plus grande que les autres. La matière couvre toujours la ligne entière : aucun jour, et rien ne la coupe (aucune section ne rogne en hauteur)
 const VAGUE = 'M0 0h1440v34c-130 44-250 50-392 20S770 6 610 32 330 92 190 72 50 40 0 52z';
-export const bord = (matiere, fond) => matiere === 'v' ? `<svg class="bord bord--vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="${fond}" d="${VAGUE}"/></svg>` : `<i class="bord" style="--image:url(${src(matiere)});--arete:${p.arete[matiere] ?? .5}" aria-hidden="true"></i>`;
+export const bord = (matiere, fond) => { const [arete, taille] = [p.arete[matiere] ?? .5].flat(); return matiere === 'v' ? `<svg class="bord bord--vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="${fond}" d="${VAGUE}"/></svg>` : `<i class="bord" style="background-image:url(${src(matiere)});--arete:${arete};--taille:${taille ?? 1}" aria-hidden="true"></i>`; };
 export const zone = (i, nom, dedans) => `<section class="z z--${nom}" style="--fond:${p.fonds[i]};--encre:${p.encres[i]}">${i ? bord(p.bords[i - 1], p.fonds[i - 1]) : ''}${p.mur && [0, 2, 4].includes(i) ? '<i class="mur" aria-hidden="true"></i>' : ''}${dedans}</section>`;
 
 /* ---------- Un mot se règle à la largeur de sa place : data-large, la part qu'il en prend ---------- */
