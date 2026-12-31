@@ -6,8 +6,13 @@
   const bouton = (nom, image, plus) => `<button type="button" aria-pressed="false"${plus}><span><i aria-hidden="true"></i><img src="${image}" alt="" width="256" height="256" loading="lazy" draggable="false"></span><b>${nom}</b></button>`;
   boutiques.innerHTML = COMMERCES.map(([n, dit, f]) => bouton(n, f, ` data-dit="${dit}"`)).join(''); envies.innerHTML = ENVIES.map(([n, dit, f]) => bouton(n, `images/stickers/${f}.webp`, ` data-dit="${dit}"`)).join('');
   const pris = d => $$('[aria-pressed=true]', d), voulu = () => pris(envies).map(b => b.dataset.dit);
-  const message = () => ['Bonjour Charles,', '', metier.value.trim() ? `Mon activité : ${metier.value.trim()}.` : '', voulu().length ? `J'aimerais : ${voulu().join(', ')}.` : '', '', 'On en parle ?'].filter((l, i, t) => l || t[i - 1]).join('\n');
-  const adresser = () => { envoi.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}` : `${COURRIEL}?subject=${encodeURIComponent('Mon site')}&body=${encodeURIComponent(message())}`; };
+  // Le rendez-vous : il propose un jour et une heure, l'affiche l'écrit, le message le demande
+  const jours = $('.jours'), heures = $('.heures'), prenom = $('#prenom'), telephone = $('#telephone'), quand = $('.affiche__quand'), signe = $('.affiche__signe'), whatsapp = $('#whatsapp'), Maj = t => t[0].toUpperCase() + t.slice(1), dire = (d, o) => d.toLocaleDateString('fr-FR', o).replace(/\p{L}+/gu, m => m.length > 1 ? Maj(m) : m).replace('.', '');
+  const DATES = []; for (let i = 1; DATES.length < 6; i++) { const d = new Date(); d.setDate(d.getDate() + i); if (d.getDay()) DATES.push(d); }
+  jours.innerHTML = DATES.map(d => `<button type="button" aria-pressed="false" data-dit="${dire(d, { weekday: 'long', day: 'numeric', month: 'long' })}"><span>${dire(d, { weekday: 'short' })}</span><b>${d.getDate()}</b><span>${dire(d, { month: 'short' })}</span></button>`).join(''); heures.innerHTML = HEURES.map(h => `<button type="button" aria-pressed="false" data-dit="${h}">${h}</button>`).join('');
+  const choisi = d => pris(d)[0]?.dataset.dit, rendezvous = () => [choisi(jours), choisi(heures) && `à ${choisi(heures)}`].filter(Boolean).join(' ');
+  const message = () => ['Bonjour Charles,', '', prenom.value.trim() ? `Moi, c'est ${prenom.value.trim()}.` : '', metier.value.trim() ? `Mon activité : ${metier.value.trim()}.` : '', voulu().length ? `J'aimerais : ${voulu().join(', ')}.` : '', '', rendezvous() ? `On se parle ${rendezvous()} ?` : 'On en parle ?', telephone.value.trim() ? `Mon numéro : ${telephone.value.trim()}` : ''].filter((l, i, t) => l || t[i - 1]).join('\n');
+  const adresser = () => { envoi.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}` : `${COURRIEL}?subject=${encodeURIComponent('Mon site')}&body=${encodeURIComponent(message())}`; if (WHATSAPP) whatsapp.href = envoi.href; }; whatsapp.hidden = !WHATSAPP;
 
   /* ---------- L'affiche s'écrit au marqueur, lettre par lettre ---------- */
   const plumes = new Map();
@@ -24,6 +29,14 @@
     if (oui) { const l = document.createElement('li'); l.dataset.dit = b.dataset.dit; l.innerHTML = `<img src="${$('img', b).src}" alt="" width="256" height="256"><span></span>`; lignes.append(l); claquer(l.firstChild); tracer(l, b.dataset.dit, v => { l.lastChild.textContent = v; }); }
     else { const l = $$('li', lignes).find(x => x.dataset.dit === b.dataset.dit); clearInterval(plumes.get(l)); l?.remove(); } lignes.classList.toggle('est-vide', !lignes.children.length); adresser();
   };
+  /* ---------- Trois pas : son commerce, ses envies, le rendez-vous ---------- */
+  const volets = $$('.volet'), pas = $$('.pas button'), cadre = $('.volets'), suite = $('.suite'), retour = $('.retour'); let ici = 0;
+  const caler = () => { cadre.style.height = `${volets[ici].offsetHeight}px`; };
+  const aller = (n, main) => { const sens = Math.sign(n - ici); ici = n; volets.forEach((v, i) => { v.inert = i !== n; v.classList.toggle('est-la', i === n); v.style.setProperty('--x', i < n ? '-1' : '1'); }); pas.forEach((b, i) => { b.toggleAttribute('aria-current', i === n); b.classList.toggle('est-fait', i < n); }); $('.pas').style.setProperty('--n', n); retour.hidden = !n; suite.hidden = n === volets.length - 1; caler(); if (main && sens && $('.pas').getBoundingClientRect().top < 60) $('.pas').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }); };
+  pas.forEach((b, i) => { b.onclick = () => aller(i, true); }); suite.onclick = () => aller(ici + 1, true); retour.onclick = () => aller(ici - 1, true); aller(0); new ResizeObserver(caler).observe(volets[0]); document.fonts.ready.then(caler);
+  const dater = () => { const r = rendezvous(); tracer(quand, r ? `${r} ?` : 'On en parle ?', v => { quand.textContent = v; }); quand.classList.toggle('est-pris', !!r); adresser(); };
+  for (const l of [jours, heures]) l.onclick = e => { const b = e.target.closest('button'); if (!b) return; const oui = b.getAttribute('aria-pressed') !== 'true'; for (const x of l.children) x.setAttribute('aria-pressed', x === b && oui); if (!calme) b.animate([{ scale: 1 }, { scale: '1.12 .84', offset: .3 }, { scale: '.94 1.1', offset: .6 }, { scale: 1 }], 360); dater(); };
+  prenom.oninput = () => { signe.hidden = !prenom.value.trim(); signe.textContent = prenom.value.trim(); adresser(); }; telephone.oninput = adresser;
   $('.parler form').addEventListener('submit', e => e.preventDefault()); adresser();
   copie.onclick = async () => { let dit = 'Message copié'; try { await navigator.clipboard.writeText(message()); } catch { dit = 'Copie refusée'; } copie.textContent = dit; setTimeout(() => { copie.textContent = 'Copier le message'; }, 1800); };
 

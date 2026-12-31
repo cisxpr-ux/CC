@@ -94,3 +94,8 @@ const MENU = [
     { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Choisis un métier' },
   ] },
 ];
+
+// Le vol (scripts/vol.js) : [la phrase, une ligne dessous]
+const ETAPES_VOL = [['Une idée ?', 'Même à moitié prête.'], ['Je la dessine.', 'Tu vois ta maquette.'], ['Elle décolle.', 'Ton site est en ligne.']];
+// Le rendez-vous : les heures que le visiteur peut proposer ; rien n'est réservé, le message le demande
+const HEURES = ['10 h', '14 h', '17 h', '20 h'];

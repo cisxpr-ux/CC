@@ -152,13 +152,22 @@
   </div>
 </section>
 
+<!-- Le vol du facteur, à travers les nuages de lettres : scripts/vol.js -->
+<section class="vol" aria-label="Comment on commence"><div class="vol__scene"><canvas aria-hidden="true"></canvas><div class="vol__mots"></div></div></section>
+
 <section class="parler" id="parler" data-etape="Ton site" data-cote="droite" aria-labelledby="parler-titre">
   <i class="lisiere" data-m="croute" aria-hidden="true"></i>
   <form>
     <div class="parler__choix">
       <h2 id="parler-titre">On fait le tien ?</h2>
-      <fieldset><legend>J’ai</legend><div class="objets commerces"></div></fieldset>
-      <fieldset><legend>Il me faut</legend><div class="objets envies"></div></fieldset>
+      <ol class="pas"><li><button type="button" aria-current="step"><i>1</i>Ton commerce</button></li><li><button type="button"><i>2</i>Tes envies</button></li><li><button type="button"><i>3</i>On se parle</button></li></ol>
+      <div class="volets">
+        <fieldset class="volet"><legend>J’ai</legend><div class="objets commerces"></div></fieldset>
+        <fieldset class="volet" inert><legend>Il me faut</legend><div class="objets envies"></div></fieldset>
+        <fieldset class="volet" inert><legend>Quand ?</legend><div class="jours"></div><div class="heures"></div>
+          <div class="moi"><label>Ton prénom<input id="prenom" autocomplete="given-name" enterkeyhint="next"></label><label>Ton téléphone<input id="telephone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"></label></div></fieldset>
+      </div>
+      <div class="parler__pas"><button class="retour" type="button" hidden>Retour</button><button class="suite" type="button"><b>Suivant</b></button></div>
     </div>
     <div class="parler__envoi">
       <img class="facteur" src="images/mur/facteur.webp" alt="" width="720" height="510" loading="lazy" draggable="false">
@@ -167,11 +176,12 @@
         <p class="affiche__ai"><label for="metier">J’ai</label> <input id="metier" name="metier" autocomplete="organization-title" placeholder="une pizzeria"></p>
         <p>Il me faut</p>
         <ul class="affiche__lignes est-vide" aria-live="polite"></ul>
-        <p class="affiche__fin">On en parle ?</p>
+        <p class="affiche__quand">On en parle ?</p>
+        <p class="affiche__signe" hidden></p>
         <img class="affiche__objet" src="images/mur/pizzeria.webp" alt="" width="256" height="256" draggable="false" hidden>
       </div>
       <a class="envoi" id="envoi" href="mailto:cisxpr@gmail.com"><span><b>Envoyer le message</b></span><img src="images/mur/lettre.webp" alt="" width="420" height="169" draggable="false"></a>
-      <div class="parler__sinon"><button class="copier" id="copie" type="button">Copier le message</button><p class="adresse">cisxpr@gmail.com</p></div>
+      <div class="parler__sinon"><a class="whatsapp" id="whatsapp" hidden><img src="images/mur/telephones.webp" alt="" width="256" height="256">Plutôt WhatsApp</a><button class="copier" id="copie" type="button">Copier le message</button><p class="adresse">cisxpr@gmail.com</p></div>
     </div>
   </form>
   <footer>
@@ -217,6 +227,7 @@
 <script src="scripts/glyphes.js"></script>
 <script src="scripts/ticket.js"></script>
 <script src="scripts/mur.js"></script>
+<script src="scripts/vol.js"></script>
 <script src="scripts/parler.js"></script>
 <script src="scripts/wokp.js"></script>
 <script src="scripts/lettres.js"></script>
