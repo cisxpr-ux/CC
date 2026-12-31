@@ -4,22 +4,25 @@ Le portfolio de Charles Clément. En ligne : https://cisxpr-ux.github.io/CC/. @S
 
 ```
 index.html · style.css        la page
-scripts/donnees.js            tout ce qu'on montre : sites, figurines, objets, savoir-faire. Un de plus = une ligne ici
-scripts/ouverture.js          le Mac vide au centre ; on entre, les fiches se battent, l'anneau s'ouvre, on passe au travers
-scripts/lettres.js            les objets en lettres autour du Mac ; le curseur les écarte (glyphes.js : copie du héros de Cab Store)
-scripts/sites.js              chaque site sur son côté, le vrai site dans une fenêtre penchée ; on entre dedans pour le défiler
+scripts/donnees.js            tout ce qu'on montre : sites, figurines, objets, clips, offres, menu. Un de plus = une ligne ici
+scripts/ouverture.js          le Mac au centre ; on entre, CIS s'écrit, le menu s'ouvre
+scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles, l'écran, puis CIS
+scripts/console.js            le menu dans l'écran ; ses pièces (console/) sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
+scripts/sites.js              chaque site sur son côté, dans sa police ; « Visiter » l'agrandit, et on le défile
+scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, le shell s'ouvre sur le châssis, sans un mot
+scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet
+scripts/page.js               la barre, les clips, l'agence, le message, les crédits
 scripts/trace.js              le curseur de CIS et sa traînée ; une section qui porte data-etape et data-cote est sur sa route
-scripts/figurines.js          les poupées WoKp en figurines : l'une pousse l'autre, ses débris jaillissent
-scripts/boule.js              la boule et le mur d'objets (copie branchée de SEA, outils/sites/pieces/sphere)
-scripts/page.js               les applis, le message, la barre, les crédits
+scripts/glyphes.js            la planche de lettres, copie du héros de Cab Store
 scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot, ordinateur) : on corrige là-bas
-applis/carnet.html            monté par SEA, outils/3DWEB/livre/livre.mjs (modèle « carnet »)
-films/ · images/ · polices/   film du Coran de Dinislam ; images (fiches/ : l'anneau, lettres/ : les objets en lettres) ; Anybody, Instrument Sans, Pacifico (OFL)
+films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip »
+images/ecrans/                vrais écrans de nos sites et de « Ma carte » ; WoKp y est sans texte
+polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous
 ```
 
 - **Essayer** : `python3 -m http.server` dans ce dossier, puis ouvrir l'adresse. Il faut un serveur (modules, films).
 - **Les sites montrés** : Hashtag Bangers, Gusto Pizz', Chez Nous, et WoKp par ses figurines. Ce sont des maquettes : les Crédits le disent.
-- **Entrer dedans** agrandit la fenêtre du vrai site sans le recharger ; si le navigateur l'interdit, un nouvel onglet.
-- **Le déroulé de l'ouverture** est en secondes dans `ouverture.js` (`anneau(s)`), relevé sur le film de Clément du 31/12/2026, 2 h 17 ; le défilement le presse, il ne le casse pas.
+- **Visiter** agrandit la fenêtre du vrai site sans le recharger ; si le navigateur l'interdit, un nouvel onglet.
+- **WoKp ne se dévoile pas** : châssis seul, aucun texte, aucun lien vers la maquette (Clément, 31/12/2026, 2 h 43).
 - **Une figurine de plus** : une image par ChatGPT (Codex du Mac, fiche `figurine-purple`), d'après la vraie poupée, avec le même socle et le même cadrage ; puis une planche de six débris. Les bords se nettoient avant (un alpha net, la couleur du dedans).
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).

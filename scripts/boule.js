@@ -8,7 +8,7 @@
   document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false">${nom}</button>`).join('');
   document.querySelector('.boule .cache').innerHTML = OBJETS.map((o, i) => `<li><button type="button" data-objet="${i}">${o.nom}</button></li>`).join('');
   const zone = document.querySelector('.boule'), toile = zone.querySelector('.sphere__toile'), g = toile.getContext('2d'), barre = zone.querySelector('.sphere__barre'), fiche = zone.querySelector('.sphere__fiche');
-  const objets = OBJETS, boite = { ouvert: 'images/objets/coffret-ouvert.webp', couvercle: 'images/objets/couvercle.webp', ferme: 'images/objets/coffret-nu.webp' }, CALME = matchMedia('(prefers-reduced-motion: reduce)').matches, PAS = { x: 18.5 * Math.PI / 180, y: 14 * Math.PI / 180 }, BORD = 80 * Math.PI / 180;
+  const objets = OBJETS, boite = { ouvert: 'images/objets/coffret-ouvert.webp', couvercle: 'images/objets/couvercle.webp', ferme: 'images/objets/coffret-nu.webp' }, CALME = matchMedia('(prefers-reduced-motion: reduce)').matches, GRILLE = n => ({ x: (n > 40 ? 21 : n > 24 ? 23 : 31) * Math.PI / 180, y: (n > 40 ? 17.5 : 24) * Math.PI / 180, rangs: n > 40 ? 3 : 1 }), BORD = 80 * Math.PI / 180;
   const SUITE = .5, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = (a, b, v) => { const t = borner((v - a) / (b - a)); return t * t * (3 - 2 * t); }, meler = (a, b, t) => a + (b - a) * t;
   const reste = (a, n) => ((a % n) + n) % n, lancer = (c, r, k) => { const s = Math.sin(c * 127.1 + r * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };   // un hasard, toujours le même pour une case
 
@@ -24,14 +24,14 @@
 
   // --- L'état : ce qui est, et vers quoi ça va ---
   const L = { l: 0, h: 0, dpr: 1 }, centre = { x: 0, y: 0, vx: 0, vy: 0 }, main = { tient: false, bouge: 0 };
-  let choix = 'tout', liste = objets.map((_, i) => i), ancienne = null, rangs = 4, souffle = 1, proche = 0, versProche = 0, pris = null, devant = 0, range = -1, dedans = 0, visible = false, image = 0, avant = 0, glisse = null;
-  const objetDe = (c, r, l = liste) => l[reste(c + r * Math.max(1, Math.round(l.length * .38)), l.length)];   // chaque rangée part d'un autre objet : jamais deux pareils l'un sous l'autre
+  let choix = 'tout', liste = objets.map((_, i) => i), ancienne = null, rangs = 3, souffle = 1, proche = 0, versProche = 0, pris = null, devant = 0, range = -1, dedans = 0, visible = false, image = 0, avant = 0, glisse = null;
+  let PAS = GRILLE(objets.length); const objetDe = (c, r, l = liste) => l[reste(c + r * Math.max(1, Math.floor(l.length / (2 * GRILLE(l.length).rangs + 1))), l.length)];   // chaque rangée part d'un autre objet
   const etat = () => { zone.classList.toggle('est-boule', versProche === 0 && !pris); zone.classList.toggle('est-mur', versProche === 1); zone.classList.toggle('est-objet', !!pris); mesurerBarre(); };
   const mesurerBarre = () => { const vue = [...barre.children].find(d => d.dataset.pour === (pris ? 'objet' : versProche ? 'mur' : 'boule')); barre.style.setProperty('--large', `${Math.ceil(vue.scrollWidth) + 2}px`); };
 
   function tailler() {
     L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
-    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.15, L.h * .34), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .535, pris: Math.min(L.h * .36, L.l * .6, 330) });
+    const r = Math.min(L.h * .33, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .35), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .535, pris: Math.min(L.h * .36, L.l * .6, 330) });
     zone.style.setProperty('--pris', `${L.pris}px`);
     
     decor = null; mesurerBarre(); dessiner();
@@ -56,9 +56,10 @@
     const px = meler(L.mur, L.rx * PAS.x, c), py = meler(L.mur, L.ry * PAS.y, c), k = c > .001, cy = Math.cos(ay), z = cy * Math.cos(ax);
     let x = (k ? px * Math.sin(ax) / (PAS.x * c) : px * dc) * meler(1, cy, c), y = k ? py * Math.sin(ay) / (PAS.y * c) : py * dr;
     const loin = 1 + v * 1.1; x = x * loin + (hx - .5) * v * L.rx * .7; y = y * loin + (hy - .5) * v * L.rx * .7;
-    return { x: L.l / 2 + x, y: L.y + y, z, large: meler(L.mur * .74, L.rx * .235, c) * meler(1, .52 + .48 * z, c) * (1 - v * .55), voir: (1 - v) * (1 - doux(BORD * .84, BORD, Math.max(Math.abs(ax), Math.abs(ay)))) };
+    return { x: L.l / 2 + x, y: L.y + y, z, large: meler(L.mur * .74, L.rx * .235 * Math.min(PAS.x / .366, 1.4), c) * meler(1, .3 + .7 * z, c) * (1 - v * .55), voir: (1 - v) * (1 - doux(BORD * .84, BORD, Math.max(Math.abs(ax), Math.abs(ay)))) };
   }
   function cases(l, n, v) {
+    PAS = GRILLE(l.length);
     const c = 1 - proche, faites = [], mx = Math.ceil(Math.min(BORD / (PAS.x * Math.max(c, .01)), L.l / 2 / Math.min(L.mur, L.rx * PAS.x) + 1)), my = Math.ceil(Math.min(BORD / (PAS.y * Math.max(c, .01)), L.h / 2 / Math.min(L.mur, L.ry * PAS.y) + 1));
     const c0 = Math.round(centre.x), r0 = Math.round(centre.y);
     for (let r = r0 - my; r <= r0 + my; r++) for (let q = c0 - mx; q <= c0 + mx; q++) {
@@ -67,7 +68,10 @@
       if (p.x < -p.large || p.x > L.l + p.large || p.y < -p.large || p.y > L.h + p.large) continue;
       faites.push({ ...p, c: q, r, o: objetDe(q, r, l) });
     }
-    return faites.sort((a, b) => a.z - b.z);
+    // Jamais de doublon : d'un même objet, seul le plus proche du milieu se voit ; l'autre pâlit avant de prendre sa place, loin sur le bord
+    const loin = p => Math.hypot((p.c - centre.x) * PAS.x, (p.r - centre.y) * PAS.y), pres = new Map(); for (const p of faites) { p.d = loin(p); const t = pres.get(p.o) ?? [9, 9]; if (p.d < t[0]) t.splice(0, 2, p.d, t[0]); else if (p.d < t[1]) t[1] = p.d; pres.set(p.o, t); }
+    for (const p of faites) { const [un, deux] = pres.get(p.o); p.voir *= p.d === un ? doux(0, .3, deux - un) : 0; }
+    return faites.filter(p => p.voir > 0).sort((a, b) => a.z - b.z);
   }
 
   let vues = [];
@@ -117,7 +121,7 @@
 
   // --- Les gestes ---
   function filtrer(cle) {
-    if (cle === choix) return; ancienne = { liste, rangs }; choix = cle; liste = objets.map((o, i) => i).filter(i => cle === 'tout' || objets[i].famille === cle); rangs = cle === 'tout' ? 4 : 2; souffle = 0; centre.vy = 0; glisse = { x: centre.x, y: Math.round(centre.y) };
+    if (cle === choix) return; ancienne = { liste, rangs }; choix = cle; liste = objets.map((o, i) => i).filter(i => cle === 'tout' || objets[i].famille === cle); rangs = GRILLE(liste.length).rangs; souffle = 0; centre.vy = 0; glisse = { x: centre.x, y: Math.round(centre.y) };
     zone.querySelectorAll('[data-filtre]').forEach(f => f.setAttribute('aria-pressed', f.dataset.filtre === cle)); reveiller();
   }
   function approcher(c, r) { versProche = 1; centre.vx = centre.vy = 0; glisse = { x: c ?? Math.round(centre.x), y: r ?? Math.round(centre.y) }; etat(); reveiller(); }

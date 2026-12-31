@@ -1,4 +1,4 @@
-// La page : les pages penchées, les savoir-faire, le message, les crédits.
+// La page : la barre, les applis, l'agence, le message, les crédits.
 {
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,16 +7,20 @@
   /* La barre se range quand on descend, revient quand on remonte. */
   const barre = $('.barre'); let avant = 0;
   addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - avant) > 6) { barre.classList.toggle('est-rangee', y > avant && y > 120); avant = y; } }, { passive: true });
-  addEventListener('entree', () => barre.classList.remove('est-rangee'));   // l'anneau s'est posé : la barre arrive
+  addEventListener('entree', () => barre.classList.remove('est-rangee'));   // sorti du menu : la barre arrive
 
-  /* Les applications se redressent en arrivant au milieu de l'écran ; les films jouent seulement à l'écran. */
-  const pages = $$('.page'), redresser = () => pages.forEach(p => { const b = p.getBoundingClientRect(), m = (b.top + b.height / 2) / innerHeight - .5; p.style.setProperty('--penche', Math.min(1.5, .55 + Math.abs(m) * 1.3).toFixed(3)); });
-  if (!calme) addEventListener('scroll', redresser, { passive: true }); redresser();
-  new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => { if (isIntersecting && !calme) target.play().catch(() => {}); else target.pause(); })).observe($('.page video'));
-  const carnet = $('iframe[data-src]');
-  new IntersectionObserver(([e], g) => { if (e.isIntersecting) { g.disconnect(); carnet.src = carnet.dataset.src; } }, { rootMargin: '900px' }).observe(carnet);
+  /* Les applis : des clips dans des fenêtres ; ils jouent seulement à l'écran. */
+  const cadre = (dedans, nom, classe = '') => `<div class="fenetre fenetre--fixe ${classe}"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${nom}</span></div>${dedans}</div></div>`;
+  $('.applis__pages').innerHTML = APPLIS.map(a => `<figure class="page" style="--accent:${a.accent}">${cadre(`<video src="films/${a.film}.mp4" poster="images/affiches/${a.film}.webp" width="1280" height="800" muted loop playsinline preload="metadata"></video>`, a.nom)}<figcaption><h3>${a.nom}</h3><p>${a.dit}</p></figcaption></figure>`).join('');
+  const films = new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => { if (isIntersecting && !calme) target.play().catch(() => {}); else target.pause(); })); $$('.page video').forEach(v => films.observe(v));
 
-  $('.savoir dl').innerHTML = SAVOIR.map(([i, t, d]) => `<div><img src="images/objets/${i}.webp" alt="" width="560" height="560" loading="lazy" draggable="false"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  /* L'agence : trois grandes cartes qui s'empilent en défilant, avec de vrais écrans. */
+  $('.offres').innerHTML = OFFRES.map((o, i) => `<article class="offre" id="offre-${i + 1}" style="--i:${i};--fond:${o.fond};--encre-ici:${o.encre};--accent:${o.accent}"><div class="offre__dit"><b class="offre__rang">${i + 1}</b><h3>${o.titre}</h3><p>${o.dit}</p><ul>${o.faits.map(f => `<li>${f}</li>`).join('')}</ul></div>
+    <div class="offre__ecrans offre__ecrans--${o.ecrans.length}">${o.ecrans.map(([s, f]) => `<div class="mini mini--${f}"><div class="mini__barre"><i></i><i></i><i></i></div><img src="images/ecrans/${s}.webp" alt="" width="${f === 'haute' ? 585 : 1440}" height="${f === 'haute' ? 1170 : 900}" loading="lazy" draggable="false"></div>`).join('')}</div></article>`).join('');
+  $('.savoir').innerHTML = SAVOIR.map(([i, t, d]) => `<div><img src="images/objets/${i}.webp" alt="" width="560" height="560" loading="lazy" draggable="false"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  $('.etapes').innerHTML = ETAPES.map(([t, d], i) => `<li><b>${i + 1}</b><h3>${t}</h3><p>${d}</p></li>`).join('');
+  const cartes = $$('.offre'), empiler = () => cartes.forEach((c, i) => { const n = cartes[i + 1]; if (!n) return; const b = c.getBoundingClientRect(), k = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - b.top) / b.height)); c.style.scale = 1 - k * .05; });
+  if (!calme) addEventListener('scroll', empiler, { passive: true });
 
   /* Le message s'écrit avec ce qu'on choisit. */
   const metier = $('#metier'), choix = $('.choix'), envoi = $('#envoi'), copie = $('#copie');

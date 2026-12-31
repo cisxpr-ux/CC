@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charles Clément, portfolio</title>
-<meta name="claude:search" content="Portfolio d'un créateur de sites à Roubaix. Un MacBook vide au centre, des objets écrits en lettres autour. On entre dans l'écran, des fiches se battent et s'ouvrent en anneau, puis un curseur trace la visite : sites à essayer, figurine, boule d'objets, applis.">
+<meta name="claude:search" content="Portfolio de Charles Clément, créateur de sites à Roubaix. Un MacBook entouré de peinture et de vagues écrites en lettres ; on entre dans l'écran, CIS s'écrit, un menu de console s'ouvre : sites, agence, 3D, applis, contact.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Sites animés, objets en 3D et applications, faits sur mesure à Roubaix.">
 <link rel="icon" href="images/figurines/purple-tete.webp">
@@ -17,71 +17,74 @@
   <a class="barre__nom" href="#debut">Charles Clément</a>
   <nav aria-label="Le site">
     <a href="#sites">Sites</a>
-    <a href="#figurines">Figurines</a>
-    <a href="#boule">Objets</a>
+    <a href="#boule">3D</a>
     <a href="#applis">Applis</a>
+    <a href="#agence">Agence</a>
   </nav>
   <a class="appel appel--petit" href="#parler">Parler de ton site</a>
 </header>
 
 <main>
-<!-- Le Mac vide, les lettres autour ; on entre, les fiches se battent, l'anneau s'ouvre : scripts/ouverture.js -->
+<!-- Le Mac, la matière en lettres aux quatre angles et dans l'écran ; on entre, elle écrit CIS, le menu s'ouvre : scripts/ouverture.js -->
 <section class="ouverture" id="debut" aria-label="Ouverture">
+  <h1 class="cache">Charles Clément, créateur de sites à Roubaix</h1>
   <div class="ouverture__cadre">
     <canvas class="ouverture__scene" aria-hidden="true"></canvas>
     <canvas class="ouverture__lettres" aria-hidden="true"></canvas>
-    <p class="ouverture__signe" aria-hidden="true">CC</p>
-    <div class="ouverture__dit">
-      <h1 data-monte>Charles Clément</h1>
-      <div class="ouverture__appels" data-monte><a class="appel" href="#parler">Parler de ton site</a><a class="appel appel--nu" href="#sites">Voir mes sites</a></div>
+    <div class="osc" tabindex="0" role="application" aria-label="Le menu : flèches pour choisir, Entrée pour y aller">
+      <div class="osc__vue"></div>
+      <div class="osc__croisees"></div>
+      <div class="osc__etat"><button class="osc__son" type="button" aria-label="Le son"><svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="osc__onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="osc__muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><time></time></div>
+      <p class="osc__touches" aria-hidden="true"><svg class="dessin" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 9v3.500H8.500m2-2-2 2 2 2"/></svg>Entrer</p>
+      <output class="cache"></output>
     </div>
+    <img class="ouverture__satin" src="images/cis.webp" alt="" width="1100" height="483">
   </div>
 </section>
 
 <!-- Les sites, sur le côté ; on entre dedans pour les défiler : scripts/sites.js -->
 <section class="sites" id="sites" aria-label="Mes sites"></section>
 
-<!-- Les figurines : la section se montre dès qu'il y en a une dans scripts/donnees.js -->
-<section class="figurines" id="figurines" data-etape="Figurines" data-cote="droite" aria-labelledby="figurine-nom" hidden>
+<!-- WoKp : les statues devant le shell fermé ; Purple, Riese, il se défait en lettres, le site s'ouvre et se défile, sans un mot : scripts/wokp.js -->
+<section class="wokp" id="wokp" data-etape="WoKp" data-cote="droite" aria-label="WoKp">
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z"/></svg>
-  <p class="figurines__geant" aria-hidden="true"></p>
-  <div class="figurines__scene"></div>
-  <div class="figurines__dit"><h2 id="figurine-nom"></h2><p></p><a class="appel" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/" target="_blank" rel="noopener">Entrer chez WoKp</a></div>
-  <dl class="figurines__faits"></dl>
-  <div class="figurines__rang"></div>
+  <div class="wokp__cadre">
+    <div class="fenetre fenetre--fixe wokp__fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>WoKp</span></div>
+        <div class="wokp__vue"><img class="wokp__page" src="images/ecrans/wokp-page.webp" alt="" width="1800" height="2636" draggable="false"><img class="wokp__entete" src="images/ecrans/wokp-entete.webp" alt="" width="1800" height="204" draggable="false"><i class="wokp__porte"></i><i class="wokp__porte"></i></div>
+      </div>
+      <div class="wokp__scene"></div>
+    </div>
+    <canvas class="wokp__lettres" aria-hidden="true"></canvas>
+    <div class="wokp__rang"></div>
+  </div>
 </section>
 
-<section class="boule" id="boule" data-etape="Objets" data-cote="gauche" aria-labelledby="boule-titre">
-  <h2 id="boule-titre">Attrape ce que tu veux</h2>
+<section class="boule" id="boule" data-etape="Orbit &amp; Wall" data-cote="gauche" aria-labelledby="boule-titre">
+  <h2 id="boule-titre"><span data-mot="orbit">Orbit</span> <em>&amp;</em> <span data-mot="wall">Wall</span></h2>
   <canvas class="sphere__toile" aria-hidden="true"></canvas>
   <ul class="cache"></ul>
   <div class="sphere__fiche" aria-live="polite"><h3></h3><p></p></div>
   <button class="sphere__fermer" type="button" aria-label="Reposer l'objet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="sphere__barre">
     <div data-pour="boule"></div>
-    <div data-pour="mur"><button type="button" data-fait="reculer">Prendre du recul</button></div>
+    <div data-pour="mur"><button type="button" data-fait="reculer">Revenir à la boule</button></div>
     <div data-pour="objet"><button type="button" data-fait="ranger">Dans la boîte <b></b></button></div>
   </div>
 </section>
 
 <section class="applis" id="applis" data-etape="Applis" data-cote="droite" aria-labelledby="applis-titre">
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V62C190 8 372 4 566 46s352 62 540 22 254-62 334-34v86z"/></svg>
-  <h2 id="applis-titre">Des applis aussi</h2>
-  <div class="applis__pages">
-    <figure class="page page--gauche">
-      <div class="page__ecran"><video src="films/coran.mp4" poster="images/affiches/coran.jpg" muted loop playsinline preload="metadata"></video></div>
-      <figcaption><h3>Dinislam</h3><p>Le Coran en 3D, avec ses vraies pages.</p></figcaption>
-    </figure>
-    <figure class="page page--droite">
-      <div class="page__ecran"><iframe title="Le carnet de notes en 3D" data-src="applis/carnet.html"></iframe></div>
-      <figcaption><h3>Le carnet</h3><p>Touche-le, il s'ouvre.</p></figcaption>
-    </figure>
-  </div>
+  <h2 id="applis-titre">Dans ta poche aussi</h2>
+  <div class="applis__pages"></div>
 </section>
 
-<section class="savoir" data-etape="Savoir-faire" data-cote="gauche" aria-labelledby="savoir-titre">
-  <h2 id="savoir-titre">Ce que je fais</h2>
-  <dl></dl>
+<section class="agence" id="agence" data-etape="Agence" data-cote="gauche" aria-labelledby="agence-titre">
+  <h2 id="agence-titre">Ton commerce, en grand</h2>
+  <div class="offres"></div>
+  <dl class="savoir"></dl>
+  <h2 class="agence__suite">Comment ça se passe</h2>
+  <ol class="etapes"></ol>
 </section>
 
 <section class="parler" id="parler" data-etape="Ton site" data-cote="gauche" aria-labelledby="parler-titre">
@@ -114,6 +117,11 @@
     <li>Nintendo Switch : gabrieljuan0322, CC BY 4.0, modifié.</li>
     <li>Casque : ngexo3, CC BY 4.0, modifié.</li>
     <li>AirPods : MageZ, CC BY 4.0, modifié.</li>
+    <li>iPad : ChillLitoStudio, CC BY 4.0, modifié.</li>
+    <li>MacBook Pro : rtql8d, CC BY 4.0, modifié.</li>
+    <li>Xbox Series X : sm_sahil, CC BY 4.0, modifié.</li>
+    <li>Apple Watch : Serega_SHTOPOR, CC BY 4.0, modifié.</li>
+    <li>Galaxy et JBL : photos des marques, Icecat.</li>
     <li>Photos des boissons : Open Food Facts, CC BY-SA.</li>
     <li>Livre 3D : d'après Mushaf 3D d'Ahmad Alim, MIT.</li>
     <li>Three.js, MIT.</li>
@@ -123,11 +131,18 @@
 <script src="scripts/donnees.js"></script>
 <script src="scripts/sites.js"></script>
 <script src="scripts/boule.js"></script>
-<script src="scripts/figurines.js"></script>
 <script src="scripts/page.js"></script>
 <script src="scripts/trace.js"></script>
 <script src="scripts/glyphes.js"></script>
+<script src="scripts/wokp.js"></script>
 <script src="scripts/lettres.js"></script>
+<script src="scripts/console/icones.js"></script>
+<script src="scripts/console/osc.js"></script>
+<script src="scripts/console/croix.js"></script>
+<script src="scripts/console/vagues.js"></script>
+<script src="scripts/console/bruits.js"></script>
+<script src="scripts/console/manette.js"></script>
+<script src="scripts/console.js"></script>
 <script type="module" src="scripts/ouverture.js"></script>
 </body>
 </html>
