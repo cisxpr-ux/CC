@@ -4,8 +4,8 @@
 {
   const main = document.querySelector('main'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, PAS = 5, N = 260;
   const boite = document.createElement('div'); boite.className = 'trace'; boite.setAttribute('aria-hidden', 'true');
-  boite.innerHTML = '<svg><path/></svg><canvas></canvas><div class="trace__curseur"><img src="images/curseur-cis.png" alt="" width="32" height="32"><span><b>S</b><b>E</b><b>A</b></span></div>'; main.append(boite);
-  const route = boite.querySelector('path'), toile = boite.querySelector('canvas'), g = toile.getContext('2d'), curseur = boite.querySelector('.trace__curseur'), fleche = curseur.querySelector('img');
+  boite.innerHTML = '<canvas></canvas><div class="trace__curseur"><img src="images/curseur-cis.png" alt="" width="32" height="32"><span><b>S</b><b>E</b><b>A</b></span></div>'; main.append(boite);
+  const toile = boite.querySelector('canvas'), g = toile.getContext('2d'), curseur = boite.querySelector('.trace__curseur'), fleche = curseur.querySelector('img');
   const TEINTES = [[143, 107, 255], [196, 92, 246], [255, 92, 168], [255, 138, 76], [255, 201, 60], [54, 211, 214]], RAMPE = [...'MW@#8EB3SCaoxsvc=+~:-'], alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   const lettres = Array.from({ length: N }, (_, i) => ({ s: (i / N) ** 1.35, h: alea(i), l: alea(i + 999) * 2 - 1, r: alea(i + 5555) }));
   let long = 0, X = [], Y = [], bords = [0, 0], ou = 0, elan = 0, tour = null, avant = 0, demande = 0, visible = true, peint = 0, L = 0, H = 0, ppp = 1, haut0 = -1, dernier = -1, arrets = [];
@@ -15,8 +15,9 @@
     const aller = (nx, y) => { P.push([x, y], [nx, y]); x = nx; };
     document.querySelectorAll('[data-etape]').forEach(e => { const y = haut(e), air = parseFloat(getComputedStyle(e).paddingTop), c = e.dataset.cote === 'droite' ? D : marge; aller(c, y + (air > 60 ? 30 : -46)); arrets.push(y); });
     const envoi = document.querySelector('#envoi'), y = haut(envoi) + envoi.offsetHeight / 2; let ex = 0; for (let e = envoi; e && e !== main; e = e.offsetParent) ex += e.offsetLeft; P.push([x, y], [x < ex ? ex - 16 : ex + envoi.offsetWidth + 16, y]);
-    let d = `M${P[0]}`; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i], n = P[i + 1], t = Math.hypot(c - a, e - b); if (!t) continue; if (!n) { d += `L${c} ${e}`; continue; } const t2 = Math.hypot(n[0] - c, n[1] - e); if (!t2) continue; const r = Math.min(R, t / 2, t2 / 2); d += `L${c - (c - a) / t * r} ${e - (e - b) / t * r}Q${c} ${e} ${c + (n[0] - c) / t2 * r} ${e + (n[1] - e) / t2 * r}`; }
-    route.setAttribute('d', d); long = route.getTotalLength(); X = []; Y = []; for (let s = 0; s <= long; s += PAS) { const p = route.getPointAtLength(s); X.push(p.x); Y.push(p.y); }
+    /* La route en points serrés, ses coins en courbe, puis un point tous les PAS : tout se calcule ici, un tracé SVG interrogé point par point bloquait la page deux secondes */
+    const F = [P[0]]; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i], n = P[i + 1], t = Math.hypot(c - a, e - b); if (!t) continue; if (!n) { F.push([c, e]); continue; } const t2 = Math.hypot(n[0] - c, n[1] - e); if (!t2) continue; const r = Math.min(R, t / 2, t2 / 2), A = [c - (c - a) / t * r, e - (e - b) / t * r], B = [c + (n[0] - c) / t2 * r, e + (n[1] - e) / t2 * r]; for (let k = 0; k <= 12; k++) { const u = k / 12, v = 1 - u; F.push([v * v * A[0] + 2 * v * u * c + u * u * B[0], v * v * A[1] + 2 * v * u * e + u * u * B[1]]); } }
+    X = [F[0][0]]; Y = [F[0][1]]; long = 0; for (let i = 1; i < F.length; i++) { const [a, b] = F[i - 1], [c, e] = F[i], t = Math.hypot(c - a, e - b); for (let s = X.length * PAS - long; s <= t; s += PAS) { X.push(a + (c - a) * s / t); Y.push(b + (e - b) * s / t); } long += t; }
     H = Math.round(innerHeight * 1.7); ppp = Math.min(devicePixelRatio, 2); toile.width = L * ppp; toile.height = H * ppp; toile.style.height = `${H}px`; haut0 = -1; suivre();
   }
   const en = s => { const k = Math.max(0, Math.min(X.length - 1.001, s / PAS)), i = k | 0, f = k - i; return [X[i] + (X[i + 1] - X[i]) * f, Y[i] + (Y[i + 1] - Y[i]) * f]; }, cap = s => { const a = en(s - 6), b = en(s + 6); return Math.atan2(b[1] - a[1], b[0] - a[0]); };

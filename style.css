@@ -147,7 +147,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 main{position:relative}
 .trace{position:absolute;z-index:8;inset:0;overflow:hidden;pointer-events:none;transition:opacity .5s}
 .avant-entree .trace,.dedans .trace{opacity:0}
-.trace svg{position:absolute;width:0;height:0;visibility:hidden}
 .trace canvas{position:absolute;left:0;top:0;width:100%}
 .trace__curseur{position:absolute;left:0;top:0;width:0;height:0}
 .trace__curseur img{position:absolute;left:-9.3px;top:-10px;width:32px;max-width:none;height:32px;transform-origin:9.3px 10px}
