@@ -49,29 +49,32 @@ const SAVOIR = [
 const ETAPES = [['On se parle', 'Ton commerce, tes envies.'], ['Tu vois ta maquette', 'Un vrai site, à essayer.'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.'], ['Il est en ligne', 'Et tu gardes la main.']];
 const ENVIES = ['Un site animé', 'De la 3D', 'Une commande en ligne', 'Une boutique', 'Une application'];
 
-// Le menu dans l'écran (console.js). vue : [forme, images] ; forme : ecran (une fenêtre) ou objet (posé seul)
-const o_ = n => `images/objets/${n}.webp`, a_ = n => `images/affiches/${n}.webp`, e_ = n => `images/ecrans/${n}.webp`;
+// La console, dans l'écran du Mac (console.js) : ce que Clément sait faire, un thème par case, sans jamais montrer une maquette ni nommer un client ; il parle au visiteur (31/12/2026, 4 h 19). Les réalisations sont dans la page.
+// dit : sa phrase, sous le thème ; photos : images/stickers/<id>.webp ; couleur : les rubans du fond ; vif : le cadre de l'écran ; barre : ce qu'il y a à y toucher ; la chose elle-même : console/ecrans.js, par l'id de la ligne
+const s_ = n => `images/stickers/${n}.webp`;
 const MENU = [
-  { id: 'sites', nom: 'Sites', lignes: [
-    { id: 'hashtag', nom: 'Hashtag Bangers', mot: 'Burgers, Roubaix', photo: o_('burger-scandal'), couleur: '#c2246e', lien: '#site-hashtag', vue: ['ecran', a_('hashtag')] },
-    { id: 'gusto', nom: 'Gusto Pizz’', mot: 'Pizzeria, Roubaix', photo: o_('pizza-orientale'), couleur: '#b3202a', lien: '#site-gusto', vue: ['ecran', a_('gusto')] },
-    { id: 'cheznous', nom: 'Chez Nous', mot: 'Kebab, Wambrechies', photo: o_('kebab'), couleur: '#2b56c8', lien: '#site-cheznous', vue: ['ecran', a_('cheznous')] },
-    { id: 'wokp', nom: 'WoKp', mot: 'Poupées et figurines', photo: 'images/figurines/purple-tete.webp', couleur: '#6b3fd0', lien: '#wokp', vue: ['duo', 'images/figurines/riese.webp', 'images/figurines/purple.webp'] },
+  { id: 'design', nom: 'Design', dit: 'J’ai appris seul, sur mes propres projets.', photo: s_('design'), lignes: [
+    { id: 'police', nom: 'Les lettres', mot: 'Je les choisis', photo: s_('police'), couleur: '#c2246e', vif: '#ff8cc4', lien: '#offre-1', barre: 'Essaie une police' },
+    { id: 'couleur', nom: 'Les couleurs', mot: 'Je les accorde', photo: s_('couleur'), couleur: '#c2246e', vif: '#ff8cc4', lien: '#offre-1', barre: 'Essaie une couleur' },
   ] },
-  { id: 'agence', nom: 'Agence', lignes: [
-    { id: 'site', nom: 'Un site à ton image', mot: 'Dessiné pour toi', photo: o_('tacos'), couleur: '#c2521b', lien: '#offre-1', vue: ['trio', e_('m-hashtag'), e_('m-cheznous'), e_('m-gusto')] },
-    { id: 'commande', nom: 'La commande', mot: 'Sur place ou à emporter', photo: o_('cornet-frites'), couleur: '#b98312', lien: '#offre-2', vue: ['ecran', e_('commande')] },
-    { id: 'carte', nom: 'Ta carte', mot: 'Tu changes tout toi-même', photo: o_('tiramisu'), couleur: '#12835a', lien: '#offre-3', vue: ['ecran', e_('pizzas')] },
+  { id: 'animation', nom: 'Animation', dit: 'Je règle chaque mouvement à la main.', photo: s_('animation'), lignes: [
+    { id: 'ressort', nom: 'Le mouvement', mot: 'Je le règle', photo: s_('ressort'), couleur: '#5b46d6', vif: '#b3a6ff', lien: '#wokp', barre: 'Touche l’écran' },
+    { id: 'film', nom: 'Les films', mot: 'Image par image', photo: s_('film'), couleur: '#5b46d6', vif: '#b3a6ff', lien: '#wokp', barre: 'Glisse sur le film' },
   ] },
-  { id: 'objets', nom: '3D', lignes: [
-    { id: 'orbit', nom: 'Orbit & Wall', mot: 'Une boule, puis un mur', photo: o_('playstation-5'), couleur: '#5b46d6', lien: '#boule', vue: ['trio-objet', o_('orangina'), o_('burger-scandal'), o_('nintendo-switch')] },
-    { id: 'figurines', nom: 'Figurines', mot: 'Tes personnages sculptés', photo: 'images/figurines/riese-tete.webp', couleur: '#0f8f86', lien: '#wokp', vue: ['objet', 'images/figurines/riese.webp'] },
+  { id: '3d', nom: '3D', dit: 'Je fais tourner un produit dans la page.', photo: s_('3d'), lignes: [
+    { id: 'objet', nom: 'Les objets', mot: 'Je les modèle', photo: s_('objet'), couleur: '#b9500f', vif: '#ffb14a', lien: '#boule', barre: 'Fais-la tourner' },
+    { id: 'jeu', nom: 'Les jeux', mot: 'J’en glisse un', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', lien: '#boule', barre: 'Attrape-les' },
   ] },
-  { id: 'applis', nom: 'Applis', lignes: [
-    { id: 'dinislam', nom: 'Dinislam', mot: 'Ordinateur et téléphone', photo: 'images/affiches/coran.webp', couleur: '#0b7480', lien: '#applis', vue: ['ecran', 'images/affiches/coran.webp'] },
-    { id: 'carnet', nom: 'Le carnet', mot: 'Ordinateur et téléphone', photo: 'images/affiches/carnet.webp', couleur: '#b2445a', lien: '#applis', vue: ['ecran', 'images/affiches/carnet.webp'] },
+  { id: 'commande', nom: 'Commande', dit: 'Ton client commande, sans t’appeler.', photo: s_('commande'), lignes: [
+    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', lien: '#offre-2', barre: 'Ajoute un plat' },
+    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', lien: '#offre-2', barre: 'Va jusqu’au bout' },
   ] },
-  { id: 'contact', nom: 'Contact', lignes: [
-    { id: 'parler', nom: 'Parler de ton site', mot: 'On commence quand tu veux', photo: o_('the-turc'), couleur: '#c23a1b', lien: '#parler', vue: ['objet', o_('the-turc')] },
+  { id: 'applis', nom: 'Applis', dit: 'Je code des outils, et je m’en sers.', photo: s_('applis'), lignes: [
+    { id: 'carnet', nom: 'Les outils', mot: 'Je les code', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', lien: '#applis', barre: 'Coche une ligne' },
+    { id: 'maison', nom: 'Partout', mot: 'Ordi et téléphone', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', lien: '#applis', barre: 'Coche d’un côté' },
+  ] },
+  { id: 'ia', nom: 'IA', dit: 'Je travaille avec elle, tous les jours.', photo: s_('ia'), lignes: [
+    { id: 'parole', nom: 'Elle répond', mot: 'Je lui apprends', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', lien: '#parler', barre: 'Pose une question' },
+    { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', lien: '#parler', barre: 'Choisis un métier' },
   ] },
 ];

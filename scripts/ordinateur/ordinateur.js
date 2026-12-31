@@ -6,7 +6,7 @@
 //   const pieces = ORDINATEUR.pieces('vague');              ses formes, faites une fois par silhouette : ronde, vague (les bords libres ondulent), ticket (coins creusés), pans (coins coupés), galet (coins très ronds). Ouvert, l'ordinateur garde la ronde : les autres sont pour un ordinateur fermé, vu de dessus
 //   const o = ORDINATEUR.creer('#f2d04b', pieces, stickers, cartes);   stickers : une planche transparente collée au dos du capot ; cartes : ce que montre son îlot ouvert (ilot.js), l'accueil d'Ory sans elles ; scene.add(o.tout) ; o.verre.map = une texture
 //   o.angle = 106 ; o.basculer() ; à chaque image : o.vivre(dt)     l'angle du capot ouvert, en degrés ; fermer ou rouvrir, avec un ressort qu'on peut interrompre ; vivre dit s'il bouge encore
-//   o.calme = true ; o.effacer(k)                            l'îlot reste fermé (mouvement réduit) ; effacer l'îlot et les reflets, de 0 à 1, quand on entre dans l'écran
+//   o.calme = true ; o.effacer(k)                            l'îlot reste fermé (mouvement réduit) ; effacer l'îlot et les reflets, de 0 à 1, quand on entre dans l'écran ; o.regarder(false) : les yeux ont quitté l'îlot
 // Qui s'en sert : outils/sites/pieces/tour, outils/sites/cartes.mjs ; telephone.js prend ses plaques et ses faces.
 // À vérifier (REGLES-SITE.md, « Ordinateurs ouverts »)
 const ORDINATEUR = (() => {
@@ -109,9 +109,10 @@ const ORDINATEUR = (() => {
     const vitre = new THREE.MeshStandardMaterial({ color: '#000', roughness: .12, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 });
     accrocher(commun.bord, vitre, VITRE, VERRE + .002).renderOrder = 2;
     tourne.add(charniere); tout.add(tourne);
-    const o = { tout, tourne, charniere, coque, verre, ecran, sol, angle: 106, clos: 0, vers: 0, elan: 0, calme: false, basculer, vivre, effacer };
+    const o = { tout, tourne, charniere, coque, verre, ecran, sol, angle: 106, clos: 0, vers: 0, elan: 0, calme: false, basculer, vivre, effacer, regarder };
     let depuis = 0, k = 0, vite = 0;                                                                     // l'îlot : depuis quand le capot est ouvert, son ouverture et son élan
     function basculer(fermer = !o.vers) { o.vers = fermer ? 1 : 0; }
+    function regarder(la) { ilot.dessiner(k, la); carte.needsUpdate = true; }
     function effacer(e) { peau.opacity = vitre.opacity = 1 - e; }
     // Un ressort, par petits pas : le geste garde son élan quand on l'interrompt
     const pas = (dt, f) => { for (let t = Math.min(dt, .05); t > 0; t -= 1 / 240) f(Math.min(t, 1 / 240)); };

@@ -4,7 +4,7 @@
 //     { carte: 'coran' } · { carte: 'jour' } · { carte: 'hegire' } · { carte: 'heure' } · { carte: 'meteo' }                se remplissent seules
 //     { carte: 'barres', titre, fond: [haut, bas] } · { carte: 'jauge', titre, fond }                                      une courbe de ventes ; un cadran et sa coche
 //     { carte: 'objet', image, titre, fond } · { carte: 'photo', image }                                                   un objet à nous au-dessus de son nom ; une image qui remplit la carte
-//   i.toile, à poser en texture : 1 024 × 320, le haut de l'écran en haut ; i.dessiner(k) : de 0, fermé, à 1, ouvert
+//   i.toile, à poser en texture : 1 024 × 320, le haut de l'écran en haut ; i.dessiner(k, yeux) : de 0, fermé, à 1, ouvert ; yeux : false, ses yeux sont sortis (le portfolio de Clément les fait descendre dans l'écran)
 //   ILOT.yeux(p, x, y, h);    les deux yeux seuls, autour d'un centre, hauts de h ; toujours un tiers de la hauteur de leur îlot, pour l'air au-dessus et au-dessous. Le téléphone (telephone.js) s'en sert
 const ILOT = (() => {
   'use strict';
@@ -62,16 +62,16 @@ const ILOT = (() => {
       photo: (x, y, l, h, _, i) => { fond(x, y, l, h, '#1d1f26', '#1d1f26'); image(i, x, y, l, h, true); p.restore(); },
     };
     const images = cartes.map(c => { if (!c.image) return null; const i = new Image(); i.onload = () => { dessiner(ouverture); change?.(); }; i.src = c.image; return i; });
-    let ouverture = 0;
+    let ouverture = 0, regarde = true;
     const silhouette = ({ l, h, o, b }) => {
       const g = (L - l) / 2, d = g + l; p.beginPath(); p.moveTo(g - o, 0); p.quadraticCurveTo(g, 0, g, o); p.lineTo(g, h - b); p.quadraticCurveTo(g, h, g + b, h); p.lineTo(d - b, h); p.quadraticCurveTo(d, h, d, h - b); p.lineTo(d, o); p.quadraticCurveTo(d, 0, d + o, 0); p.closePath();
     };
-    function dessiner(k) {
-      ouverture = k;
+    function dessiner(k, eux = regarde) {
+      ouverture = k; regarde = eux;
       const f = Object.fromEntries(Object.keys(FERME).map(c => [c, Math.max(0, lerp(FERME[c], OUVERT[c], k))]));
       p.clearRect(0, 0, L, H); p.save(); silhouette(f); p.fillStyle = '#000'; p.fill(); p.clip();
       const regard = borne(1 - k * 5), vues = borne((k - .55) / .4);
-      if (regard) { p.globalAlpha = regard; yeux(p, L / 2, FERME.h / 2, FERME.h / 3); }
+      if (regard && regarde) { p.globalAlpha = regard; yeux(p, L / 2, FERME.h / 2, FERME.h / 3); }
       if (vues) {
         p.globalAlpha = vues; const h = OUVERT.h - 2 * AIR, l = (OUVERT.l - 2 * AIR - 3 * ECART) / 4, e = lerp(.9, 1, vues);
         p.translate(L / 2, OUVERT.h / 2); p.scale(e, e); p.translate(-L / 2, -OUVERT.h / 2);

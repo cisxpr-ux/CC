@@ -2,7 +2,7 @@
 // La boule d'objets. Ce n'est pas une boule : c'est un mur d'objets sans fin, enroulé sur lui-même. Un objet reste toujours face à nous, seule sa place se courbe ; une photo détourée suffit donc.
 //   Relevé du modèle (savoir/motion/boule-en-mur.md) : un objet tous les 18,5° en largeur et 14° en hauteur ; neuf rangées pour tout, cinq pour un filtre ; le bord pâlit.
 //   c, la courbure : 1, la boule ; 0, le mur à plat. Une case à n pas du centre est à pas × sin(n·angle·c) / (angle·c) : la même formule enroule et déroule, sans raccord.
-// Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle s'envole).
+// Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle se ferme et se défait sur place en lettres de sa couleur).
 // Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur tous les écrans.
 {
   document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false"><span class="vignette"><img src="images/choix/${cle}.webp" alt="" width="360" height="260" draggable="false"><img src="images/choix/${cle}-pris.webp" alt="" width="360" height="260" draggable="false"></span>${nom}</button>`).join('') + '<div class="eau" aria-hidden="true"><i></i><i></i><i></i></div>';
@@ -22,6 +22,8 @@
     g.globalAlpha = voir; g.drawImage(im, x - large / 2, y - h / 2, large, h);
   }
 
+  const taille = o => { const im = photos[o]?.[0]; return im ? Math.min(1, im.width / im.height) : 1; };   // le grand côté de l'objet donne sa taille : une figurine haute ne descend pas sur son nom
+
   // --- L'état : ce qui est, et vers quoi ça va ---
   const L = { l: 0, h: 0, dpr: 1 }, centre = { x: 0, y: 0, vx: 0, vy: 0 }, main = { tient: false, bouge: 0 };
   let choix = 'tout', liste = objets.map((_, i) => i), ancienne = null, rangs = 3, souffle = 1, proche = 0, versProche = 0, pris = null, devant = 0, range = -1, dedans = 0, visible = false, image = 0, avant = 0, glisse = null;
@@ -31,9 +33,9 @@
 
   function tailler() {
     L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
-    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .275), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
+    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .275), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
     zone.style.setProperty('--pris', `${L.pris}px`);
-    
+    const titre = zone.querySelector('h2'); L.haut = titre.offsetTop + titre.offsetHeight + 10; L.bas = L.h - Math.max(22, Math.min(46, L.h * .05)) - 64 - 14; L.mur = Math.min((L.bas - L.haut) / 3, L.l * .36); L.milieu = (L.haut + L.bas) / 2;   // le mur tient entre le titre et le bouton : trois rangées entières
     decor = null; mesurerBarre(); mouiller(true); dessiner();
   }
 
@@ -56,7 +58,7 @@
     const px = meler(L.mur, L.rx * PAS.x, c), py = meler(L.mur, L.ry * PAS.y, c), k = c > .001, cy = Math.cos(ay), z = cy * Math.cos(ax);
     let x = (k ? px * Math.sin(ax) / (PAS.x * c) : px * dc) * meler(1, cy, c), y = k ? py * Math.sin(ay) / (PAS.y * c) : py * dr;
     const loin = 1 + v * 1.1; x = x * loin + (hx - .5) * v * L.rx * .7; y = y * loin + (hy - .5) * v * L.rx * .7;
-    return { x: L.l / 2 + x, y: L.y + y, z, large: meler(L.mur * .74, L.rx * .235 * Math.min(PAS.x / .366, 1.4), c) * meler(1, .3 + .7 * z, c) * (1 - v * .55), voir: (1 - v) * (1 - doux(BORD * .84, BORD, Math.max(Math.abs(ax), Math.abs(ay)))) };
+    return { x: L.l / 2 + x, y: meler(L.milieu, L.y, c) + y, z, large: meler(L.mur * .74, L.rx * .235 * Math.min(PAS.x / .366, 1.4), c) * meler(1, .3 + .7 * z, c) * (1 - v * .55), voir: (1 - v) * (1 - doux(BORD * .84, BORD, Math.max(Math.abs(ax), Math.abs(ay)))) };
   }
   function cases(l, n, v) {
     PAS = GRILLE(l.length);
@@ -64,6 +66,7 @@
     const c0 = Math.round(centre.x), r0 = Math.round(centre.y);
     for (let r = r0 - my; r <= r0 + my; r++) for (let q = c0 - mx; q <= c0 + mx; q++) {
       const dr = r - centre.y, p = place(q - centre.x, dr, c, v, lancer(q, r, 1), lancer(q, r, 2)); if (!p) continue;
+      p.voir *= meler(Math.min(doux(-4, 12, p.y - p.large / 2 - L.haut), doux(-4, 12, L.bas - p.y - p.large / 2)), 1, borner(c * 1.6));   // le mur s'efface avant de toucher le titre ou le bouton
       p.voir *= meler(1, 1 - doux(n + .1, n + .6, Math.abs(dr)), c);            // la boule a son nombre de rangées ; le mur n'en a pas
       if (p.x < -p.large || p.x > L.l + p.large || p.y < -p.large || p.y > L.h + p.large) continue;
       faites.push({ ...p, c: q, r, o: objetDe(q, r, l) });
@@ -82,28 +85,42 @@
     // souffle : jusqu'à 1, l'ancienne liste s'en va ; dès SUITE, la nouvelle se pose ; au repos, 2. Les deux se croisent : l'écran n'est jamais vide
     const parties = souffle < 1 && ancienne ? cases(ancienne.liste, ancienne.rangs, doux(0, 1, souffle)) : [];
     vues = souffle > SUITE ? cases(liste, rangs, (1 - borner((souffle - SUITE) / (2 - SUITE))) ** 3 * .75) : []; parties.forEach(p => poser(photos[p.o], p.x, p.y, p.large, p.voir));
-    const mots = L.h * .51 + L.pris / 2 + 52, lisible = p => 1 - recule * (1 - doux(0, 24, Math.max(Math.abs(p.y - mots) - 40 - p.large * petit / 2, Math.abs(p.x - L.l / 2) - 170 - p.large * petit / 2)));   // les cases sous le nom se vident, pour le laisser lire
+    const mots = L.h * .51 + L.pris / 2 + 60, lisible = p => 1 - recule * (1 - doux(0, 24, Math.max(Math.abs(p.y - mots) - 40 - p.large * petit / 2, Math.abs(p.x - L.l / 2) - 170 - p.large * petit / 2)));   // les cases sous le nom se vident, pour le laisser lire
     for (const p of vues) if (!(pris && p.c === pris.c && p.r === pris.r)) poser(photos[p.o], p.x, p.y, p.large * petit, p.voir * pale * lisible(p));
     if (!pris) return;
-    const p = place(pris.c - centre.x, pris.r - centre.y, 1 - proche, 0, 0, 0) ?? { x: L.l / 2, y: L.y, large: 10 }, x = meler(p.x, L.l / 2, devant), y = meler(p.y, L.h * .51, devant), large = meler(p.large, L.pris, devant);
+    const p = place(pris.c - centre.x, pris.r - centre.y, 1 - proche, 0, 0, 0) ?? { x: L.l / 2, y: L.y, large: 10 }, x = meler(p.x, L.l / 2, devant), y = meler(p.y, L.h * .51, devant), large = meler(p.large, L.pris * taille(pris.o), devant);
     if (range < 0) poser(photos[pris.o], x, y + Math.sin(avant / 900) * 5 * devant * (CALME ? 0 : 1), large, 1); else mettreEnBoite(x, y, large);
   }
 
-  // --- La boîte, en secondes : elle monte, l'objet se soulève et tombe dedans, le couvercle se pose, elle s'envole ; un autre objet pareil reprend la place ---
+  // --- La boîte, en secondes : elle monte, l'objet se soulève et tombe dedans, le couvercle tombe, elle est pleine et fermée, puis elle se défait sur place, en lettres de sa couleur ; un autre objet pareil revient ---
+  // Rien n'est jamais transparent : l'objet n'est plus dessiné avant que le couvercle arrive, et la boîte fermée se pose sur l'ouverte encore là (Clément, 31/12/2026, 4 h 25 : « on doit plus voir la figurine »)
   // Le bord de devant du coffret, relevé sur sa photo (600 px) : l'objet ne se voit qu'au-dessus, il entre donc vraiment dedans
-  const BORD_BOITE = [[-300, -900], [900, -900], [900, 262], [545, 288], [180, 326], [57, 224], [-300, 200]], DUREE = 3.1;
+  const BORD_BOITE = [[-300, -900], [900, -900], [900, 262], [545, 288], [180, 326], [57, 224], [-300, 200]], CHUTE = 1.2, POSE = 1.62, DEFAIT = 2.05, REVIENT = 3.05, DUREE = 3.6, SIGNES = [...'#@M8%BE3SCaos'];
+  let grains = null;
+  function semer(B) {   // la boîte en cases : la couleur de chacune, l'instant où elle part, d'en haut d'abord
+    const l = 10, h = 13, C = Math.ceil(B / l), im = coffret.ferme[0], H = B * im.height / im.width, R = Math.ceil(H / h), t = Object.assign(document.createElement('canvas'), { width: C, height: R }), p = t.getContext('2d', { willReadFrequently: true }); p.imageSmoothingQuality = 'high'; p.drawImage(coffret.ferme.at(-1), 0, 0, C, R); const d = p.getImageData(0, 0, C, R).data, cases = [];
+    for (let k = 0; k < C * R; k++) if (d[k * 4 + 3] > 90) { const c = k % C, r = k / C | 0; cases.push({ c, r, x: (c + .5) * l - B / 2, y: (r + .5) * h - H / 2, teinte: `rgb(${d[k * 4]},${d[k * 4 + 1]},${d[k * 4 + 2]})`, part: r / R * .42 + lancer(c, r, 5) * .24, a: lancer(c, r, 6), b: lancer(c, r, 7), s: SIGNES[lancer(c, r, 8) * SIGNES.length | 0] }); }
+    const toileB = Object.assign(document.createElement('canvas'), { width: B * L.dpr, height: H * L.dpr }), b = toileB.getContext('2d'); b.scale(L.dpr, L.dpr); b.imageSmoothingQuality = 'high'; b.drawImage(im, 0, 0, B, H); return { B, H, l, h, cases, toile: toileB, b };
+  }
   function mettreEnBoite(x, y, large) {
-    const t = range, B = L.pris * 1.25, u = B / 600, vient = 1 - (1 - borner(t / .5)) ** 3, part = doux(2.2, 2.85, t) ** 1.4, bx = x + part * L.l * .42, by = y + B * .12 + (1 - vient) * B * .35 - part * (L.h * .62) - Math.sin(part * Math.PI) * L.h * .06, e = 1 - part * .72, voir = vient * (1 - doux(2.65, 2.9, t));
-    g.save(); g.translate(bx, by); g.rotate(part * .35); g.scale(e, e);
-    const ferme = doux(1.62, 1.7, t); poser(coffret.ouvert, 0, 0, B, voir * (1 - ferme));
-    if (t < 1.7) {
-      const monte = Math.sin(borner((t - .25) / .5) * Math.PI / 2) * (1 - borner((t - .75) / .5)), tombe = borner((t - .75) / .5) ** 2, w = meler(large, B * .5, doux(.2, 1.1, t));
-      g.save(); g.beginPath(); if (t > .75) BORD_BOITE.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo']((a - 300) * u, (b - 300) * u)); else g.rect(-L.l, -L.h, L.l * 2, L.h * 2); g.clip();
-      poser(photos[pris.o], 0, -B * .12 - monte * B * .42 - doux(.2, .75, t) * B * .1 + tombe * B * .33, w, 1); g.restore();
+    const t = range, B = L.pris * 1.25, u = B / 600, by = y + B * .12, vient = 1 - (1 - borner(t / .42)) ** 3, im = photos[pris.o]?.[0], fin = B * .42 * (im ? Math.min(1, im.width / im.height) : 1);
+    g.save(); g.translate(x, by + (1 - vient) * B * .3);
+    if (t < DEFAIT) {
+      const e = .7 + .3 * vient; g.save(); g.scale(e, e); if (t < POSE + .1) poser(coffret.ouvert, 0, 0, B, borner(t / .12)); g.restore();
+      if (t < CHUTE) {
+        const monte = Math.sin(borner((t - .15) / .55) * Math.PI / 2), tombe = borner((t - .78) / (CHUTE - .78)) ** 2, w = meler(large, fin, doux(.15, .8, t)), h = im ? w * im.height / im.width : w;
+        g.save(); g.beginPath(); if (t > .74) BORD_BOITE.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo']((a - 300) * u, (b - 300) * u)); else g.rect(-L.l, -L.h, L.l * 2, L.h * 2); g.clip();
+        poser(photos[pris.o], 0, meler(-B * .12 - (1 - vient) * B * .3, -B * .16 - h / 2, monte) + tombe * (h + B * .22), w, 1); g.restore();
+      }
+      const pose = borner((t - CHUTE) / (POSE - CHUTE)); if (pose > 0 && t < POSE + .1) poser(coffret.couvercle, 0, -(1 - pose * pose) * B * .7, B, borner(pose * 6));
+      if (t >= POSE) { const r = borner((t - POSE) / .3), k = Math.sin(r * Math.PI) * .035 * (1 - r); g.save(); g.scale(1 + k, 1 - k); poser(coffret.ferme, 0, 0, B, borner((t - POSE) / .06)); g.restore(); }
+      grains = null;
+    } else if (coffret.ferme) {
+      if (grains?.B !== B) grains = semer(B); const q = grains, a = t - DEFAIT; for (const c of q.cases) if (!c.parti && a > c.part) { c.parti = true; q.b.clearRect(c.c * q.l, c.r * q.h, q.l, q.h); }
+      if (a < .72) { g.globalAlpha = 1; g.drawImage(q.toile, -B / 2, -q.H / 2, B, q.H); } g.font = `800 ${q.h * 1.12}px ui-monospace,"SF Mono",Menlo,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const c of q.cases) { const v = (a - c.part) / (.45 + .35 * c.b); if (v <= 0 || v >= 1) continue; g.globalAlpha = 1 - v * v; g.fillStyle = c.teinte; g.fillText(c.s, c.x + Math.sin(c.a * 6.3 + v * 4) * 26 * v + (c.a - .5) * 60 * v, c.y - (40 + 90 * c.b) * v * v); }
     }
-    const pose = borner((t - 1.2) / .45); if (pose > 0 && ferme < 1) poser(coffret.couvercle, 0, -(1 - pose * pose) * B * .6, B, voir * doux(0, .3, pose) * (1 - ferme));
-    poser(coffret.ferme, 0, t < 1.95 && t > 1.65 ? Math.sin((t - 1.65) / .3 * Math.PI) * B * .012 : 0, B, voir * ferme); g.restore();
-    const neuf = 1 - (1 - borner((t - 2.5) / .5)) ** 3; poser(photos[pris.o], x, y, large * meler(.7, 1, neuf), neuf);
+    g.restore(); const neuf = 1 - (1 - borner((t - REVIENT) / .5)) ** 3; if (neuf > 0) poser(photos[pris.o], x, y, large * meler(.8, 1, neuf), neuf);
   }
 
   // --- La boucle : elle ne tourne qu'à l'écran ---

@@ -50,11 +50,16 @@
   <h1 class="cache">Charles Clément, créateur de sites à Roubaix</h1>
   <div class="ouverture__cadre">
     <canvas class="ouverture__scene" aria-hidden="true"></canvas>
+    <div class="bureau">
+      <button class="bureau__play" type="button" aria-label="Entrer dans l’ordinateur"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-29-12Q-29-43-1.9-28L21.9-15Q49 0 21.9 15L-1.9 28Q-29 43-29 12Z"/><path class="echo" d="M-29-12Q-29-43-1.9-28L21.9-15Q49 0 21.9 15L-1.9 28Q-29 43-29 12Z"/></svg></button>
+      <canvas class="bureau__yeux" aria-hidden="true"></canvas>
+    </div>
     <canvas class="ouverture__lettres" aria-hidden="true"></canvas>
     <div class="osc" tabindex="0" role="application" aria-label="Le menu : flèches pour choisir, Entrée pour y aller">
       <div class="osc__vue"></div>
       <div class="osc__croisees"></div>
-      <div class="osc__etat"><button class="osc__son" type="button" aria-label="Le son"><svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="osc__onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="osc__muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><time></time></div>
+      <p class="osc__phrase"></p>
+      <div class="osc__etat"><button class="osc__compte" type="button" disabled aria-label="0 thème allumé sur 6">0 / 6</button><button class="osc__son" type="button" aria-label="Le son"><svg class="dessin" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="osc__onde" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="osc__muet" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><time></time></div>
       <p class="osc__touches" aria-hidden="true"><svg class="dessin" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 9v3.500H8.500m2-2-2 2 2 2"/></svg>Entrer</p>
       <output class="cache"></output>
     </div>
@@ -179,12 +184,13 @@
 <script src="scripts/glyphes.js"></script>
 <script src="scripts/wokp.js"></script>
 <script src="scripts/lettres.js"></script>
-<script src="scripts/console/icones.js"></script>
+<script src="scripts/bureau.js"></script>
 <script src="scripts/console/osc.js"></script>
 <script src="scripts/console/croix.js"></script>
 <script src="scripts/console/vagues.js"></script>
 <script src="scripts/console/bruits.js"></script>
 <script src="scripts/console/manette.js"></script>
+<script src="scripts/console/ecrans.js"></script>
 <script src="scripts/console.js"></script>
 <script type="module" src="scripts/ouverture.js"></script>
 </body>

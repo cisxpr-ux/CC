@@ -5,12 +5,15 @@ Le portfolio de Charles Clément. En ligne : https://cisxpr-ux.github.io/CC/. @S
 ```
 index.html · style.css        la page
 scripts/donnees.js            tout ce qu'on montre : sites, figurines, objets, clips, offres, menu. Un de plus = une ligne ici
-scripts/ouverture.js          le Mac au centre ; on entre, CIS s'écrit, le menu s'ouvre
-scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles, l'écran, puis CIS
-scripts/console.js            le menu dans l'écran ; ses pièces (console/) sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
+scripts/ouverture.js          le chemin de l'entrée, de 0 à 1 : le Mac, le play, la matière qui le remplit, CIS, puis on entre dans l'écran où la console est déjà
+scripts/bureau.js             l'écran du Mac : le play de Hashtag, les yeux de SEA qui descendent de l'îlot et clignent ; la projection sur la vitre
+scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles et l'écran ; elle remplit le play et les yeux, puis écrit CIS
+scripts/console.js            la console dans l'écran : six thèmes, ce que Clément sait faire, sans maquette ni nom de client ; toucher un écran allume sa case ; ses textes : MENU, dans donnees.js ;
+                              console/ecrans.js : les écrans à toucher, à droite du texte ; images/stickers/<id>.webp : un sticker par thème et par ligne ;
+                              les autres pièces de console/ sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
 scripts/sites.js              chaque site sur son côté, figé sur son vrai loader ; on clique, le loader part et on est dans le site, à l'échelle 1
 scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot
-scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le choix en autocollants (images/choix/) et sa goutte d'eau
+scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le choix en autocollants (images/choix/) et sa goutte d'eau ; la boîte se ferme pleine, puis se défait en lettres beiges, sur place
 scripts/page.js               la barre, les clips, l'agence, le message, les crédits
 scripts/chargeur.js           le chargeur : deux petits traits en lettres blanches, une faille, le fond qui se consume en lettres ; le Mac s'ouvre dessous ; la page attend dessous (classes en-charge et avant-entree, posées dans index.html) ;
 scripts/trace.js              SEA : le curseur à sa vraie taille, qui tourne avec sa route, et sa traînée en lettres ; une section qui porte data-etape et data-cote est sur sa route
