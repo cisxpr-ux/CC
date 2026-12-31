@@ -36,30 +36,66 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .barre .appel{justify-self:end}
 @media(max-width:760px){.barre{grid-template-columns:1fr auto;height:68px}.barre nav{display:none}.barre__nom{font-size:21px}}
 
-/* ---------- La scène : le Mac, puis les sites ---------- */
-.scene{position:relative;height:calc(260vh + var(--sites,3)*150vh)}
-.scene__repere{position:absolute;top:240vh}
-.scene__cadre{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--fond-scene,var(--nuit))}
-.scene__mac{position:absolute;inset:0;width:100%;height:100%}
-.scene__titre{position:absolute;inset:clamp(92px,14svh,150px) var(--cote) auto;text-align:center}
-.scene__titre h1{font-size:clamp(30px,6.2vw,104px);display:flex;align-items:center;justify-content:center;gap:.24em}
-.scene__titre p{margin-top:18px;color:var(--doux)}
-.mot{--c:#ff5fa8;overflow:hidden;display:inline-flex;align-items:center;gap:.14em;height:1.24em;padding:0 .26em 0 .16em;border-radius:.3em;background:color-mix(in srgb,var(--c) 22%,var(--nuit));color:var(--c);transition:background-color .5s,color .5s}
-.mot img{width:.9em;height:.9em;object-fit:contain}
-.mot b{font-weight:inherit;display:block}
-@media(max-width:760px){.scene__titre h1{flex-direction:column;gap:12px;font-size:clamp(34px,10.4vw,64px)}.scene__titre p{font-size:16px;white-space:normal;text-wrap:balance}}
+/* ---------- L'ouverture ---------- */
+.avant-entree .barre{translate:0 -100%;visibility:hidden}
+.ouverture{position:relative}
+.ouverture__cadre{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--nuit);cursor:pointer}
+.ouverture__scene,.ouverture__lettres{position:absolute;inset:0;width:100%;height:100%}
+.ouverture__lettres{pointer-events:none}
+.ouverture__signe{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(70px,9vw,140px)/1 Anybody,Impact,sans-serif;font-stretch:80%;letter-spacing:-.06em;opacity:0;pointer-events:none}
+.ouverture__dit{position:absolute;inset:clamp(130px,23svh,230px) var(--cote) auto;display:grid;justify-items:center;gap:clamp(26px,4svh,40px);visibility:hidden}
+.ouverture__dit h1{font-size:clamp(38px,8vw,132px)}
+.ouverture__appels{display:flex;gap:12px}
+.appel--nu{background:var(--nuit-2);color:#fff}
+@media(max-width:560px){.ouverture__appels .appel{height:54px;padding:0 18px}}
 
-.fenetres{position:absolute;inset:0;perspective:1500px;pointer-events:none}
-.fenetre{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100svh;transform-origin:50% 50%;visibility:hidden;border-radius:0;overflow:hidden;background:#000;will-change:transform}
-.fenetre video{width:100%;height:100%;object-fit:cover}
-.textes{position:absolute;inset:0;pointer-events:none}
-.texte{position:absolute;top:50%;translate:0 -50%;visibility:hidden}
-.texte h2{font-size:clamp(38px,4.5vw,76px)}
-.texte p{margin:16px 0 30px;color:var(--encre-site,#fff);white-space:nowrap}
-.texte .appel{pointer-events:auto;background:var(--accent);color:var(--sur)}
-.texte--gauche{left:var(--cote)}
-.texte--droite{right:var(--cote)}
-@media(max-width:760px){.texte{top:auto;bottom:7svh;left:var(--cote);right:auto;translate:none}.texte p{margin:10px 0 20px}}
+/* ---------- Les sites, sur le côté ---------- */
+.sites{position:relative;overflow-x:clip}
+.site{position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;min-height:max(100svh,680px);padding:clamp(90px,13vh,150px) var(--cote);background:var(--fond)}
+.site--gauche{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
+.site--gauche .site__dit{order:2}
+.site__dit h2{font-size:clamp(36px,4.3vw,74px)}
+.site__dit p{margin:16px 0 30px;white-space:nowrap}
+.site .appel{background:var(--accent);color:var(--sur)}
+.site__scene{perspective:1500px;--p:0;--s:1}
+.site--gauche .site__scene{--s:-1}
+.fenetre{--k:1;position:relative;border-radius:22px;overflow:hidden;background:#101114;transform:translate(0,0) rotateY(calc(-17deg*var(--s) + var(--p)*10deg*var(--s))) rotateX(calc(5deg - var(--p)*9deg)) rotateZ(calc(1.4deg*var(--s)));transition:transform .7s var(--glisse),border-radius .7s var(--glisse)}
+.fenetre__barre{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;font-size:14px;color:#c9ccd3}
+.fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.fenetre__barre i:nth-child(2){background:#febc2e}.fenetre__barre i:nth-child(3){background:#28c840}
+.fenetre__barre span{margin-left:10px}
+.fenetre__sortir{margin-left:auto;height:28px;padding:0 14px;border-radius:10px;background:#fff;color:var(--encre);font-weight:700;opacity:0;visibility:hidden}
+.fenetre__vue{position:relative;aspect-ratio:var(--l)/var(--h);overflow:hidden;background-size:cover;background-position:50% 0}
+.fenetre__vue iframe{position:absolute;left:0;top:0;width:calc(var(--l)*1px);height:calc(var(--h)*1px);border:0;transform:scale(var(--e));transform-origin:0 0;opacity:0;pointer-events:none}
+.fenetre__vue iframe.est-prete{opacity:1}
+.fenetre__toucher{position:absolute;inset:0;width:100%;height:100%}
+.est-dedans,.sort{z-index:30}
+.est-dedans .site__scene{perspective:none}
+.est-dedans .fenetre{transform:translate(var(--vx),var(--vy)) scale(var(--vk));border-radius:14px}
+.est-dedans .fenetre__vue iframe{pointer-events:auto}
+.est-dedans .fenetre__toucher{display:none}
+.est-dedans .fenetre__sortir{opacity:1;visibility:visible}
+.sites__voile{position:fixed;z-index:29;inset:0;background:var(--nuit);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.sites__voile.est-la{opacity:.94;visibility:visible;transition-delay:0s}
+.dedans{overflow:hidden}
+.dedans .barre,.dedans .trace{visibility:hidden}
+@media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:34px;align-content:center}.site--gauche .site__dit{order:0}.site__scene{width:min(100%,46svh);justify-self:center}.site__dit p{margin:10px 0 20px}}
+
+/* ---------- Le curseur de CIS et sa traînée ---------- */
+main{position:relative}
+.trace{position:absolute;z-index:8;inset:0;overflow:hidden;pointer-events:none;transition:opacity .5s}
+.avant-entree .trace{opacity:0}
+.trace path{fill:none;stroke:#8f6bff;stroke-linecap:round;stroke-linejoin:round}
+.trace__fait{stroke-width:2;opacity:.5}
+.trace__vif{stroke-width:calc(1.5px + var(--n)*1.5px);opacity:calc(.12 + var(--n)*.16)}
+.trace__curseur{position:absolute;left:0;top:0;width:0;height:0}
+.trace__curseur img{position:absolute;left:-13px;top:-11px;width:64px;max-width:none;height:64px}
+.trace__curseur span{position:absolute;left:26px;top:30px;height:30px;padding:0 13px;border-radius:11px;background:#6e4cc4;color:#fff;font-size:15px;font-weight:700;line-height:30px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.trace__curseur.en-route span{opacity:1}
+.trace__curseur.a-gauche span{left:auto;right:12px}
+.trace__curseur i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #a98bff;animation:onde .6s var(--glisse) both}
+@keyframes onde{from{transform:scale(.2)}to{transform:scale(1.5);opacity:0}}
+@media(max-width:760px){.trace__curseur img{width:46px;height:46px;left:-9px;top:-8px}.trace__curseur span{left:18px;top:22px;height:25px;line-height:25px;font-size:13px;padding:0 10px}}
 
 /* ---------- Les figurines ---------- */
 .figurines{--fond:var(--fond-figurine);position:relative;height:100vh;height:100svh;min-height:700px;background:var(--fond);transition:background-color .6s .12s;overflow:visible}
@@ -142,12 +178,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .parler footer{display:flex;justify-content:space-between;margin-top:clamp(60px,9vw,130px);font-weight:600}
 .parler :focus-visible,.credits :focus-visible{outline-color:var(--encre)}
 
-/* ---------- Entré dans un site, et les crédits ---------- */
-.entree{position:fixed;z-index:50;inset:0;display:flex;flex-direction:column;background:var(--nuit)}
-.entree[hidden]{display:none}
-.entree__barre{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 var(--cote)}
-.entree__barre button{height:42px;padding:0 20px;border-radius:14px;background:#fff;color:var(--encre);font-weight:700}
-.entree iframe{flex:1;border:0;background:#fff}
+/* ---------- Les crédits ---------- */
 .credits{margin:auto;width:min(620px,calc(100% - 32px));padding:36px;border:0;border-radius:30px;background:#fff;color:var(--encre)}
 .credits::backdrop{background:rgb(23 24 27/.8)}
 .credits h2{font-size:44px}

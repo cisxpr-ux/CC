@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charles Clément, portfolio</title>
-<meta name="claude:search" content="Portfolio d'un créateur de sites à Roubaix. Un MacBook en 3D s'ouvre, on entre dans son écran, puis ses sites passent en pages inclinées. Une figurine de poupée sur son socle, une boule d'objets à tourner, des applications en 3D, un message prêt à envoyer.">
+<meta name="claude:search" content="Portfolio d'un créateur de sites à Roubaix. Un MacBook vide au centre, des objets écrits en lettres autour. On entre dans l'écran, des fiches se battent et s'ouvrent en anneau, puis un curseur trace la visite : sites à essayer, figurine, boule d'objets, applis.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Sites animés, objets en 3D et applications, faits sur mesure à Roubaix.">
 <link rel="icon" href="images/figurines/purple-tete.webp">
@@ -25,31 +25,33 @@
 </header>
 
 <main>
-<!-- Le Mac s'ouvre, on entre dans l'écran, les sites défilent : une seule scène, tenue par scripts/scene.js -->
-<section class="scene" id="debut" aria-label="Mes sites">
-  <span class="scene__repere" id="sites"></span>
-  <div class="scene__cadre">
-    <canvas class="scene__mac" aria-hidden="true"></canvas>
-    <div class="scene__titre">
-      <h1>Des sites qui donnent <span class="mot"><img src="images/objets/burger-scandal.webp" alt="" width="560" height="560" draggable="false"><b>faim</b></span></h1>
-      <p>Sites animés, objets en 3D et applis.</p>
+<!-- Le Mac vide, les lettres autour ; on entre, les fiches se battent, l'anneau s'ouvre : scripts/ouverture.js -->
+<section class="ouverture" id="debut" aria-label="Ouverture">
+  <div class="ouverture__cadre">
+    <canvas class="ouverture__scene" aria-hidden="true"></canvas>
+    <canvas class="ouverture__lettres" aria-hidden="true"></canvas>
+    <p class="ouverture__signe" aria-hidden="true">CC</p>
+    <div class="ouverture__dit">
+      <h1 data-monte>Charles Clément</h1>
+      <div class="ouverture__appels" data-monte><a class="appel" href="#parler">Parler de ton site</a><a class="appel appel--nu" href="#sites">Voir mes sites</a></div>
     </div>
-    <div class="fenetres"></div>
-    <div class="textes"></div>
   </div>
 </section>
 
+<!-- Les sites, sur le côté ; on entre dedans pour les défiler : scripts/sites.js -->
+<section class="sites" id="sites" aria-label="Mes sites"></section>
+
 <!-- Les figurines : la section se montre dès qu'il y en a une dans scripts/donnees.js -->
-<section class="figurines" id="figurines" aria-labelledby="figurine-nom" hidden>
+<section class="figurines" id="figurines" data-etape="Figurines" data-cote="droite" aria-labelledby="figurine-nom" hidden>
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z"/></svg>
   <p class="figurines__geant" aria-hidden="true"></p>
   <div class="figurines__scene"></div>
-  <div class="figurines__dit"><h2 id="figurine-nom"></h2><p></p><a class="appel" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/" target="_blank" rel="noopener" data-entrer="WoKp">Entrer chez WoKp</a></div>
+  <div class="figurines__dit"><h2 id="figurine-nom"></h2><p></p><a class="appel" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/" target="_blank" rel="noopener">Entrer chez WoKp</a></div>
   <dl class="figurines__faits"></dl>
   <div class="figurines__rang"></div>
 </section>
 
-<section class="boule" id="boule" aria-labelledby="boule-titre">
+<section class="boule" id="boule" data-etape="Objets" data-cote="gauche" aria-labelledby="boule-titre">
   <h2 id="boule-titre">Attrape ce que tu veux</h2>
   <canvas class="sphere__toile" aria-hidden="true"></canvas>
   <ul class="cache"></ul>
@@ -62,7 +64,7 @@
   </div>
 </section>
 
-<section class="applis" id="applis" aria-labelledby="applis-titre">
+<section class="applis" id="applis" data-etape="Applis" data-cote="droite" aria-labelledby="applis-titre">
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V62C190 8 372 4 566 46s352 62 540 22 254-62 334-34v86z"/></svg>
   <h2 id="applis-titre">Des applis aussi</h2>
   <div class="applis__pages">
@@ -77,12 +79,12 @@
   </div>
 </section>
 
-<section class="savoir" aria-labelledby="savoir-titre">
+<section class="savoir" data-etape="Savoir-faire" data-cote="gauche" aria-labelledby="savoir-titre">
   <h2 id="savoir-titre">Ce que je fais</h2>
   <dl></dl>
 </section>
 
-<section class="parler" id="parler" aria-labelledby="parler-titre">
+<section class="parler" id="parler" data-etape="Ton site" data-cote="gauche" aria-labelledby="parler-titre">
   <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V40c150-44 330-32 520 14s338 60 520 20S1330 6 1440 44v76z"/></svg>
   <h2 id="parler-titre">On fait le tien ?</h2>
   <form>
@@ -102,8 +104,6 @@
 </section>
 </main>
 
-<div class="entree" hidden><div class="entree__barre"><span></span><button type="button">Sortir du site</button></div><iframe title="Le site"></iframe></div>
-
 <dialog class="credits" aria-labelledby="credits-titre">
   <button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h2 id="credits-titre">Crédits</h2>
@@ -121,9 +121,13 @@
 </dialog>
 
 <script src="scripts/donnees.js"></script>
+<script src="scripts/sites.js"></script>
 <script src="scripts/boule.js"></script>
 <script src="scripts/figurines.js"></script>
 <script src="scripts/page.js"></script>
-<script type="module" src="scripts/scene.js"></script>
+<script src="scripts/trace.js"></script>
+<script src="scripts/glyphes.js"></script>
+<script src="scripts/lettres.js"></script>
+<script type="module" src="scripts/ouverture.js"></script>
 </body>
 </html>

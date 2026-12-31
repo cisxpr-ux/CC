@@ -12,12 +12,6 @@ const FIGURINES = [
     eclats: [['bouton-rose', 30, 13, 11, 1.4], ['bobine', 68, 12, 12, 1.2], ['brique', 28, 44, 10, 1.1], ['bouton-turquoise', 71, 60, 8, 1.6], ['tissu', 64, 34, 9, .8], ['chaine', 35, 36, 8, .7], ['bobine', 3, 36, 24, 3], ['bouton-rose', 97, 30, 21, 2.7]] },
 ];
 
-const MOTS = [
-  { mot: 'faim', image: 'burger-scandal', couleur: '#ff5fa8' },
-  { mot: 'soif', image: 'orangina', couleur: '#ffb52e' },
-  { mot: 'envie', image: 'nintendo-switch', couleur: '#4fd0ee' },
-];
-
 const objet = (image, nom, phrase, famille) => ({ nom, phrase, famille, image: `images/objets/${image}.webp` });
 const OBJETS = [
   objet('burger-scandal', 'Scandal', 'Hashtag Bangers', 'manger'), objet('pizza-orientale', 'Orientale', 'Gusto Pizz’', 'manger'), objet('coca-cola', 'Coca-Cola', 'Une canette en 3D', 'boire'),
@@ -37,7 +31,7 @@ const SAVOIR = [
   ['pizza-orientale', 'Sites animés', 'Tout bouge, tout est fluide.'],
   ['orangina', 'Vraie 3D', 'Ton produit, à tourner.'],
   ['kebab', 'Commande en ligne', 'Sur place ou à emporter.'],
-  ['playstation-5', 'Boutiques', 'WordPress et WooCommerce.'],
+  ['wh-1000xm4', 'Boutiques', 'WordPress et WooCommerce.'],
   ['nintendo-switch', 'Applications', 'Sur le web ou sur Mac.'],
 ];
 const ENVIES = ['Un site animé', 'De la 3D', 'Une commande en ligne', 'Une boutique', 'Une application'];
