@@ -1,6 +1,6 @@
-# Charles-Clement
+# CC
 
-Le portfolio de Charles Clément. Première version, petite exprès : « tac, je lui montre ça » (31/12/2026, 1 h 32). @SU, pas encore validée.
+Le portfolio de Charles Clément. En ligne : https://cisxpr-ux.github.io/CC/. @SU, pas encore validé.
 
 ```
 index.html · style.css        la page
@@ -15,7 +15,7 @@ films/ · images/ · polices/   films des sites et du Coran de Dinislam ; images
 ```
 
 - **Essayer** : `python3 -m http.server` dans ce dossier, puis ouvrir l'adresse. Il faut un serveur (modules, films).
-- **Les sites montrés** : Hashtag Bangers, Gusto Pizz', Chez Nous, et WoKp par ses figurines (Clément, 31/12/2026, 1 h 30). Ce sont des maquettes : les Crédits le disent.
+- **Les sites montrés** : Hashtag Bangers, Gusto Pizz', Chez Nous, et WoKp par ses figurines. Ce sont des maquettes : les Crédits le disent.
 - **Entrer dans le site** ouvre le vrai site dans la page ; si le navigateur l'interdit, un nouvel onglet.
 - **Une figurine de plus** : une image par ChatGPT (Codex du Mac, fiche `figurine-purple`), d'après la vraie poupée, avec le même socle et le même cadrage ; puis une planche de six débris. Les bords se nettoient avant (un alpha net, la couleur du dedans).
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).

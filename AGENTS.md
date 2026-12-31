@@ -1,4 +1,4 @@
-# AGENTS.md — Charles-Clement
+# AGENTS.md — CC
 
 Ce dépôt : le portfolio freelance de Clément (lire `README.md`). La méthode de Clément est dans `SEA` (`AGENTS.md`, `methode/`).
 
