@@ -1,6 +1,6 @@
 // La matière de l'ouverture : celle de Cab Store (peinture, rubans) et celle de Try (ses vagues), écrites en lettres dans les quatre angles et au milieu, dans l'écran du Mac.
 // Une seule matière, trois états : au repos ; tombée dans l'écran, qui se remplit ; puis elle écrit CIS, comme OSC au démarrage (Cab Store, modules/etagere/eveil.js).
-//   const l = LETTRES(toile, satin, mac)   satin : <img> du nom ; mac() → { vitre: [quatre coins], x, y, l, h } en px
+//   const l = LETTRES(toile, satin, mac)   satin : <img> du nom ; mac() → { vitre: [quatre coins], x, y, l, h, en px ; leve : son capot, 0 fermé, 1 ouvert }
 //   l.la : la promesse tenue quand elle est prête ; l.naitre() : elle monte à l'écran, quand la feuille du chargeur cède
 //   l.peindre(entre, s)                    entre : 0, dans les angles ; 1, tout est dans l'écran. s : les secondes depuis l'entrée ; l.FIN : le menu est là
 // Planche de lettres et curseur : glyphes.js, copie de Cab Store.
@@ -8,7 +8,7 @@ function LETTRES(toile, satin, mac) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, T = { forme: 1.25, eclat: 1.25, passe: .85, defait: 2.6, part: 2.75, fin: 3.6 };
   const l = CabGlyphes(toile, `
     attribute vec2 place, uv, nom; attribute vec4 sort, qui; attribute vec3 encre, encreNom;
-    uniform vec2 taille; uniform vec4 boite; uniform vec2 coin[4]; uniform vec3 doigt; uniform float t, ne, entre, forme, eclat, satin, part, ppp, corps, grain, trait;
+    uniform vec2 taille; uniform vec4 boite; uniform vec2 coin[4]; uniform vec3 doigt; uniform float t, ne, entre, forme, eclat, satin, part, ppp, corps, grain, trait, leve;
     float doux(float k) { k = clamp(k, 0., 1.); return k * k * (3. - 2. * k); }
     vec2 vire(vec2 v, float a) { float c = cos(a), n = sin(a); return vec2(c * v.x - n * v.y, n * v.x + c * v.y); }
     void main() {
@@ -34,9 +34,9 @@ function LETTRES(toile, satin, mac) {
       float bond = step(.94, fract(hasard * 71. + floor(t * 1.4 + hasard * 9.) * .381)), maree = sin(uv.x * 9. + uv.y * 6. - t * 1.7) * .5 + .5;
       rang = min(floor(clamp(mix(sort.x * mix(.86 + .2 * houle, .72 + .36 * maree, chute), sort.w, k) + feu * .4 + pres * .2, 0., .999) * RAMPE) + bond, RAMPE - 1.);
       teinte = mix(mix(encre, encreNom, k), vec3(1.), max(feu * .85, pres * pres * .35));
-      voile = la * mix(1., qui.y, smoothstep(.8, 1., chute)) * mix(1., qui.z, doux(k * 1.6 - .4)) * mix(1., smoothstep(-.02, .1, d) + satin, k) * (1. - va * va);
+      voile = la * mix(1., smoothstep(.55, 1., leve), dedans) * mix(1., qui.y, smoothstep(.8, 1., chute)) * mix(1., qui.z, doux(k * 1.6 - .4)) * mix(1., smoothstep(-.02, .1, d) + satin, k) * (1. - va * va);
       penche = vol * 1.2 + tour * .8 + va * (hasard - .5) * 2.;
-    }`, ['taille', 'boite', 'coin', 'doigt', 't', 'ne', 'entre', 'forme', 'eclat', 'satin', 'part', 'ppp', 'corps', 'grain', 'trait'], [['place', 2], ['uv', 2], ['nom', 2], ['sort', 4], ['qui', 4], ['encre', 3], ['encreNom', 3]]);
+    }`, ['taille', 'boite', 'coin', 'doigt', 't', 'ne', 'entre', 'forme', 'eclat', 'satin', 'part', 'ppp', 'corps', 'grain', 'trait', 'leve'], [['place', 2], ['uv', 2], ['nom', 2], ['sort', 4], ['qui', 4], ['encre', 3], ['encreNom', 3]]);
   if (!l) return null;
   const { g, u } = l, doigt = CabDoigt(() => toile.getBoundingClientRect()), borner = k => Math.min(1, Math.max(0, k)), doux = k => { const b = borner(k); return b * b * (3 - 2 * b); }, part = (s, a, b) => borner((s - a) / (b - a)), tirer = k => (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296;
   let arrivee; const la = new Promise(ok => { arrivee = ok; }); let L = 0, H = 0, debut = 0, pret = false, vue = false, boucle = 0, entre = 0, s = 0, avant = 0, tour = 0;
@@ -82,7 +82,7 @@ function LETTRES(toile, satin, mac) {
   }
   function dessiner(t) {
     if (!pret) return; const age = debut ? (t - debut) / 1000 : 0, eclat = -.3 + 1.8 * part(s, T.eclat, T.eclat + T.passe), defait = doux(part(s, T.defait, T.part + .1)), ou = n => `${((eclat - n) * 100).toFixed(1)}%`;
-    doigt.suivre(); g.uniform3f(u.doigt, doigt.x, doigt.y, entre > .5 ? 0 : doigt.k); g.uniform2fv(u.coin, mac().vitre.flat());
+    doigt.suivre(); g.uniform3f(u.doigt, doigt.x, doigt.y, entre > .5 ? 0 : doigt.k); const m = mac(); g.uniform2fv(u.coin, m.vitre.flat()); g.uniform1f(u.leve, m.leve);
     for (const [n, v] of Object.entries({ t: calme ? 2.4 : age, ne: calme ? 1 : part(age, 0, 1.5), entre, forme: s / T.forme, eclat, satin: defait, part: part(s, T.part, T.fin) })) g.uniform1f(u[n], v);
     l.dessiner(); satin.style.maskImage = `linear-gradient(105deg,#000 ${ou(.1)},transparent ${ou(0)})`; satin.style.opacity = s ? 1 - defait : 0; satin.style.scale = 1 + .02 * Math.sin(Math.PI * part(s, T.eclat, T.defait));
   }
