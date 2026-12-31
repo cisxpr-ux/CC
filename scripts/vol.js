@@ -1,7 +1,8 @@
 // Le vol : avant « On fait le tien ? », le facteur s'envole à travers des nuages de lettres ; on défile, il monte de la nuit du mur jusqu'à l'orange de la bombe (Clément, 31/12/2026, 13 h 02).
 // Les phrases : ETAPES_VOL, dans donnees.js ; le facteur passe toujours du côté opposé à la phrase. Une seule toile WebGL : le ciel, les nuages derrière, lui, les nuages devant.
 {
-  const zone = document.querySelector('.vol'), toile = zone.querySelector('canvas'), mots = zone.querySelector('.vol__mots'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = v => { v = borner(v); return v * v * (3 - 2 * v); };
+  let toile = document.querySelector('.vol canvas');
+  const zone = document.querySelector('.vol'), mots = zone.querySelector('.vol__mots'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = v => { v = borner(v); return v * v * (3 - 2 * v); };
   mots.innerHTML = ETAPES_VOL.map(([t, d]) => `<div><h2>${t}</h2><p>${d}</p></div>`).join(''); const dits = [...mots.children], N = dits.length, LOIN = 64, RAMPE = '.:;i1tfLCG08&#@';
   zone.style.height = `${(N + .75) * 100}svh`;
   let g = null, P = {}, tampon = {}, combien = 0, L = 0, H = 0, ppp = 1, but = 0, vu = 0, elan = 0, visible = false, demande = 0, avant = 0, pret = false;
@@ -65,5 +66,6 @@
     demande = requestAnimationFrame(battre);
   }
   const suivre = () => { if (!demande && visible && pret) { avant = 0; demande = requestAnimationFrame(battre); } };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) return; if (!g) monter(); mesurer(); suivre(); }, { rootMargin: '60% 0px' }).observe(zone); new ResizeObserver(mesurer).observe(toile);
+  addEventListener('console', () => { if (!g) return; toile = CARTE.rendre(toile); g = null; pret = false; L = 0; });   // la console a besoin de la carte graphique ; il se rallume en revenant
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) return; if (!g) monter(); mesurer(); suivre(); }, { rootMargin: '60% 0px' }).observe(zone); new ResizeObserver(mesurer).observe(zone.querySelector('.vol__scene'));
 }

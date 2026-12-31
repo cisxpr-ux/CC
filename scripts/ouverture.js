@@ -9,7 +9,7 @@ const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (v, a, b
 const souris = { x: 0, y: 0, vx: 0, vy: 0 }; addEventListener('pointermove', e => { souris.vx = e.clientX / innerWidth - .5; souris.vy = e.clientY / innerHeight - .5; }, { passive: true });
 const L0 = innerWidth, H0 = innerHeight, lieu = { leve: 0, x: L0 / 2, y: H0 / 2, l: Math.min(L0 * .5, 700), h: H0 * .62, vitre: [[L0 * .3, H0 * .2], [L0 * .7, H0 * .2], [L0 * .7, H0 * .62], [L0 * .3, H0 * .62]] };
 const apporter = src => new Promise((ok, non) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = non; document.head.append(s); });
-const bureau = BUREAU($('.bureau'), () => { but = 1; ensuite = null; page.classList.add('en-console'); verrouiller(false); try { sessionStorage.setItem('cis-mac', 'vu'); } catch { /* stockage fermé */ } suivre(); });
+const bureau = BUREAU($('.bureau'), () => { but = 1; ensuite = null; page.classList.add('en-console'); dispatchEvent(new Event('console')); verrouiller(false); try { sessionStorage.setItem('cis-mac', 'vu'); } catch { /* stockage fermé */ } suivre(); });
 let lettres = null, menu = null, mac = null, eveiller = null;
 
 async function monter() {
@@ -64,10 +64,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && but) { e.preventDef
 const suivre = () => { demande ||= requestAnimationFrame(boucle); };
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) suivre(); else if (haut() > .5) { page.classList.remove('avant-entree'); dispatchEvent(new Event('entree')); } }).observe(section);
 menu = CONSOLE(poste, sortir); poste.inert = true; monter().catch(e => console.warn('Ouverture', e)).then(() => { lettres = LETTRES($('.ouverture__lettres'), $('.ouverture__satin'), () => lieu, bureau); suivre(); return lettres?.la; }).finally(CHARGEUR.pret);
-// L'ordre (Clément, 31/12/2026, 16 h 12) : la faille est ouverte, puis le Mac arrive et se lève, puis les lettres poussent dans les quatre angles. Rien d'autre à l'écran
+// L'ordre (Clément, 31/12/2026, 16 h 12) : la faille est ouverte, puis le Mac arrive et se lève, puis le play se pose, puis les lettres poussent dans les quatre angles. Rien d'autre à l'écran
 CHARGEUR.ouvert.then(async () => {
   toile.style.opacity = 1; if (!calme) await toile.animate([{ opacity: 0, translate: '0 9%', scale: .9 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
-  eveiller?.(); while (mac && !calme && lieu.leve < .94) await new Promise(requestAnimationFrame); lettres?.naitre();
+  eveiller?.(); while (mac && !calme && lieu.leve < .995) await new Promise(requestAnimationFrame); await bureau.arriver(); lettres?.naitre();
 });
 // On entre dans le Mac avant d'aller plus bas : la page ne défile pas, et rien de la suite ne se touche, tant que le play n'a pas servi une fois dans cet onglet
 const suiteDeLaPage = [...document.querySelectorAll('main > :not(.ouverture)')], verrouiller = oui => { page.classList.toggle('devant-mac', oui); for (const e of suiteDeLaPage) e.inert = oui; };

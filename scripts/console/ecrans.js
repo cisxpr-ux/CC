@@ -1,5 +1,5 @@
 // Les écrans de la console : une petite chose à toucher par thème, vivante, dans le shell de la page (.fenetre et .echelle, style.css), penché, à la couleur du thème. Jamais une maquette de client.
-//   const e = ECRANS(ligne, gagner, teinter)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on ne le voit pas ; e.preparer?.() : charger d'avance ce qui est lourd ; gagner() : le visiteur y a touché, son thème s'allume ; teinter({ couleur, vif }) : l'écran change les rubans et le cadre
+//   const e = ECRANS(ligne, gagner, teinter)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on ne le voit pas ; e.rendre() : libérer la carte graphique, s'il est lourd ; gagner() : le visiteur y a touché, son thème s'allume ; teinter({ couleur, vif }) : l'écran change les rubans et le cadre
 // Une mesure, l'em, suit la largeur du shell : couché à l'ordinateur, debout au téléphone.
 const ECRANS = (() => {
   const sticker = n => `images/stickers/${n}.webp`, image = s => `<img src="${s}" alt="" draggable="false">`, objet = n => image(`images/objets/${n}.webp`), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,9 +49,12 @@ const ECRANS = (() => {
   };
 
   const DEMOS = { police, couleur: PIECES.matiere, ressort, burger: PIECES.burger, boissons: PIECES.boissons, jeu: JEU_CONSOLE, panier: PANIER, paiement: CAISSE, carnet: ARCHITECTURE, maison: (e, gagner) => RESPONSIVE(e, gagner, choix, prendre), parole: (e, gagner) => CERVEAU(e, gagner, choix, prendre), magie };
+  // Ceux qui prennent la carte graphique : montés quand on les regarde, démontés quand on les quitte (console.js en garde quelques-uns)
+  const LOURDS = new Set(['couleur', 'boissons', 'jeu', 'panier', 'paiement', 'carnet', 'maison']);
   const monter = (ligne, gagner, teinter) => {
     const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i>${SIGNE}</div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;
-    const vie = DEMOS[ligne.id](boite.querySelector('.osc__data'), gagner, teinter); boite.querySelectorAll('.dmo__menu').forEach(m => nager.observe(m)); return { boite, montrer: vie.montrer, cacher: vie.cacher, preparer: vie.preparer };
+    const lourd = LOURDS.has(ligne.id); let vie = null; const place = () => boite.querySelector('.osc__data'), batir = () => { if (vie) return; vie = DEMOS[ligne.id](place(), gagner, teinter); boite.querySelectorAll('.dmo__menu').forEach(m => nager.observe(m)); }; if (!lourd) batir();
+    return { boite, lourd, montrer() { batir(); vie.montrer(); }, cacher() { vie?.cacher(); }, rendre() { if (!vie || !lourd) return; vie.cacher(); vie = null; const p = place(); p.querySelectorAll('canvas').forEach(CARTE.eteindre); p.querySelectorAll('iframe').forEach(f => f.remove()); p.replaceWith(p.cloneNode()); } };
   };
   return Object.assign(monter, { choix, prendre, nager });   // son menu à goutte sert aussi aux lignes de la console, au téléphone
 })();

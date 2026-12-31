@@ -2,6 +2,7 @@
 // (Clément, 31/12/2026, 4 h 17). Au clic, la matière vient le remplir, lui et les yeux (lettres.js) : les places de ses lettres viennent d'ici.
 //   const b = BUREAU(boite, lancer)    boite : .bureau ; lancer : appelé au clic
 //   b.places(l, pas) → [[x, y]…]       l : la largeur de l'écran en px ; x, y de 0 à 1 dans l'écran ; b.coeur : le milieu du play, d'où il gonfle
+//   b.arriver()    le play se pose, une fois le capot levé ; tenue quand il est là
 //   b.vivre(dt, vitre, { leve, plein })   à chaque image ; vitre : les quatre coins à l'écran ; leve : le capot, de 0 à 1 ; plein : la matière est arrivée, de 0 à 1
 function BUREAU(boite, lancer) {
   const L = 1000, H = L / 1.54, play = boite.querySelector('.bureau__play'), dessin = play.firstElementChild, echo = play.querySelector('.echo'), toile = boite.querySelector('.bureau__yeux'), g = toile.getContext('2d');
@@ -16,7 +17,8 @@ function BUREAU(boite, lancer) {
   const viser = v => { dessus = v; if (v && !tete.but) posee = 0; }; play.addEventListener('pointerenter', () => viser(true)); play.addEventListener('pointerleave', () => viser(document.activeElement === play && play.matches(':focus-visible'))); play.addEventListener('focus', () => { if (play.matches(':focus-visible')) viser(true); }); play.addEventListener('blur', () => viser(false));
   play.addEventListener('click', () => { battre(); lancer(); });
   const battre = () => { if (!calme) echo.animate([{ opacity: .5, scale: '1' }, { opacity: 0, scale: '2.1' }], { duration: 900, easing: 'ease-out' }); };
-  const arriver = () => { if (calme) return; dessin.animate([{ translate: '0 90px', scale: '.2', rotate: '-200deg', opacity: 0, easing: 'cubic-bezier(.2,.8,.3,1)' }, { translate: '0 -16px', scale: '1.12', rotate: '10deg', opacity: 1, offset: .55, easing: 'ease-in' }, { translate: '0 3px', scale: '1.16 .84', rotate: '0deg', offset: .75, easing: 'ease-out' }, { translate: '0 0', scale: '.96 1.05', offset: .88 }, { translate: '0 0', scale: '1', opacity: 1 }], { duration: 900 }); setTimeout(battre, 760); };
+  // Il attend l'écran grand ouvert et immobile, grandit sur place, d'un trait, puis son écho part (Clément, 31/12/2026, 17 h 01 : « il n'arrive pas bien »)
+  let pose = false; const arriver = async () => { pose = true; if (calme) return; await dessin.animate([{ scale: '0', opacity: 0, easing: 'cubic-bezier(.2,.9,.25,1)' }, { scale: '1.07', opacity: 1, offset: .68, easing: 'ease-in-out' }, { scale: '1', opacity: 1 }], { duration: 620, fill: 'backwards' }).finished; battre(); };
 
   function peindre() {
     g.clearRect(0, 0, L, H); const k = tete.x, e = ILOT.e + (1 - ILOT.e) * k, y0 = ILOT.y + (OEIL.y - ILOT.y) * k, ferme = clin < 0 ? 0 : Math.sin(Math.PI * borner(clin / .42)) ** .6;
@@ -33,8 +35,8 @@ function BUREAU(boite, lancer) {
   const gonfle = plein => .06 + (gros > 1 ? .16 : .36) * plein * plein * (3 - 2 * plein);   // la tête grossit à mesure qu'elle se remplit
   toile.style.transformOrigin = `${P[0]}px ${P[1]}px`;
   function vivre(dt, vitre, { leve, plein }) {
-    const la = borner((leve - .72) / .28), voit = la > 0 && plein < 1; boite.style.visibility = voit ? 'visible' : 'hidden'; play.disabled = plein > .02; if (!voit) { if (!la) vie = 0; return; }
-    boite.style.transform = plan(vitre, L, H); boite.style.opacity = la; age += dt; if (!vie && la > .6) { vie = .001; arriver(); } if (vie) vie += dt;
+    const la = borner((leve - .72) / .28), voit = la > 0 && plein < 1; boite.style.visibility = voit ? 'visible' : 'hidden'; play.disabled = plein > .02; if (!voit) return;
+    boite.style.transform = plan(vitre, L, H); boite.style.opacity = la; age += dt; play.style.visibility = pose ? '' : 'hidden'; if (pose) vie += dt;
     /* Le curseur dessus, au doigt une fois le play posé, ou dès que la matière arrive : ils descendent */
     tete.but = dessus || plein > 0 || (tactile && vie > 1.5) ? 1 : 0; const avant = tete.x; if (calme) tete.x = tete.but; else for (let i = 0; i < 4; i++) { tete.v += ((tete.but - tete.x) * 150 - tete.v * 15) * dt / 4; tete.x += tete.v * dt / 4; }
     if (tete.but && tete.x > .97) { posee += dt; if (!calme && !plein && clin < 0 && (posee > .28 && !vu || posee > 3.4)) { vu = true; posee = .3; cligner(); } } else if (!tete.but) { vu = false; posee = 0; }
@@ -47,5 +49,5 @@ function BUREAU(boite, lancer) {
     const t = Object.assign(document.createElement('canvas'), { width: L, height: H }), p = t.getContext('2d', { willReadFrequently: true }), k = L / l, liste = []; p.translate(...P); p.scale(COTE / 100, COTE / 100); p.fill(new Path2D(echo.getAttribute('d'))); p.resetTransform(); for (const c of [-1, 1]) { p.beginPath(); p.roundRect(P[0] + c * OEIL.x - OEIL.l / 2, OEIL.y - OEIL.h / 2, OEIL.l, OEIL.h, OEIL.l / 2); p.fill(); }
     const d = p.getImageData(0, 0, L, H).data; for (let y = cl * k * .7; y < H; y += cl * k * 1.4) for (let x = cl * k / 2; x < L; x += cl * k) if (d[((y | 0) * L + (x | 0)) * 4 + 3] > 120) liste.push([x / L, y / H]); return liste;
   }
-  return { vivre, places, plan, gonfle, coeur: [P[0] / L, P[1] / H] };
+  return { vivre, arriver, places, plan, gonfle, coeur: [P[0] / L, P[1] / H] };
 }

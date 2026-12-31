@@ -5,7 +5,7 @@
 function CONSOLE(poste, sortir) {
   const $ = q => poste.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, vagues = CabVagues(), bruits = CabBruits(), pile = $('.osc__croisees'), vue = $('.osc__vue'), dit = $('output');
   if (vagues) poste.prepend(vagues.toile); const croix = CabCroix(pile); croix.calme = calme; let la = false, montre = '', ecran = null;
-  // Tous montés d'avance, et pour toujours : celui qu'on regarde porte « est-la ». Aucun ne s'enlève de la page : une page dans un écran repartirait de zéro, et un départ inachevé le rendrait invisible
+  // Tous posés d'avance, et pour toujours : celui qu'on regarde porte « est-la ». Aucun ne s'enlève de la page : une page dans un écran repartirait de zéro, et un départ inachevé le rendrait invisible
   const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id), t => teinter(l, t))]))), allumes = new Set(), calmer = b => b.getAnimations().forEach(a => a.cancel()), compte = $('.osc__compte'), phrase = $('.osc__phrase'); for (const e of ecrans.values()) { e.boite.inert = true; vue.append(e.boite); }
   const casesDe = () => pile.firstElementChild.querySelectorAll('.osc__travers .osc__case'), eclairer = () => casesDe().forEach((b, i) => { b.classList.toggle('est-allumee', allumes.has(MENU[i].id)); b.classList.toggle('est-ici', MENU[i].id === osc.cat.id); });
   function allumer(id) {
@@ -27,7 +27,7 @@ function CONSOLE(poste, sortir) {
   const osc = CabOsc(MENU.map(c => ({ ...c, lignes: c.lignes.map(l => ({ ...l, lien: l.id })) })), { partir: donner, changer: ({ dx, dy }) => { if (la) suivre(dx, dy); } });
   const heure = () => { const t = new Date(); return t.getHours() + t.getMinutes() / 60; }, dater = () => { $('time').textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }; dater(); setInterval(dater, 20000);
   // Ce qu'il dit au client, en grand, dans la police du thème : deux lignes, réglées sur la place libre à gauche de l'écran
-  let dite = '';
+  let dite = ''; const vivants = [], TENIR = matchMedia('(any-pointer:fine)').matches ? 3 : 1;
   // « Je dessine tout » : comme le nom de l'enseigne, un ourlet blanc, un trait noir, et une lettre, une couleur de la palette choisie dans « Les couleurs ». En SVG : ses angles restent ronds
   const MELE = [5, 2, 3, 0, 4, 1], enseigne = t => `<svg class="enseigne" role="img" aria-label="${t}">${['ourlet', 'trait', 'encre'].map(n => `<text class="${n}">${[...t].map((l, i) => `<tspan style="--i:${i}">${l}</tspan>`).join('')}</text>`).join('')}</svg>`;
   const peindre = () => phrase.querySelectorAll('.encre tspan').forEach((u, i) => { const c = PIECES.accord.couleurs(); u.style.fill = c[MELE[i % c.length]]; }); PIECES.accord.suivre(peindre);
@@ -45,6 +45,8 @@ function CONSOLE(poste, sortir) {
     if (ligne.id === montre) return; montre = ligne.id; poste.style.setProperty('--accent', ligne.vif);
     // Le shell ne bouge jamais, penché à la même place (Clément, 31/12/2026, 5 h 30) : seul son contenu change, le nouveau recouvre l'ancien d'un bord à l'autre. Une opacité ou un déplacement sur la boîte aplatirait sa 3D : il se redresserait
     const vieux = [...ecrans.values()].filter(e => e.boite.classList.contains('est-la')); ecran = ecrans.get(ligne.id); const neuf = ecran, corps = neuf.boite.querySelector('.fenetre__corps'), retirer = () => { for (const e of vieux) if (e !== neuf && e !== ecran) e.boite.classList.remove('est-la'); };
+    // Un téléphone tient huit scènes 3D à la fois, tout compris : là, une seule pièce lourde vit ; à l'ordinateur, les trois dernières
+    if (neuf.lourd) { const i = vivants.indexOf(neuf); if (i >= 0) vivants.splice(i, 1); vivants.push(neuf); while (vivants.length > TENIR) vivants.shift().rendre(); } else if (TENIR === 1) while (vivants.length) vivants.shift().rendre();
     for (const e of vieux) { calmer(e.boite); calmer(e.boite.querySelector('.fenetre__corps')); if (e !== neuf) { e.boite.inert = true; e.boite.style.zIndex = 0; e.cacher(); } } calmer(corps); neuf.boite.classList.add('est-la'); neuf.boite.inert = false; neuf.boite.style.zIndex = 1; neuf.montrer();
     if (calme || !vieux.length) { retirer(); return; } const bord = dy ? (dy > 0 ? '100% 0 0 0' : '0 0 100% 0') : dx < 0 ? '0 100% 0 0' : '0 0 0 100%';
     corps.animate([{ clipPath: `inset(${bord} round 19px)` }, { clipPath: 'inset(0 0 0 0 round 19px)' }], { duration: 460, easing: 'cubic-bezier(.3,.9,.3,1)' }).finished.then(retirer, () => {});
@@ -65,8 +67,8 @@ function CONSOLE(poste, sortir) {
   vagues?.teindre(MENU[0].lignes[0].couleur, true);
   for (const c of MENU) for (const s of [c.photo, ...c.lignes.map(l => l.photo)]) new Image().src = s;   // tout est là d'avance : rien ne se fait attendre
   return {
-    ouvrir() { if (la) return; la = true; poste.inert = false; if (osc.etat === 'eveil') osc.eveiller(); croix.montrer(0); suivre(1, 0); poste.focus({ preventScroll: true }); for (const e of ecrans.values()) e.preparer?.(); },
-    fermer() { if (!la) return; la = false; poste.inert = true; croix.montrer(-1); for (const e of ecrans.values()) { calmer(e.boite); e.boite.classList.remove('est-la'); e.boite.inert = true; e.cacher(); } ecran = null; montre = dite = ''; },
+    ouvrir() { if (la) return; la = true; poste.inert = false; if (osc.etat === 'eveil') osc.eveiller(); croix.montrer(0); suivre(1, 0); poste.focus({ preventScroll: true }); },
+    fermer() { if (!la) return; la = false; poste.inert = true; croix.montrer(-1); for (const e of ecrans.values()) { calmer(e.boite); e.boite.classList.remove('est-la'); e.boite.inert = true; e.cacher(); e.rendre(); } vivants.length = 0; ecran = null; montre = dite = ''; },
     vivre(dt) { manette.lire(performance.now(), dt); croix.vivre(dt); vagues?.vivre(dt, calme ? 0 : 1); },
   };
 }
