@@ -279,7 +279,16 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .site__dit p{margin:16px 0 30px;white-space:nowrap}
 /* Son bouton à lui, repris de son site : même place, même hauteur, sa matière */
 /* Sa fiche : la direction artistique, les écrans, ce que Clément a fait (projets/) */
-.fiche{display:block;width:max-content;margin-top:34px;font-weight:700;text-decoration:underline wavy 2px var(--accent);text-underline-offset:7px}
+/* « Direction artistique » : un objet du site, large comme son bouton Visiter */
+.fiche{position:relative;display:grid;place-items:center;width:264px;margin-top:40px;white-space:nowrap;line-height:1}
+.fiche b{position:relative;font-weight:400}
+.fiche:active{scale:.96}
+.fiche--hashtag{height:74px;color:#1d0a22;font-family:"Knewave",Impact,sans-serif;font-size:23px}
+.fiche--hashtag::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat;mask:url(images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat}
+.fiche--hashtag b{rotate:-1.5deg}
+.fiche--gusto{height:62px;padding-top:6px;color:#8f0d17;font-family:Caprasimo,serif;font-size:21px}
+.fiche--gusto::before{content:"";position:absolute;inset:0;background:url(images/projets/gusto/carton.webp) 50% 37%/112% auto;clip-path:polygon(0 24%,5% 0,40% 0,42% 12%,58% 12%,60% 0,95% 0,100% 24%,100% 100%,0 100%)}
+.fiche--cheznous{height:119px;padding-top:26px;background:url(images/projets/cheznous/store.webp) 50%/100% 100% no-repeat;color:#d91e16;font-family:"Chez Nous",Impact,sans-serif;font-size:25px;text-transform:uppercase}
 .visite{position:relative;display:grid;align-items:center;width:264px;height:98px;text-align:left}
 .visite--hashtag{grid-template-columns:auto 62px;grid-template-rows:62px;column-gap:20px;justify-content:start;align-content:start;font:400 26px/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}
 .visite img{height:auto}
@@ -320,7 +329,8 @@ html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}
 .dedans .barre{visibility:hidden}
 /* Au téléphone : l'écran d'abord, au milieu ; dessous, tout tient sur les deux marges : le nom et ce que c'est, le bouton et la fiche. Rien de petit au centre (Clément, 31/12/2026, 6 h 17) */
 @media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:46px;align-content:center;min-height:100svh;padding-block:104px 130px}.site .site__dit,.site--gauche .site__dit{order:1}.site__scene,.site--gauche .site__scene{width:min(74%,29svh);justify-self:center}.fenetre__vue{background-image:var(--tel)}
-.site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit .visite{zoom:.8}.fiche{margin:0;padding-block:12px;font-size:17px}}
+.site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit :is(.visite,.fiche){zoom:.62}.fiche{margin:0}}
+@media(max-width:380px){.site__dit :is(.visite,.fiche){zoom:.57}}
 
 /* ---------- SEA : le curseur, son nom, sa traînée ---------- */
 main{position:relative}
@@ -691,9 +701,9 @@ main{position:relative}
 .robe__voir{grid-area:voir;justify-self:start;align-self:center;position:relative;display:block;white-space:nowrap;transition:scale .35s var(--glisse),rotate .35s var(--glisse)}
 .robe:active .robe__voir{scale:.95;rotate:-1.5deg}
 .robe__voir b{font-weight:400}
-.robe--hashtag .robe__voir{width:270px;padding-bottom:52px;font:400 25px/1.1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}.robe--hashtag .robe__voir img{position:absolute;left:0;bottom:0;width:100%;height:auto}
-.robe--gusto .robe__voir{width:290px}.robe--gusto .robe__voir img{width:100%;height:auto}.robe--gusto .robe__voir b{position:absolute;left:7%;top:0;width:60%;height:100%;display:grid;place-items:center;color:#3a1605;font:400 20px/1 Caprasimo,serif}
-.robe--cheznous .robe__voir{display:grid;place-items:center;width:262px;height:94px;background:url(images/boutons/ticket.webp) 50%/100% 100% no-repeat;rotate:-1.5deg;color:#d91e16;font:400 34px/1 "Chez Nous",Impact,sans-serif;text-transform:uppercase}
+.robe--hashtag .robe__voir{width:310px;padding-bottom:58px;font:400 20px/1.1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}.robe--hashtag .robe__voir img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.robe--gusto .robe__voir{width:350px}.robe--gusto .robe__voir img{width:100%;height:auto}.robe--gusto .robe__voir b{position:absolute;left:7%;top:0;width:60%;height:100%;display:grid;place-items:center;color:#3a1605;font:400 19.5px/1 Caprasimo,serif}
+.robe--cheznous .robe__voir{display:grid;place-items:center;width:262px;height:94px;background:url(images/boutons/ticket.webp) 50%/100% 100% no-repeat;rotate:-1.5deg;color:#d91e16;font:400 25px/1 "Chez Nous",Impact,sans-serif;text-transform:uppercase}
 .robe--cheznous .robe__voir::before{content:"";position:absolute;left:34%;top:-13px;width:32%;aspect-ratio:3.28;background:url(images/boutons/scotch.webp) 50%/100% 100% no-repeat}
 .robe--cab .robe__voir{display:flex;align-items:center;gap:14px;height:60px;padding:0 24px 0 28px;border-radius:14px;background:#17181b;color:#fff;font:600 20px/1 "Funnel Display",sans-serif}.robe--cab .robe__voir b{font-weight:600}.robe--cab .robe__voir svg{width:22px}
 /* À l'écran large, quatre mises en place */
