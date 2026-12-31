@@ -10,6 +10,19 @@
 <link rel="icon" href="images/figurines/purple-tete.webp">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<!-- Le chargeur attend le Mac et sa matière : leurs fichiers partent tous ensemble, dès maintenant -->
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="modulepreload" href="lib/three.core.js">
+<link rel="modulepreload" href="scripts/ouverture.js">
+<link rel="preload" as="script" href="scripts/ordinateur/clavier.js">
+<link rel="preload" as="script" href="scripts/ordinateur/ilot.js">
+<link rel="preload" as="script" href="scripts/ordinateur/ordinateur.js">
+<link rel="preload" as="image" href="images/apple.svg">
+<link rel="preload" as="image" href="images/lettres/gauche.webp">
+<link rel="preload" as="image" href="images/lettres/droite.webp">
+<link rel="preload" as="image" href="images/lettres/haut.webp">
+<link rel="preload" as="image" href="images/lettres/mer.webp">
+<link rel="preload" as="image" href="images/cis.webp">
 </head>
 <body>
 <!-- Le chargeur, avant tout le reste : les yeux de SEA (deux petits traits en lettres), la faille, le fond qui se consume : scripts/chargeur.js -->
