@@ -262,7 +262,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .est-dedans .fenetre__droits{opacity:0}
 .fenetre__barre .fenetre__droits{height:100%;margin:0;background:none;opacity:0}
 .est-dedans .fenetre__barre .fenetre__droits{opacity:1}
-@media(max-width:760px){.est-dedans .fenetre__barre:has(.fenetre__droits)>span{visibility:hidden}.fenetre__barre .fenetre__droits{padding:0 30px 0 52px;font-size:5.7px;letter-spacing:-.02em}}
+@media(max-width:760px){.est-dedans .fenetre__barre:has(.fenetre__droits)>span{visibility:hidden}.fenetre__barre .fenetre__droits{padding:0 27px 0 56px;font-size:5.1px;letter-spacing:-.02em}}
 
 /* ---------- Les sites, sur le côté ---------- */
 .sites{position:relative;overflow-x:clip}
