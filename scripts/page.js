@@ -1,17 +1,12 @@
-// La page : la barre, les applis, le message, les crédits. L'agence : agence.js.
+// La page : les applis, le message, les crédits. L'agence : agence.js ; la tête : tete.js.
 {
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('dragstart', e => { if (e.target.matches('img, video')) e.preventDefault(); });
 
-  /* La barre se range quand on descend, revient quand on remonte. */
-  const barre = $('.barre'); let avant = 0;
-  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - avant) > 6) { barre.classList.toggle('est-rangee', y > avant && y > 120); avant = y; } }, { passive: true });
-  addEventListener('entree', () => barre.classList.remove('est-rangee'));   // sorti du menu : la barre arrive
-
   /* Les applis : des clips dans des fenêtres ; ils jouent seulement à l'écran. */
   const cadre = (dedans, nom, classe = '') => `<div class="fenetre fenetre--fixe ${classe}"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${nom}</span></div>${dedans}</div></div>`;
-  $('.applis__pages').innerHTML = APPLIS.map(a => `<figure class="page" style="--accent:${a.accent}">${cadre(`<video src="films/${a.film}.mp4" poster="images/affiches/${a.film}.webp" width="1280" height="800" muted loop playsinline preload="metadata"></video>${a.garde ? `<div class="garde"><i class="garde__cadenas" aria-hidden="true"></i><b>${a.garde[0]}</b>${a.garde.slice(1).map(l => `<p>${l}</p>`).join('')}<a class="coeur" aria-label="Demander à voir ${a.nom}"><svg viewBox="0 0 120 108" aria-hidden="true"><path class="coeur__onde" d="M60 101C36 83 9 62 9 36 9 19 21 8 36 8c10 0 19 5 24 14C65 13 74 8 84 8c15 0 27 11 27 28 0 26-27 47-51 65z"/><path d="M60 101C36 83 9 62 9 36 9 19 21 8 36 8c10 0 19 5 24 14C65 13 74 8 84 8c15 0 27 11 27 28 0 26-27 47-51 65z"/><path class="coeur__reflet" d="M22 37c0-9 6-15 14-16"/><path class="coeur__curseur" d="M44 32l37 16.500-15.500 5.500L60 69.500z"/></svg></a></div>` : ''}`, a.nom)}<figcaption><h3>${a.nom}</h3><p>${a.dit}</p></figcaption></figure>`).join('');
+  $('.applis__pages').innerHTML = APPLIS.map(a => `<figure class="page" style="--accent:${a.accent}">${cadre(`<video src="films/${a.film}.mp4" poster="images/affiches/${a.film}.webp" width="1280" height="800" muted loop playsinline preload="metadata"></video>${a.garde ? `<div class="garde"><i class="garde__cadenas" aria-hidden="true"></i><b>${a.garde}</b><a class="coeur" aria-label="Demander à voir ${a.nom}"><svg viewBox="0 0 120 108" aria-hidden="true"><path class="coeur__onde" d="M60 101C36 83 9 62 9 36 9 19 21 8 36 8c10 0 19 5 24 14C65 13 74 8 84 8c15 0 27 11 27 28 0 26-27 47-51 65z"/><path d="M60 101C36 83 9 62 9 36 9 19 21 8 36 8c10 0 19 5 24 14C65 13 74 8 84 8c15 0 27 11 27 28 0 26-27 47-51 65z"/><path class="coeur__reflet" d="M22 37c0-9 6-15 14-16"/><path class="coeur__curseur" d="M44 32l37 16.500-15.500 5.500L60 69.500z"/></svg></a></div>` : ''}`, a.nom)}<figcaption><h3>${a.titre}</h3><p>${a.dit}</p></figcaption></figure>`).join('');
   const films = new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => { if (isIntersecting && !calme) target.play().catch(() => {}); else target.pause(); })); $$('.page video').forEach(v => films.observe(v));
 
   /* Le message s'écrit avec ce qu'on choisit. */

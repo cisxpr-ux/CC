@@ -6,13 +6,15 @@ function CONSOLE(poste, sortir) {
   const $ = q => poste.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, vagues = CabVagues(), bruits = CabBruits(), pile = $('.osc__croisees'), vue = $('.osc__vue'), dit = $('output');
   if (vagues) poste.prepend(vagues.toile); const croix = CabCroix(pile); croix.calme = calme; let la = false, montre = '', ecran = null;
   // Tous montés d'avance, et pour toujours : celui qu'on regarde porte « est-la ». Aucun ne s'enlève de la page : une page dans un écran repartirait de zéro, et un départ inachevé le rendrait invisible
-  const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id))]))), allumes = new Set(), calmer = b => b.getAnimations().forEach(a => a.cancel()), compte = $('.osc__compte'), phrase = $('.osc__phrase'); for (const e of ecrans.values()) { e.boite.inert = true; vue.append(e.boite); }
+  const ecrans = new Map(MENU.flatMap(c => c.lignes.map(l => [l.id, ECRANS(l, () => allumer(c.id), t => teinter(l, t))]))), allumes = new Set(), calmer = b => b.getAnimations().forEach(a => a.cancel()), compte = $('.osc__compte'), phrase = $('.osc__phrase'); for (const e of ecrans.values()) { e.boite.inert = true; vue.append(e.boite); }
   const casesDe = () => pile.firstElementChild.querySelectorAll('.osc__travers .osc__case'), eclairer = () => casesDe().forEach((b, i) => { b.classList.toggle('est-allumee', allumes.has(MENU[i].id)); b.classList.toggle('est-ici', MENU[i].id === osc.cat.id); });
   function allumer(id) {
     if (allumes.has(id)) return; allumes.add(id); eclairer(); bruits.jouer('entrer'); const n = allumes.size, tout = n === MENU.length; compte.textContent = tout ? 'On se parle' : `${n} / ${MENU.length}`; compte.classList.toggle('est-gagne', tout); compte.disabled = !tout; compte.setAttribute('aria-label', tout ? 'Tout est allumé : on se parle' : `${n} thèmes allumés sur ${MENU.length}`);
     if (!calme) for (const e of [compte, casesDe()[MENU.findIndex(c => c.id === id)]?.querySelector('img')]) e?.animate([{ scale: 1 }, { scale: 1.35, rotate: '-9deg', offset: .35 }, { scale: .94, rotate: '3deg', offset: .7 }, { scale: 1, rotate: '0deg' }], { duration: 620, easing: 'ease-out' });
   }
   compte.onclick = () => { bruits.jouer('entrer'); sortir('#parler'); }; $('.osc__exit').onclick = () => { bruits.jouer('entrer'); sortir(); };
+  // Un écran change sa couleur : le fond et le cadre le suivent, et s'en souviennent
+  function teinter(ligne, { couleur, vif }) { Object.assign(ligne, { couleur, vif }); if (osc.ligne.id === ligne.id) { vagues?.teindre(CabVagues.heure(couleur, heure())); poste.style.setProperty('--accent', vif); } }
   // La ligne choisie, encore : l'écran prend la main, et le dit d'un petit rebond
   const donner = () => { if (!ecran) return; bruits.jouer('entrer'); (ecran.boite.querySelector('.osc__data button:not([disabled])') ?? poste).focus({ preventScroll: true }); if (!calme) ecran.boite.animate([{ scale: 1 }, { scale: 1.035, offset: .4 }, { scale: 1 }], { duration: 380, easing: 'ease-out' }); };
   const osc = CabOsc(MENU.map(c => ({ ...c, lignes: c.lignes.map(l => ({ ...l, lien: l.id })) })), { partir: donner, changer: ({ dx, dy }) => { if (la) suivre(dx, dy); } });
@@ -21,7 +23,7 @@ function CONSOLE(poste, sortir) {
   let dite = '';
   const regler = () => { if (!phrase.childElementCount) return; phrase.style.fontSize = '100px'; const l = Math.max(...[...phrase.children].map(e => e.offsetWidth)), h = phrase.offsetHeight; phrase.style.fontSize = ''; const place = phrase.parentNode.querySelector('.osc__place'), k = Math.min(place.offsetWidth / l, place.offsetHeight / h); phrase.style.fontSize = `${Math.floor(k * 98)}px`; };
   function parler(cat) {
-    if (dite === cat.id) return; dite = cat.id; phrase.dataset.police = cat.id; phrase.innerHTML = cat.dit.map(l => `<span>${l.split(' ').map(m => `<b>${m}</b>`).join(' ')}</span>`).join(''); regler();
+    if (dite === cat.id) return; dite = cat.id; phrase.dataset.police = cat.id; phrase.innerHTML = `<span>${cat.dit.split(' ').map(m => `<b>${m}</b>`).join(' ')}</span>`; regler();
     if (!calme) phrase.querySelectorAll('b').forEach((b, i) => b.animate([{ opacity: 0, translate: '0 .7em', rotate: '7deg', scale: .8 }, { opacity: 1, translate: '0 -.07em', rotate: '-1.5deg', scale: 1.03, offset: .65 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 520, delay: 60 + i * 65, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
   }
   document.fonts.addEventListener('loadingdone', regler);
@@ -31,10 +33,11 @@ function CONSOLE(poste, sortir) {
     vagues?.teindre(CabVagues.heure(ligne.couleur, heure())); dit.textContent = `${cat.nom}. ${ligne.nom}. ${ligne.mot}`;
     eclairer(); parler(cat);
     if (ligne.id === montre) return; montre = ligne.id; poste.style.setProperty('--accent', ligne.vif);
-    const vieux = [...ecrans.values()].filter(e => e.boite.classList.contains('est-la')); ecran = ecrans.get(ligne.id); const neuf = ecran.boite; calmer(neuf); neuf.classList.add('est-la'); neuf.inert = false; neuf.style.zIndex = 1; ecran.montrer();
-    const x = dx * 60, y = dy * 44;
-    for (const e of vieux) { if (e === ecran) continue; const b = e.boite; b.inert = true; b.style.zIndex = 0; e.cacher(); if (calme) { b.classList.remove('est-la'); continue; } calmer(b); const depart = b.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-x}px ${-y}px` }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); depart.finished.then(() => { b.classList.remove('est-la'); depart.cancel(); }, () => {}); }
-    if (!calme) neuf.animate([{ opacity: 0, translate: `${x || 40}px ${y}px`, scale: .94 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+    // Le shell ne bouge jamais, penché à la même place (Clément, 31/12/2026, 5 h 30) : seul son contenu change, le nouveau recouvre l'ancien d'un bord à l'autre. Une opacité ou un déplacement sur la boîte aplatirait sa 3D : il se redresserait
+    const vieux = [...ecrans.values()].filter(e => e.boite.classList.contains('est-la')); ecran = ecrans.get(ligne.id); const neuf = ecran, corps = neuf.boite.querySelector('.fenetre__corps'), retirer = () => { for (const e of vieux) if (e !== neuf && e !== ecran) e.boite.classList.remove('est-la'); };
+    for (const e of vieux) { calmer(e.boite); calmer(e.boite.querySelector('.fenetre__corps')); if (e !== neuf) { e.boite.inert = true; e.boite.style.zIndex = 0; e.cacher(); } } calmer(corps); neuf.boite.classList.add('est-la'); neuf.boite.inert = false; neuf.boite.style.zIndex = 1; neuf.montrer();
+    if (calme || !vieux.length) { retirer(); return; } const bord = dy ? (dy > 0 ? '100% 0 0 0' : '0 0 100% 0') : dx < 0 ? '0 100% 0 0' : '0 0 0 100%';
+    corps.animate([{ clipPath: `inset(${bord} round 19px)` }, { clipPath: 'inset(0 0 0 0 round 19px)' }], { duration: 460, easing: 'cubic-bezier(.3,.9,.3,1)' }).finished.then(retirer, () => {});
   }
   function aller(dx, dy) { const bouge = osc.aller(dx, dy); bruits.jouer(!bouge ? 'butee' : dx ? 'rayon' : 'appareil'); return bouge; }
   poste.addEventListener('click', e => { if (glisse) { glisse = false; return; } const c = e.target.closest('.osc__case'); if (e.target.closest('.osc__son')) { bruits.coupe = !bruits.coupe; son(); if (!bruits.coupe) bruits.jouer('choisir'); return; } if (e.target.closest('.osc__vue, .osc__compte, .osc__exit')) return; if (!c) return; poste.focus({ preventScroll: true }); const n = +c.dataset.rang, bouge = osc.viser(c.dataset.axe === 'x' ? { cat: n } : { ligne: n }); if (bouge) bruits.jouer(c.dataset.axe === 'x' ? 'rayon' : 'appareil'); else if (c.dataset.axe === 'y') osc.entrer(); });
