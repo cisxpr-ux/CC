@@ -1,10 +1,10 @@
 /* « Ce que j'ai fait » (fait.js) : la boule d'objets (boule.js) */
 .z--fait{padding-bottom:clamp(150px,16vw,250px);text-align:center;overflow-x:clip}
 .z--fait h2{width:max-content;margin-inline:auto;line-height:1.15}
-.objets{height:min(82svh,760px);max-width:1180px;margin:clamp(20px,3vw,44px) auto;transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s}
-.objets.est-la{opacity:1}.objets.tient{cursor:grabbing}
-.objets button{position:absolute;left:50%;top:50%;will-change:transform;cursor:inherit}
-.objets img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ronde{height:min(82svh,760px);max-width:1180px;margin:clamp(20px,3vw,44px) auto;transform-style:preserve-3d;touch-action:pan-y;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s}
+.ronde.est-la{opacity:1}.ronde.tient{cursor:grabbing}
+.ronde button{position:absolute;left:50%;top:50%;will-change:transform;cursor:inherit}
+.ronde img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 
 /* ---------- La feuille d'un objet : la même pour tous, la robe change ---------- */
 .feuille{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--pli-encre)}
@@ -37,5 +37,5 @@
 .feuille__page{grid-template-columns:minmax(0,1fr);gap:24px;width:min(620px,100vw - 28px);padding-top:calc(var(--pli-haut) + 26px)}
 .feuille__dit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center}.feuille__dit img{height:76px;max-width:120px;margin:0}.feuille__dit ul{grid-column:1/-1}
 }
-@media(max-width:760px){.objets{height:min(72svh,620px);margin-inline:-8px}.feuille__page{padding-inline:20px;border-radius:28px}.feuille__dit img{height:64px;max-width:92px}.feuille__dit h3{font-size:min(28px,7.4vw)}}
-@media(prefers-reduced-motion:reduce){.feuille[open] .feuille__page{animation:none}.objets{transition:none}}
+@media(max-width:760px){.ronde{height:min(72svh,620px);margin-inline:-8px}.feuille__page{padding-inline:20px;border-radius:28px}.feuille__dit img{height:64px;max-width:92px}.feuille__dit h3{font-size:min(28px,7.4vw)}}
+@media(prefers-reduced-motion:reduce){.feuille[open] .feuille__page{animation:none}.ronde{transition:none}}

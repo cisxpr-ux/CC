@@ -3,7 +3,7 @@
 /* ---------- Les couleurs : la pizza debout, la planche de chêne dessous, le liquide par-dessus (liquide.js) ---------- */
 .coulee{--d:min(86vw,64svh,660px);position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;margin-inline:calc(var(--cote)*-1);overflow:clip}
 .coulee__pizza{width:var(--d);height:var(--d)}
-.coulee__planche{width:min(var(--d)*1.42,94vw);max-width:none;height:auto;margin-top:calc(var(--d)*.045);grid-row:2}
+.coulee__planche{width:min(var(--d)*1.42,94vw);max-width:none;height:auto;aspect-ratio:1500/560;margin-top:calc(var(--d)*.045);grid-row:2}
 .coulee canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .coulee ul{position:absolute;top:0;width:var(--d);height:var(--d);pointer-events:none}
 .coulee li{position:absolute;translate:-50% -50%}
