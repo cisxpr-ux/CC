@@ -44,7 +44,7 @@ poser(I, 1.25, -2.2, .2, .08, -.2, -.03);
 const X = new THREE.Group(), k = 1.2; [[-1, 1, ROUGE], [1, 1, VERT], [0, 0, IVOIRE], [-1, -1, BLEU], [1, -1, OCRE]].forEach(([x, y, t]) => { const o = cube(k * 1.2, [t, t, t, t, t, t]); o.position.set(x * k * .93, y * k * 1.06, x || y ? 0 : .5); o.rotation.set(-.08, .06, -x * y * .14); X.add(o); });
 poser(X, 4.75, -.2, 0, .06, -.1, 0, 1.06);
 /* L'apostrophe : un petit cube qui tombe */
-poser(cube(.98, [ROSE, VERT, OCRE, BLEU, VERT, ROUGE]), 7.86, 2.42, .8, .5, -.62, -.3);
-poser(Z, 8.08, -2.5, 0, -.05, -.18, -.05, .97);
+poser(cube(.9, [ROSE, VERT, OCRE, BLEU, VERT, ROUGE]), 7.72, 3.02, .8, .5, -.62, -.3);
+poser(Z, 8.42, -2.58, 0, -.05, -.18, -.05, .97);
 r.render(s, oeil); document.title = 'fait';
 </script>
