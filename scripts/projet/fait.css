@@ -32,9 +32,10 @@
 [data-projet=cheznous]{--pli-fond:#0d0a09;--pli-encre:#fff6ea;--pli-titre:#ffc629;--pli-bord:url(../../images/bordures/creme.webp);--pli-arete:.25;--pli-h:84px;--pli-haut:106px;--pli-croix:72px;--pli-coins:12px}
 /* Cab Store : le papier, leur peinture en haut */
 [data-projet=cab]{--pli-fond:#fff;--pli-encre:#17181b;--pli-titre:#17181b;--pli-bord:url(../../images/projets/cab/bord.webp);--pli-arete:0;--pli-h:96px;--pli-haut:112px;--pli-croix:80px;--pli-coins:16px;--pli-police:"Funnel Display"}
-@media(max-width:760px){
-.objets{height:min(72svh,620px);margin-inline:-8px}
-.feuille__page{grid-template-columns:minmax(0,1fr);gap:20px;width:calc(100vw - 28px);padding-inline:20px;border-radius:28px}
-.feuille__dit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center}.feuille__dit img{height:64px;max-width:92px;margin:0}.feuille__dit h3{font-size:min(28px,7.4vw)}.feuille__dit ul{grid-column:1/-1}
+/* La tablette debout et le téléphone : l'image, puis les mots dessous */
+@media(max-width:999px){
+.feuille__page{grid-template-columns:minmax(0,1fr);gap:24px;width:min(620px,100vw - 28px);padding-top:calc(var(--pli-haut) + 26px)}
+.feuille__dit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center}.feuille__dit img{height:76px;max-width:120px;margin:0}.feuille__dit ul{grid-column:1/-1}
 }
+@media(max-width:760px){.objets{height:min(72svh,620px);margin-inline:-8px}.feuille__page{padding-inline:20px;border-radius:28px}.feuille__dit img{height:64px;max-width:92px}.feuille__dit h3{font-size:min(28px,7.4vw)}}
 @media(prefers-reduced-motion:reduce){.feuille[open] .feuille__page{animation:none}.objets{transition:none}}

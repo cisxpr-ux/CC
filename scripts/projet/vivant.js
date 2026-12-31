@@ -25,11 +25,11 @@ export function vivant(zone, { large: largeur, cache }) {
     const w = cadre.contentWindow, s = section(); if (!s) return false; const b = s.getBoundingClientRect(), h = w.innerHeight, { ou, plus = 0 } = cible.endroit;
     w.scrollTo({ top: !ou ? 0 : w.scrollY + b.top + (plus * h || Math.min(0, (b.height - h) / 2)), behavior: 'instant' }); return b.height > 80;
   }
-  // Prêt : la page est lue, plus rien (loader, voile) ne couvre le milieu, et les images de l'écran sont là (une image qui traîne ne retient pas l'écran plus de cinq secondes)
+  // Prêt : la page est lue, plus rien (loader, voile) ne couvre le milieu, et les images de l'écran sont là (ce qui traîne ne retient pas l'écran plus de cinq secondes)
   function pret(patience) {
     const d = cadre.contentDocument, w = cadre.contentWindow; if (d.readyState !== 'complete' || !caler()) return false;
     const devant = d.elementFromPoint(w.innerWidth / 2, w.innerHeight / 2); if (!devant || !d.querySelector('main').contains(devant)) return false;
-    return patience > 38 || [...section().querySelectorAll('img')].every(i => { const b = i.getBoundingClientRect(); return i.complete || !b.width || b.bottom < 0 || b.top > w.innerHeight || b.right < 0 || b.left > w.innerWidth; });
+    return patience > 38 || !(p.vif.voile && d.querySelector(p.vif.voile)) && [...section().querySelectorAll('img')].every(i => { const b = i.getBoundingClientRect(); return i.complete || !b.width || b.bottom < 0 || b.top > w.innerHeight || b.right < 0 || b.left > w.innerWidth; });
   }
   function attendre(fois = 0, tours = 0) {
     clearTimeout(minuteur); if (!cadre) return;

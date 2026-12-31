@@ -4,8 +4,8 @@
 .fin strong{width:max-content;margin-top:6px;font-family:var(--police),Impact,sans-serif;line-height:1.2}
 .fin__mac{align-self:stretch;width:min(820px,72vw);margin-top:clamp(20px,3vw,44px);overflow:clip}.fin__mac .mac{will-change:transform}
 /* Le dernier projet : une page blanche, prête */
-.fin--tien{grid-template-rows:auto auto auto minmax(0,1fr)}
+.fin--tien{grid-template-rows:auto auto auto minmax(0,1fr);height:clamp(640px,122svh,1080px)}
 .fin nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(18px,2vw,30px)}
 .fin .voir{margin:0}
-.fin__page{display:grid;place-items:center;height:100%;background:#fff;color:#17181b;font:400 6cqw/1.2 var(--police),sans-serif}
-@media(max-width:760px){.fin{height:620px}.fin--tien{height:720px}.fin__mac{width:100%}.fin nav{flex-direction:column}}
+.fin__page{display:grid;place-items:center;height:100%;padding-bottom:6cqw;background:#fff;color:#17181b;font:400 6cqw/1.2 var(--police),sans-serif}
+@media(max-width:760px){.fin{height:620px}.fin--tien{height:760px}.fin__mac{width:100%}.fin nav{flex-direction:column}}

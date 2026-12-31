@@ -4,7 +4,7 @@
 //   palette : [code, nom, encre] ; teinte : la forme que prend la palette (trait de bombe, pizza, sauce, téléphone)
 //   lettres : [police, mot écrit en grand, où elle sert, sa taille] ; matieres : les bandes ; pieces : [genre, image, largeur…], à montrer en grand
 //   ecrans : [image, titre, ce qu'on y fait, où le vrai site s'arrête] ; tel : [image, couleur du haut, où il s'arrête] ; « où » : { ou: la section, plus, large } (scripts/projet/vivant.js), vide = son accueil
-//   vif : ce qu'on retire du site dans un appareil (son bandeau, ses cookies) ; deja : la note qu'il garde quand son mot d'accueil a été lu
+//   vif : ce qu'on retire du site dans un appareil (son bandeau, ses cookies) ; voile : son loader, on attend qu'il parte ; deja : la note qu'il garde quand son mot d'accueil a été lu
 //   arete : pour chaque bord, la part de l'image au-dessus de la ligne (la moitié si rien n'est dit), ou [cette part, sa taille]
 //   fait : les objets de la boule ; nom : le titre ; vue : une vraie image du site, ou un film ; objets : depuis images/ ; dit : trois lignes courtes, vraies, prises dans les README et METHODE de l'atelier du site
 const PROJETS = [
@@ -17,9 +17,9 @@ const PROJETS = [
     direction: 'Du rose, du gras, du bruit.', teinte: 'bombe', palette: [['#EC1C7B', 'Rose', '#fff'], ['#120A0E', 'Noir', '#fff'], ['#FFC4DC', 'Rose pâle', '#120a0e'], ['#F6B83C', 'Cheddar', '#120a0e'], ['#A3182F', 'Cherry', '#fff']],
     lettres: [['"Bowlby One"', 'On smashe', 'Les titres', 1], ['Knewave', 'Only you matter', 'Les tags', 1], ['Figtree', 'Potato bun, coleslaw', 'Le reste', 1]],
     matieres: ['m0', 'm1', 'm2'], pieces: [['img', 'des-bangers.svg', 30], ['poses', 'assis', 15, 4], ['img', 'indecis.svg', 27], ['poses', 'guette', 15, 4], ['fourchette', '', 30], ['poses', 'frites', 17, 7]],
-    ecrans: [['pc1', 'Tout y est', 'La carte tourne en boule, tu attrapes ce qui te plaît.', { ou: '#boule' }], ['pc2', 'La box', 'Elle s’ouvre, le combo est dedans.', { ou: '#combo' }], ['pc3', 'Les canettes', 'De la vraie 3D, tu les fais tourner.', { ou: '#boissons', plus: .06 }]],
+    ecrans: [['pc1', 'Tout y est', 'La carte tourne en boule, tu attrapes ce qui te plaît.', { ou: '#boule' }], ['pc2', 'La box', 'Elle s’ouvre, le combo est dedans.', { ou: '#combo' }], ['pc3', 'Les canettes', 'De la vraie 3D, tu les fais tourner.', { ou: '#boissons', plus: .06, large: 1280 }]],
     tel: [['tel0', '#2c214e', {}], ['tel1', '#ec1c7b', { ou: '#indecis' }], ['tel2', '#d6377d', { ou: '#combo' }]],
-    vif: { cache: '.maquette,.barre,.pouce', cacheTel: '.maquette' },
+    vif: { cache: '.maquette,.barre,.pouce', cacheTel: '.maquette', voile: '.ouverture' },
     fait: [
       { nom: 'La façade', vue: 'f0', objets: ['projets/hashtag/o-croque', 'projets/hashtag/o-planche', 'projets/hashtag/o-sac', 'stickers/design'], dit: ['Leur vraie devanture, en dessin animé.', 'Des cagoulés l’habitent : ils mangent, ils boivent.', 'Vise le # de leur front, ils réagissent.'] },
       { nom: 'Le burger', vue: 'films/hashtag.mp4', objets: ['projets/hashtag/o-bigbang', 'projets/hashtag/o-steak', 'projets/hashtag/o-salade', 'stickers/objet'], dit: ['Dix étages, un seul ingrédient par étage.', 'Fermé, c’est leur vraie photo.', 'Tu lances le clip, il s’ouvre.'] },
@@ -40,7 +40,7 @@ const PROJETS = [
     matieres: ['m0', 'm1', 'm3', 'm4', 'm2'], pieces: [['img', 's-accueil', 13], ['img', 's-carte', 13], ['pelle', '', 34], ['img', 's-desserts', 13], ['img', 's-venir', 11], ['img', 'carton', 17], ['img', 'tiramisu', 15], ['img', 'boule', 13]],
     ecrans: [['pc1', 'Le voyage', 'Une pizza chasse l’autre, tu choisis.', { ou: '#voyage', plus: 1.35 }], ['pc2', 'Le duo', 'Une pour toi, une pour moi.', { ou: '#duo' }], ['pc3', 'Les desserts', 'Les tiramisus tournent sur leur planche.', { ou: '#tiramisus' }]],
     tel: [['tel0', '#d91b25', {}], ['tel1', '#e9b36a', { ou: '#duo' }], ['tel2', '#ffc22e', { ou: '#venir' }]],
-    vif: { cache: '.maquette,#barre,#fromage,#main,#onglets', cacheTel: '.maquette' },
+    vif: { cache: '.maquette,#barre,#fromage,#main,#onglets', cacheTel: '.maquette', voile: '.attente' },
     fait: [
       { nom: 'La pizza', vue: 'f0', objets: ['objets/pizza-orientale', 'objets/pizza-reine', 'stickers/3d'], dit: ['Leur photo devient un disque parfait.', 'Le relief se lit dans la photo.', 'Six parts séparées, sans aucun jour.'] },
       { nom: 'Le voyage', vue: 'f1', objets: ['objets/pizza-spicy_thai', 'objets/pizza-biggy', 'projets/gusto/s-carte', 'stickers/animation'], dit: ['Une pizza chasse l’autre, tu choisis.', 'Un geste, une étape.', 'Le geste contraire rembobine.'] },
@@ -61,7 +61,7 @@ const PROJETS = [
     peintures: 6, pieces: [['img', 'viande-commander', 28], ['img', 'iznik', 15], ['img', 'kilim', 18], ['img', 'cuivre', 15], ['img', 'ebru', 18], ['img', 'mange', 13], ['img', 'viande-panier', 26], ['img', 'store', 19]],
     ecrans: [['pc1', 'La carte', 'Chaque rayon a sa place dans le pays.', { ou: '#carte' }], ['pc2', 'Les sauces', 'Treize bols, tu les fais défiler.', { ou: '#sauces', plus: .13 }], ['pc3', 'Les assiettes', 'Elles sortent du feu.', { ou: '#assiettes' }]],
     tel: [['tel0', '#323132', {}], ['tel1', '#0d0a09', { ou: '#assiettes' }], ['tel2', '#4d7f34', { ou: '#sauces' }]],
-    vif: { cache: '.maquette,.accord,.entete,.pouce', cacheTel: '.maquette,.accord', deja: 'chez-nous-bienvenue' },
+    vif: { cache: '.maquette,.accord,.entete,.pouce', cacheTel: '.maquette,.accord', voile: '.lancement', deja: 'chez-nous-bienvenue' },
     fait: [
       { nom: 'La police', vue: 'f0', objets: ['projets/cheznous/viande-commander', 'objets/tacos', 'stickers/police'], dit: ['Resserrée, puis sculptée pour eux.', 'Titres, plats et boutons sont des tracés.', '« Commander » est écrit en vraie viande.'] },
       { nom: 'La carte', vue: 'f1', objets: ['objets/kebab', 'objets/wrap', 'objets/pide', 'stickers/maison'], dit: ['La Turquie, d’après un vrai tracé.', 'Douze rayons y tournent, sans en sortir.', 'Tu en touches un, ses plats s’affichent.'] },
@@ -84,8 +84,8 @@ const PROJETS = [
     vif: { cache: '.barre,.compagnon,#cookies,#partage', cacheTel: '.compagnon,#cookies,#partage' },
     fait: [
       { nom: 'Le thème', vue: 'f0', objets: ['objets/macbook-pro-16', 'objets/ipad-air', 'stickers/design'], dit: ['Un thème WordPress, dessiné de zéro.', 'Soixante-trois modules, un dossier chacun.', 'La boutique tourne sur WooCommerce.'] },
-      { nom: 'La reprise', vue: 'f1', objets: ['objets/iphone-15', 'objets/pixel-8', 'stickers/paiement'], dit: ['Quatre questions, un prix.', 'Le téléphone tourne pendant qu’on répond.', 'Prix et stocks sont encore fictifs.'] },
-      { nom: 'Les usages', vue: 'f2', objets: ['objets/galaxy-s23', 'objets/wh-1000xm4', 'objets/apple-watch', 'stickers/magie'], dit: ['Photo, jeux, études, ou juste simple.', 'Chaque usage a son décor à toucher.', 'Les bons modèles suivent dessous.'] },
+      { nom: 'La reprise', vue: 'f1', objets: ['objets/pixel-8', 'objets/galaxy-s23', 'stickers/paiement'], dit: ['Quatre questions, un prix.', 'Le téléphone tourne pendant qu’on répond.', 'Prix et stocks sont encore fictifs.'] },
+      { nom: 'Les usages', vue: 'f2', objets: ['objets/apple-watch', 'objets/wh-1000xm4', 'objets/jbl-flip-6', 'stickers/magie'], dit: ['Photo, jeux, études, ou juste simple.', 'Chaque usage a son décor à toucher.', 'Les bons modèles suivent dessous.'] },
       { nom: 'La console', vue: 'f3', objets: ['objets/nintendo-switch', 'objets/playstation-5', 'objets/xbox-series-x', 'stickers/jeu'], dit: ['Tout le magasin dans un menu de console.', 'Au doigt, au clavier ou à la manette.', 'Chaque appareil se regarde en 3D.'] },
       { nom: 'L’atelier', vue: 'f5', objets: ['projets/cab/cable', 'objets/galaxy-watch', 'projets/cab/ouvert', 'stickers/ressort'], dit: ['Le téléphone s’ouvre, pièce par pièce.', 'Écran, batterie, vitre : tu montres la panne.', 'Deux questions, un prix.'] },
     ],

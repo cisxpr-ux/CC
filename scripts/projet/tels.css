@@ -8,6 +8,7 @@
 .tel[data-place=droite]{transform:translateX(var(--ecart)) scale(.82) rotate(5deg)}
 .tel button{position:absolute;inset:0;border-radius:16cqw}.tel[data-place=devant] button{display:none}
 .z--tels .vif{z-index:2;border-radius:0 0 calc(min(74vw,39svh,350px)*.114) calc(min(74vw,39svh,350px)*.114)}
-/* Au téléphone, les deux autres dépassent de chaque côté, jamais coupés par l'écran */
-@media(max-width:760px){.tel{--ecart:21%}}
+/* Sur la tablette debout et au téléphone, les deux autres dépassent de chaque côté, jamais coupés par l'écran */
+@media(max-width:999px){.tel{--ecart:58%}}
+@media(max-width:760px){.tel{--ecart:18%}}
 @media(prefers-reduced-motion:reduce){.tel{transition:none}}

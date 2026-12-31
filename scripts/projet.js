@@ -19,3 +19,5 @@ addEventListener('resize', regler); document.fonts.ready.then(regler); regler();
 for (const f of new Set([p.police, suite?.police ?? p.police, ...p.lettres.map(l => l[0])])) document.fonts.load(`40px ${f}`).then(regler);
 addEventListener('dragstart', e => { if (e.target.matches('img')) e.preventDefault(); });
 for (const s of SECTIONS) s.vivre?.();
+// On arrive : le clavier est à la page tout de suite, même en venant d'un site ouvert ou d'une autre fiche
+addEventListener('pageshow', () => document.querySelector('main').focus({ preventScroll: true }));
