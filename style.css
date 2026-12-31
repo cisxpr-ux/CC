@@ -460,8 +460,15 @@ main{position:relative}
 .deroule{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;padding:clamp(80px,9vw,130px) var(--cote) clamp(190px,20vw,290px);color:#fff}
 .deroule__dit{display:grid;justify-items:start;gap:clamp(24px,4svh,44px)}
 .deroule__dit h2{line-height:.92}
-.deroule__bouton{transition:transform .35s var(--glisse),scale .3s cubic-bezier(.5,0,.9,.4)}
-.est-parti .deroule__bouton,.est-sorti .deroule__bouton{scale:0;pointer-events:none}
+/* Le bouton est un talon de ticket : deux encoches, une couture, son code ; au clic, il se détache */
+.talon{position:relative;display:grid;grid-template-columns:auto 58px;align-items:center;height:92px;padding-left:30px;background:#ffc629;color:var(--encre);--n:11px;--c:calc(100% - 78px);rotate:-3deg;border-radius:14px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat}
+.talon b{padding-right:50px;font-size:clamp(25px,2.3vw,33px)}
+.talon::before{content:"";position:absolute;left:calc(var(--c) - 1.5px);top:17px;bottom:17px;width:3px;background:repeating-linear-gradient(#17181b 0 7px,#17181b00 7px 14px)}
+.talon i{width:34px;height:52px;background:repeating-linear-gradient(#17181b 0 3px,#17181b00 3px 5px,#17181b 5px 6px,#17181b00 6px 10px,#17181b 10px 14px,#17181b00 14px 17px)}
+.talon:hover{animation:talon .5s ease-in-out}
+@keyframes talon{30%{rotate:2deg}65%{rotate:-6deg}}
+.deroule__bouton{transition:rotate .35s,translate .35s cubic-bezier(.5,0,.9,.4),scale .3s .06s cubic-bezier(.5,0,.9,.4)}
+.est-parti .deroule__bouton,.est-sorti .deroule__bouton{rotate:24deg;translate:60px 30px;scale:0;pointer-events:none}
 .deroule__place{position:relative}
 .ticket{position:relative;width:min(470px,100%);margin-inline:auto;color:var(--encre)}
 .deroule:not(.est-sorti) .ticket{-webkit-mask-image:linear-gradient(#0000,#0000);mask-image:linear-gradient(#0000,#0000)}
@@ -490,7 +497,7 @@ main{position:relative}
 .metiers__dit{top:92px;translate:none}
 .metiers__liste{margin:14px 0 0}.metiers__liste b{font-size:min(11.4vw,46px)}.metiers__liste span{margin:3px 0 6px}
 .metiers__plus{margin-top:-2px;font-size:21px}
-.deroule{grid-template-columns:minmax(0,1fr)}.deroule__dit{justify-items:center;text-align:center}
+.deroule{grid-template-columns:minmax(0,1fr);padding-top:150px}.deroule__dit{justify-items:center;text-align:center}
 .metiers__ecrans{left:calc(var(--cote) + 10px);right:calc(var(--cote) + 10px);top:auto;bottom:max(54px,8svh);width:auto;translate:none}
 
 .ticket{width:min(100%,360px)}.ticket__corps,.ticket__souche{padding-inline:20px}.ticket__lettres{inset:-40px -14px;width:calc(100% + 28px);height:calc(100% + 80px)}
@@ -513,8 +520,17 @@ main{position:relative}
 .choix [aria-pressed=true]{background:var(--encre);color:#fff}
 .choix [aria-pressed=true] img{scale:1.08;rotate:-6deg}
 @media(max-width:760px){.choix{display:grid;grid-template-columns:1fr 1fr;margin-inline:-8px}.choix button{font-size:15px;padding:12px 4px}.parler input{margin-left:8px}}
-.envoyer{display:flex;flex-wrap:wrap;gap:12px}
-.parler #envoi{background:#fff}
+.envoyer{display:flex;flex-wrap:wrap;align-items:center;gap:14px 56px}
+@media(max-width:760px){.bulle{padding-right:84px}.bulle b{font-size:20px}.bulle img{width:88px;right:-12px;top:-22px}}
+/* Le message part dans une vraie bulle, avec son autocollant */
+.bulle{position:relative;display:grid;place-items:center;width:min(430px,82vw);height:128px;padding:0 70px 32px 20px;transition:scale .3s cubic-bezier(.2,1.7,.4,1)}
+.bulle svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff;stroke:var(--encre);stroke-width:5;stroke-linejoin:round}
+.bulle b,.talon b{position:relative;font:900 clamp(21px,1.9vw,27px)/1 Anybody,Impact,sans-serif;font-stretch:84%;letter-spacing:-.01em;white-space:nowrap}
+.bulle img{position:absolute;right:-22px;top:-26px;width:112px;height:auto;rotate:9deg}
+.bulle:hover img{animation:secoue .5s ease-in-out}
+.bulle:active{scale:.95}
+.copier{height:44px;font-weight:700;text-decoration:underline wavy 2px;text-underline-offset:7px}
+@keyframes secoue{25%{rotate:-6deg;scale:1.1}60%{rotate:17deg;scale:1.1}}
 .adresse{margin-top:20px;font-weight:600;user-select:all}
 .parler footer{display:flex;justify-content:space-between;margin-top:clamp(60px,9vw,130px);font-weight:600}
 .parler :focus-visible,.credits :focus-visible{outline-color:var(--encre)}
@@ -532,6 +548,7 @@ main{position:relative}
 .pce iframe{width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
 .pce iframe.est-la{opacity:1}
 .est-debout .pce iframe{height:91%}
+.est-debout :is(.pce--jeu,.pce--panier) iframe{height:100%}
 .pce--jeu{background:#efe5d2 url(jeu/grande-jeux.webp) 50%/cover}
 .pce--panier{background:#eceae4}
 .pce--boissons{background:#b8120f}
