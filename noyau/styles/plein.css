@@ -1,0 +1,8 @@
+/* Le plein écran : quatre coins ourlés comme la croix ; dehors ils s'écartent, dedans ils se retournent vers le milieu (noyau/plein.js) */
+.plein{display:none;place-items:center;width:44px;height:44px}
+.peut-plein .plein{display:grid}
+.plein svg{width:25px;overflow:visible;stroke:#101114;stroke-width:2.7;stroke-linejoin:round}
+.plein g:first-child{stroke:#fff;stroke-width:6.6}
+.plein path{transform-box:fill-box;transform-origin:50% 50%;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
+.en-plein .plein path{rotate:180deg}
+.plein:active svg{scale:.86}

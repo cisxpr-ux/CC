@@ -1,6 +1,6 @@
 // Les couleurs : cinq vrais iPhone 15, de dos, un par couleur de la palette. Ils arrivent en aluminium nu ; la peinture leur coule dessus, comme sur les murs de la boutique.
 // On en touche un : il s'avance, montre sa face, son écran se remplit de la couleur exacte, avec son nom et son code, déjà copié.
-// Le modèle : responsive/iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY 4.0, crédité dans le portfolio). Une seule géométrie pour les cinq.
+// Le modèle : modules/console/ecrans/responsive/iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY 4.0, crédité dans le portfolio). Une seule géométrie pour les cinq.
 import { THREE, studio, modele, image, ressort, avancer } from './rendu.js';
 import { rangee } from './rangee.js';
 
@@ -56,7 +56,7 @@ function pomme(dessin) {
 }
 
 export async function telephones(zone, { p, R, calme, copier }) {
-  const [corps, signe] = await Promise.all([modele(`${R}responsive/iphone-15.glb`), image(`${R}images/apple.svg`).then(pomme), document.fonts.load('500 40px "Funnel Display"'), document.fonts.load('500 40px Geist')]);
+  const [corps, signe] = await Promise.all([modele(`${R}modules/console/ecrans/responsive/iphone-15.glb`), image(`${R}images/apple.svg`).then(pomme), document.fonts.load('500 40px "Funnel Display"'), document.fonts.load('500 40px Geist')]);
   const scene = new THREE.Scene(), dit = zone.querySelector('.telephones__dit'), peintures = [], boite = new THREE.Box3().setFromObject(corps), t = boite.getSize(new THREE.Vector3());
   corps.position.sub(boite.getCenter(new THREE.Vector3()));
   corps.updateMatrixWorld(true); const dos = new THREE.Raycaster(new THREE.Vector3(0, 0, -3), new THREE.Vector3(0, 0, 1)).intersectObject(corps)[0].point.z - .001;   // le verre du dos, juste derrière la pomme

@@ -1,4 +1,4 @@
-// La direction artistique de Gusto : une pizza qui coule en couleurs, cinq matières à prendre au doigt, huit pièces servies sur une roue de parts. Appelé par scripts/projet.js, dessin dans direction.css.
+// La direction artistique de Gusto : une pizza qui coule en couleurs, cinq matières à prendre au doigt, huit pièces servies sur une roue de parts. Appelé par modules/fiche/fiche.js, dessin dans direction.css.
 //   liquide.js les gouttes et la flaque      matieres.js la pâte, la sauce, le fromage, la nappe, la farine      pieces.js la roue et ses pièces      feuille.js la seule carte graphique de la fiche
 // Les images (images/projets/gusto/da/) viennent toutes du vrai site, préparées par images.py.
 const DIRECTION = (() => {

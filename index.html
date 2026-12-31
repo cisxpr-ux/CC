@@ -2,23 +2,55 @@
 <html lang="fr" class="avant-entree en-charge">
 <head>
 <meta charset="utf-8">
-<script src="scripts/porte.js"></script>
+<script src="noyau/porte.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charles Clément, portfolio</title>
 <meta name="claude:search" content="Portfolio de Charles Clément, créateur de sites à Roubaix. Un MacBook entouré de peinture et de vagues écrites en lettres ; on entre dans l'écran, CIS s'écrit, un menu de console s'ouvre : sites, agence, 3D, applis, contact.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Sites animés, objets en 3D et applications, faits sur mesure à Roubaix.">
 <link rel="icon" href="images/figurines/purple-tete.webp">
-<link rel="stylesheet" href="appareils.css">
-<link rel="stylesheet" href="style.css">
+<!-- Le commun, puis une feuille par section, dans l'ordre de la page -->
+<link rel="stylesheet" href="noyau/styles/polices.css">
+<link rel="stylesheet" href="noyau/styles/base.css">
+<link rel="stylesheet" href="noyau/styles/boutons.css">
+<link rel="stylesheet" href="noyau/styles/bordures.css">
+<link rel="stylesheet" href="noyau/styles/plein.css">
+<link rel="stylesheet" href="noyau/styles/fenetre.css">
+<link rel="stylesheet" href="noyau/appareils/appareils.css">
+<link rel="stylesheet" href="modules/chargeur/chargeur.css">
+<link rel="stylesheet" href="modules/tete/tete.css">
+<link rel="stylesheet" href="modules/ouverture/ouverture.css">
+<link rel="stylesheet" href="modules/console/console.css">
+<link rel="stylesheet" href="modules/console/ecrans/ecrans.css">
+<link rel="stylesheet" href="modules/console/ecrans/palettes.css">
+<link rel="stylesheet" href="modules/console/ecrans/burger.css">
+<link rel="stylesheet" href="modules/console/ecrans/canettes.css">
+<link rel="stylesheet" href="modules/console/ecrans/jeu.css">
+<link rel="stylesheet" href="modules/console/ecrans/panier.css">
+<link rel="stylesheet" href="modules/console/ecrans/architecture.css">
+<link rel="stylesheet" href="modules/console/ecrans/responsive/responsive.css">
+<link rel="stylesheet" href="modules/console/ecrans/cerveau.css">
+<link rel="stylesheet" href="modules/console/ecrans/fabrique.css">
+<link rel="stylesheet" href="modules/sites/sites.css">
+<link rel="stylesheet" href="modules/wokp/wokp.css">
+<link rel="stylesheet" href="modules/boule/boule.css">
+<link rel="stylesheet" href="modules/applis/applis.css">
+<link rel="stylesheet" href="modules/vitrine/vitrine.css">
+<link rel="stylesheet" href="modules/agence/agence.css">
+<link rel="stylesheet" href="modules/agence/mur.css">
+<link rel="stylesheet" href="modules/agence/ticket.css">
+<link rel="stylesheet" href="modules/vol/vol.css">
+<link rel="stylesheet" href="modules/parler/parler.css">
+<link rel="stylesheet" href="modules/credits/credits.css">
+<link rel="stylesheet" href="modules/trace/trace.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <!-- Le chargeur attend le Mac et sa matière : leurs fichiers partent tous ensemble, dès maintenant -->
 <link rel="modulepreload" href="lib/three.module.js">
 <link rel="modulepreload" href="lib/three.core.js">
-<link rel="modulepreload" href="scripts/ouverture.js">
-<link rel="preload" as="script" href="scripts/ordinateur/clavier.js">
-<link rel="preload" as="script" href="scripts/ordinateur/ilot.js">
-<link rel="preload" as="script" href="scripts/ordinateur/ordinateur.js">
+<link rel="modulepreload" href="modules/ouverture/ouverture.js">
+<link rel="preload" as="script" href="noyau/ordinateur/clavier.js">
+<link rel="preload" as="script" href="noyau/ordinateur/ilot.js">
+<link rel="preload" as="script" href="noyau/ordinateur/ordinateur.js">
 <link rel="preload" as="image" href="images/apple.svg">
 <link rel="preload" as="image" href="images/lettres/gauche.webp">
 <link rel="preload" as="image" href="images/lettres/droite.webp">
@@ -28,13 +60,13 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goutte-menu" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
-<!-- Le chargeur, avant tout le reste : les yeux de SEA (deux petits traits en lettres), la faille, le fond qui se consume : scripts/chargeur.js -->
+<!-- Le chargeur, avant tout le reste : les yeux de SEA (deux petits traits en lettres), la faille, le fond qui se consume : modules/chargeur/chargeur.js -->
 <div class="chargeur" role="status" aria-label="Le site arrive">
   <canvas class="chargeur__fond" aria-hidden="true"></canvas>
   <div class="chargeur__yeux" aria-hidden="true"><canvas class="chargeur__oeil"></canvas><canvas class="chargeur__oeil"></canvas></div>
   <canvas class="chargeur__trait" aria-hidden="true"></canvas>
 </div>
-<script src="scripts/chargeur.js"></script>
+<script src="modules/chargeur/chargeur.js"></script>
 
 <header class="barre">
   <i class="barre__coulee" aria-hidden="true"></i>
@@ -50,7 +82,7 @@
 </header>
 
 <main>
-<!-- Le Mac, la matière en lettres aux quatre angles et dans l'écran ; on entre, elle écrit CIS, le menu s'ouvre : scripts/ouverture.js -->
+<!-- Le Mac, la matière en lettres aux quatre angles et dans l'écran ; on entre, elle écrit CIS, le menu s'ouvre : modules/ouverture/ouverture.js -->
 <section class="ouverture" id="debut" aria-label="Ouverture">
   <h1 class="cache">Charles Clément, créateur de sites à Roubaix</h1>
   <div class="ouverture__cadre">
@@ -73,10 +105,10 @@
   </div>
 </section>
 
-<!-- Les sites, sur le côté ; on entre dedans pour les défiler : scripts/sites.js -->
+<!-- Les sites, sur le côté ; on entre dedans pour les défiler : modules/sites/sites.js -->
 <section class="sites" id="sites" aria-label="Mes sites"></section>
 
-<!-- WoKp : les statues devant le shell fermé ; Purple, Riese, il se défait en lettres, le site s'ouvre et se défile, sans un mot : scripts/wokp.js -->
+<!-- WoKp : les statues devant le shell fermé ; Purple, Riese, il se défait en lettres, le site s'ouvre et se défile, sans un mot : modules/wokp/wokp.js -->
 <section class="wokp" id="wokp" data-etape="WoKp" data-cote="droite" aria-label="WoKp">
   <i class="lisiere" data-m="creme" aria-hidden="true"></i>
   <div class="wokp__cadre">
@@ -114,7 +146,7 @@
   <div class="applis__pages"></div>
 </section>
 
-<!-- Les projets finis, un par un, chacun dans sa robe : scripts/vitrine.js, contenu dans contenu/projets/ -->
+<!-- Les projets finis, un par un, chacun dans sa robe : modules/vitrine/vitrine.js, contenu dans contenu/projets/ -->
 <section class="vitrine" id="projets" data-etape="Projets" data-cote="droite" aria-labelledby="projets-titre">
   <i class="lisiere" data-m="cheddar" aria-hidden="true"></i>
   <h2 id="projets-titre">Mes projets</h2>
@@ -122,7 +154,7 @@
 
 <section class="agence" id="agence" data-etape="Agence" data-cote="gauche" aria-labelledby="agence-titre">
   <i class="lisiere" data-m="carnet" aria-hidden="true"></i>
-  <!-- Ce que Clément fait, avec ses vrais travaux dans la fenêtre : scripts/agence.js -->
+  <!-- Ce que Clément fait, avec ses vrais travaux dans la fenêtre : modules/agence/agence.js -->
   <div class="metiers">
     <div class="metiers__scene">
       <div class="metiers__dit">
@@ -133,11 +165,11 @@
       <div class="metiers__ecrans" aria-hidden="true"></div>
     </div>
   </div>
-  <!-- Le ticket, tissé en lettres : scripts/ticket.js -->
+  <!-- Le ticket, tissé en lettres : modules/agence/ticket.js -->
   <div class="deroule">
     <i class="mur__sol" aria-hidden="true"></i>
     <h2>Comment ça se passe</h2>
-    <!-- Le mur : quatre dessins à la craie, que le peintre couvre pendant que le ticket sort (scripts/mur.js) -->
+    <!-- Le mur : quatre dessins à la craie, que le peintre couvre pendant que le ticket sort (modules/agence/mur.js) -->
     <div class="mur__scene" aria-hidden="true"><svg viewBox="0 0 680 640"></svg><canvas></canvas><img class="mur__peintre" src="images/mur/peintre.webp" alt="" width="680" height="508" loading="lazy" draggable="false"><img class="mur__pots" src="images/mur/pots.webp" alt="" width="420" height="333" loading="lazy" draggable="false"><img class="mur__couronne" src="images/mur/couronne.webp" alt="" width="340" height="299" loading="lazy" draggable="false"></div>
     <div class="deroule__place">
       <div class="ticket">
@@ -153,7 +185,7 @@
   </div>
 </section>
 
-<!-- Le vol du facteur, à travers les nuages de lettres : scripts/vol.js -->
+<!-- Le vol du facteur, à travers les nuages de lettres : modules/vol/vol.js -->
 <section class="vol" aria-label="Comment on commence"><div class="vol__scene"><canvas aria-hidden="true"></canvas><div class="vol__mots"></div></div></section>
 
 <section class="parler" id="parler" data-etape="Ton site" data-cote="droite" aria-labelledby="parler-titre">
@@ -229,40 +261,44 @@
 <script src="contenu/projets/cab.js"></script>
 <script src="contenu/projets/ordre.js"></script>
 <!-- Les sections -->
-<script src="scripts/sites.js"></script>
-<script src="scripts/appareils.js"></script>
-<script src="scripts/vitrine.js"></script>
-<script src="scripts/bordures.js"></script>
-<script src="scripts/plein.js"></script>
-<script src="scripts/goutte.js"></script>
-<script src="scripts/tete.js"></script>
-<script src="scripts/boule.js"></script>
-<script src="scripts/page.js"></script>
-<script src="scripts/agence.js"></script>
-<script src="scripts/trace.js"></script>
-<script src="scripts/carte.js"></script>
-<script src="scripts/glyphes.js"></script>
-<script src="scripts/ticket.js"></script>
-<script src="scripts/mur.js"></script>
-<script src="scripts/vol.js"></script>
-<script src="scripts/parler.js"></script>
-<script src="scripts/wokp.js"></script>
-<script src="scripts/lettres.js"></script>
-<script src="scripts/bureau.js"></script>
-<script src="scripts/console/osc.js"></script>
-<script src="scripts/console/croix.js"></script>
-<script src="scripts/console/vagues.js"></script>
-<script src="scripts/console/bruits.js"></script>
-<script src="scripts/console/manette.js"></script>
-<script src="scripts/console/splash.js"></script>
-<script src="scripts/console/pieces.js"></script>
-<script src="scripts/console/jeu.js"></script>
-<script src="scripts/console/panier.js"></script>
-<script src="scripts/console/architecture.js"></script>
-<script src="scripts/console/responsive.js"></script>
-<script src="scripts/console/cerveau.js"></script>
-<script src="scripts/console/ecrans.js"></script>
-<script src="scripts/console.js"></script>
-<script type="module" src="scripts/ouverture.js"></script>
+<script src="modules/sites/sites.js"></script>
+<script src="noyau/appareils/appareils.js"></script>
+<script src="modules/vitrine/vitrine.js"></script>
+<script src="noyau/bordures.js"></script>
+<script src="noyau/plein.js"></script>
+<script src="noyau/goutte.js"></script>
+<script src="modules/tete/tete.js"></script>
+<script src="modules/boule/boule.js"></script>
+<script src="noyau/gestes.js"></script>
+<script src="modules/applis/applis.js"></script>
+<script src="modules/credits/credits.js"></script>
+<script src="modules/agence/agence.js"></script>
+<script src="modules/trace/trace.js"></script>
+<script src="noyau/carte.js"></script>
+<script src="noyau/glyphes.js"></script>
+<script src="modules/agence/ticket.js"></script>
+<script src="modules/agence/mur.js"></script>
+<script src="modules/vol/vol.js"></script>
+<script src="modules/parler/parler.js"></script>
+<script src="modules/wokp/wokp.js"></script>
+<script src="modules/ouverture/lettres.js"></script>
+<script src="modules/ouverture/bureau.js"></script>
+<script src="modules/console/osc.js"></script>
+<script src="modules/console/croix.js"></script>
+<script src="modules/console/vagues.js"></script>
+<script src="modules/console/bruits.js"></script>
+<script src="modules/console/manette.js"></script>
+<script src="modules/console/ecrans/splash.js"></script>
+<script src="modules/console/ecrans/palettes.js"></script>
+<script src="modules/console/ecrans/canettes.js"></script>
+<script src="modules/console/ecrans/burger.js"></script>
+<script src="modules/console/ecrans/jeu.js"></script>
+<script src="modules/console/ecrans/panier.js"></script>
+<script src="modules/console/ecrans/architecture.js"></script>
+<script src="modules/console/ecrans/responsive/responsive.js"></script>
+<script src="modules/console/ecrans/cerveau.js"></script>
+<script src="modules/console/ecrans/ecrans.js"></script>
+<script src="modules/console/console.js"></script>
+<script type="module" src="modules/ouverture/ouverture.js"></script>
 </body>
 </html>

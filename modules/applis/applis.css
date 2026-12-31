@@ -1,0 +1,33 @@
+/* Mes applications : leurs clips, et celui qui est gardé */
+.page .fenetre{--verre:92 74 40}
+.applis{--fond:var(--papier);position:relative;margin-top:clamp(48px,8.4vw,120px);padding:clamp(64px,9vw,130px) var(--cote) clamp(90px,11vw,170px);background:var(--fond);color:var(--encre)}
+.applis__pages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,7vw,110px);margin-top:clamp(50px,6vw,90px);padding-inline:34px}
+.page video{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.page{perspective:1500px}
+.page:nth-child(1){--s:-.8}.page:nth-child(2){--s:.8}
+@media(max-width:760px){.page:nth-child(1){--s:-.5}.page:nth-child(2){--s:.5}}
+.page figcaption{margin-top:38px}
+.page figcaption h3{display:flex;align-items:center;gap:16px;height:64px;font-size:clamp(28px,2.7vw,42px);white-space:nowrap}
+.page figcaption h3 img{width:auto;height:60px}
+.est-ecrit{font:400 1.06em/1.4 Pacifico,cursive;letter-spacing:0}
+.page figcaption p{margin-top:6px;color:var(--doux-clair)}
+@media(max-width:760px){.applis{padding-top:112px}.applis__pages{grid-template-columns:1fr;padding-inline:14px}}
+/* Un clip gardé : le flou, le cadenas de WoKp, deux mots, et un cœur qui bat */
+.garde{position:absolute;inset:42px 0 0;display:grid;align-content:center;justify-items:center;background:rgb(6 38 37/.5);backdrop-filter:blur(13px) saturate(1.25);-webkit-backdrop-filter:blur(13px) saturate(1.25);color:#fff;text-align:center}
+.garde__cadenas{width:clamp(66px,6vw,92px);aspect-ratio:156/200;margin-top:-10px;background:url(../../images/wokp/cadenas.webp) 0 0/600% 100%;transform-origin:50% 71%;animation:cadenas 5s steps(1) infinite}
+@keyframes cadenas{0%,100%{background-position:0 0;rotate:-3deg}84%{background-position:20% 0;rotate:4deg}88%{background-position:0 0;rotate:-6deg}92%{background-position:20% 0;rotate:3deg}96%{background-position:0 0;rotate:-3deg}}
+.garde b{margin-top:6px;color:#ff4d63;font:400 clamp(34px,3.4vw,54px)/1.5 Pacifico,cursive;white-space:nowrap}
+.coeur{display:block;width:clamp(76px,6.4vw,98px);margin-top:14px}
+.coeur svg{display:block;width:100%;overflow:visible;fill:#ff4d63;stroke:none;animation:coeur 1.9s ease-in-out infinite;transform-origin:50% 55%}
+.coeur .coeur__onde{fill:none;stroke:#ff8c9b;stroke-width:3;transform-origin:50% 50%;animation:coeur-onde 1.9s ease-out infinite}
+.coeur .coeur__reflet{fill:none;stroke:#ffc0c8;stroke-width:6;stroke-linecap:round}
+.coeur .coeur__curseur{fill:#fff;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.coeur:active{scale:.93}
+@keyframes coeur{0%,46%,100%{transform:none}10%{transform:scale(1.09)}20%{transform:scale(1)}30%{transform:scale(1.06)}}
+@keyframes coeur-onde{0%,8%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.42);opacity:0}}
+@media(max-width:760px){.page:has(.garde) video{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.garde__cadenas,.coeur svg,.coeur__onde{animation:none}}
+/* La tablette debout : les mots en haut, l'écran dessous, à toute la largeur */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+.garde__cadenas{width:46px;margin-top:0}.garde b{font-size:29px}.coeur{width:56px;margin-top:4px}
+}

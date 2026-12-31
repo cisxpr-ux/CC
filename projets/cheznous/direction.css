@@ -1,4 +1,4 @@
-/* La direction artistique de Chez Nous, seulement elle : les pots de sauce, les six matières, la broche dans la nuit. Le commun aux quatre fiches : projet.css. */
+/* La direction artistique de Chez Nous, seulement elle : les pots de sauce, les six matières, la broche dans la nuit. Le commun aux quatre fiches : modules/fiche/fiche.css. */
 
 /* Les couleurs : cinq pots posés en arc, comme les sauces du site ; le bol est percé, la sauce tourne dessous */
 .pots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.8vw,30px);padding-bottom:clamp(20px,3.4vw,56px)}

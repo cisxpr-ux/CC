@@ -1,0 +1,20 @@
+/* L'ouverture : le Mac, la matière en lettres et ce que montre l'écran */
+.ouverture{position:relative;box-sizing:content-box;height:100vh;height:100svh;padding-bottom:calc(clamp(620px,62vw,1180px)*.08);background:#08070d}
+.devant-mac{overflow:hidden;overscroll-behavior:none}
+.devant-mac .ouverture{touch-action:none}
+.ouverture__scene{opacity:0}   /* le Mac arrive une fois la faille ouverte */
+.en-console{overflow:hidden;overscroll-behavior:none}
+.en-console .ouverture{z-index:30}   /* rien de la page ne passe devant la console */
+.ouverture__cadre{position:relative;height:100%;overflow:clip;background:#08070d}
+.ouverture__scene,.ouverture__lettres{position:absolute;inset:0;width:100%;height:100%}
+.ouverture__lettres{z-index:1;pointer-events:none}
+.ouverture__satin{position:absolute;z-index:2;left:0;top:0;height:auto;transform-origin:0 0;max-width:none;opacity:0;pointer-events:none}
+/* L'écran du Mac : une boîte de 1 000 points de large, posée sur la vitre par modules/ouverture/bureau.js */
+.bureau{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
+.bureau__play{position:absolute;color:#fff}
+.bureau__play svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
+.bureau__play .echo{opacity:0;transform-origin:0 0}
+.bureau__play:focus-visible{outline:none}
+.bureau__yeux{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ouverture__plein{position:absolute;z-index:3;right:14px;top:14px;opacity:0;visibility:hidden;transition:opacity .4s}
+html:not(.en-charge,.en-console) .ouverture__plein{opacity:1;visibility:visible}

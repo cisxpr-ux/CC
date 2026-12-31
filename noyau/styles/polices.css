@@ -1,0 +1,10 @@
+/* Les polices du site, de ses fiches et de ses titres : dossier polices/ */
+@font-face{font-family:Anybody;src:url(../../polices/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Gabarito";src:url(../../polices/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Pacifico;src:url(../../polices/pacifico.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bowlby One";src:url(../../polices/bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Caprasimo;src:url(../../polices/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Knewave;src:url(../../polices/knewave.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ultra;src:url(../../polices/ultra.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Chez Nous";src:url(../../polices/chez-nous.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Funnel Display";src:url(../../polices/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap}

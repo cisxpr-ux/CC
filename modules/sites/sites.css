@@ -1,0 +1,69 @@
+/* Les sites, chacun sur son côté, dans sa fenêtre ; ouverte, elle prend tout l'écran */
+.site .fenetre{--barre:30px}
+.site .fenetre__barre i{width:9px;height:9px}
+.site .fenetre__barre{position:relative}
+.sites{position:relative;overflow-x:clip}
+.site{position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;min-height:max(100svh,680px);padding:clamp(92px,12vh,150px) var(--cote) clamp(140px,19vh,210px);background:var(--fond)}
+/* Le fond de chacun vient de chez lui : ses tags, sa nappe, ses graffitis, ton sur ton */
+.site::before{content:"";position:absolute;inset:0;pointer-events:none}
+.site>.site__dit,.site>.site__scene{position:relative}
+#site-hashtag::before{background:var(--accent);opacity:.17;-webkit-mask:url(../../images/fonds/hashtag.webp) 50% 30%/1180px;mask:url(../../images/fonds/hashtag.webp) 50% 30%/1180px}
+#site-gusto::before{background:url(../../images/fonds/gusto.webp) 50% 0/520px var(--fond);background-blend-mode:multiply;opacity:.62}
+#site-cheznous::before{background:var(--accent);opacity:.13;-webkit-mask:url(../../images/fonds/cheznous.svg) 50% 20%/760px;mask:url(../../images/fonds/cheznous.svg) 50% 20%/760px}
+.site--gauche{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
+.site--gauche .site__dit{order:2}
+.site__dit h2{font:400 calc(clamp(36px,4.1vw,70px)*var(--facteur))/1.05 var(--police),Anybody,sans-serif;font-stretch:normal;letter-spacing:-.01em}
+.site__dit .est-haut{text-transform:uppercase}
+.site__dit p{margin:16px 0 30px;white-space:nowrap}
+/* Son bouton à lui, repris de son site : même place, même hauteur, sa matière */
+/* Sa fiche : la direction artistique, les écrans, ce que Clément a fait (projets/) */
+/* « Direction artistique » : un objet du site, large comme son bouton Visiter */
+.fiche{position:relative;display:grid;place-items:center;width:264px;margin-top:40px;white-space:nowrap;line-height:1}
+.fiche b{position:relative;font-weight:400}
+.fiche:active{scale:.96}
+.fiche--hashtag{height:74px;color:#1d0a22;font-family:"Knewave",Impact,sans-serif;font-size:23px}
+.fiche--hashtag::before{content:"";position:absolute;inset:0;background:var(--accent);-webkit-mask:url(../../images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat;mask:url(../../images/projets/hashtag/pinceau.webp) 50%/100% 100% no-repeat}
+.fiche--hashtag b{rotate:-1.5deg}
+.fiche--gusto{height:62px;padding-top:6px;color:#8f0d17;font-family:Caprasimo,serif;font-size:21px}
+.fiche--gusto::before{content:"";position:absolute;inset:0;background:url(../../images/projets/gusto/carton.webp) 50% 37%/112% auto;clip-path:polygon(0 24%,5% 0,40% 0,42% 12%,58% 12%,60% 0,95% 0,100% 24%,100% 100%,0 100%)}
+.fiche--cheznous{height:119px;padding-top:26px;background:url(../../images/projets/cheznous/store.webp) 50%/100% 100% no-repeat;color:#d91e16;font-family:"Chez Nous",Impact,sans-serif;font-size:25px;text-transform:uppercase}
+.visite{position:relative;display:grid;align-items:center;width:264px;height:98px;text-align:left}
+.visite--hashtag{grid-template-columns:auto 62px;grid-template-rows:62px;column-gap:20px;justify-content:start;align-content:start;font:400 26px/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}
+.visite img{height:auto}
+.visite__rond{position:relative;width:62px;height:62px}
+.visite__rond svg{width:100%;overflow:visible;fill:currentColor;font:400 12.4px/1 "Bowlby One",Impact,sans-serif;animation:visite-tourne 14s linear infinite}
+.visite__rond i{position:absolute;inset:31%;background:currentColor;-webkit-mask:url(../../images/boutons/diese.webp) 50%/contain no-repeat;mask:url(../../images/boutons/diese.webp) 50%/contain no-repeat}
+.visite__fourchette{position:absolute;left:0;bottom:-20px;width:100%;transform-origin:10% 60%}
+.visite__goutte{position:absolute;left:87%;bottom:-26px;width:4.5%;opacity:0}
+.visite__cri{position:absolute;left:34%;bottom:24px;width:120px;opacity:0;rotate:-14deg}
+.visite--gusto{transition:rotate .35s cubic-bezier(.2,.9,.3,1.6);transform-origin:10% 50%}
+.visite__bois{position:absolute;left:0;top:2px;width:264px;max-width:none}
+.visite__pizza{position:absolute;left:67.7%;top:8px;width:30%}
+.visite--gusto b{position:absolute;left:8.5%;width:57%;top:2px;height:92px;display:grid;place-items:center;font:400 23px/1 Caprasimo,serif;letter-spacing:.04em;color:#3a1605;mix-blend-mode:multiply}
+.visite--gusto:active{rotate:-7deg}
+.visite--cheznous{place-items:center;transform-origin:50% 0}.visite--cheznous img{width:100%}
+.visite--cheznous:active{scale:.96}
+@keyframes visite-tourne{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.visite__rond svg{animation:none}}
+.site__scene{width:min(100%,calc((100svh - 290px)*1.95));justify-self:end;perspective:1500px;--p:0;--s:1}
+.site--gauche .site__scene{--s:-1;justify-self:start}
+.fenetre__vue{position:relative;aspect-ratio:var(--l)/var(--h);overflow:hidden;background:var(--fond) var(--pc) 50% 50%/cover}
+.fenetre__vue iframe{position:absolute;left:0;top:0;width:calc((var(--l) + var(--gouttiere,0) + 1)*1px);height:calc((var(--h) + 1)*1px);max-width:none;border:0;transform:scale(var(--e));transform-origin:0 0;opacity:0;pointer-events:none}
+.fenetre__vue iframe.est-prete{opacity:1}
+.fenetre__toucher{position:absolute;inset:0;width:100%;height:100%}
+.site__scene{position:relative}
+.est-dedans .site__scene,.sort .site__scene{z-index:30}   /* seule la fenêtre passe au-dessus : si toute la section montait, elle couvrirait la bordure d'après, qui réapparaîtrait d'un coup à la sortie */
+.est-dedans .site__scene{perspective:none}
+.est-dedans .fenetre{transform:translate(var(--vx),var(--vy)) scale(var(--vk))}
+.est-dedans .fenetre__vue iframe{pointer-events:auto}
+.est-dedans .fenetre__toucher{display:none}
+.est-dedans .fenetre__sortir{opacity:1;visibility:visible}
+.sites__voile{position:fixed;z-index:29;inset:0;background:var(--nuit);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.sites__voile.est-la{opacity:.94;visibility:visible;transition-delay:0s}
+.dedans{overflow:hidden}
+.dedans .barre{visibility:hidden}
+/* Au téléphone : l'écran d'abord, au milieu ; dessous, tout tient sur les deux marges : le nom et ce que c'est, le bouton et la fiche. Rien de petit au centre (Clément, 31/12/2026, 6 h 17) */
+@media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:46px;align-content:center;min-height:100svh;padding-block:104px 130px}.site .site__dit,.site--gauche .site__dit{order:1}.site__scene,.site--gauche .site__scene{width:min(74%,29svh);justify-self:center}.fenetre__vue{background-image:var(--tel)}
+.site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit :is(.visite,.fiche){zoom:.62}.fiche{margin:0}}
+@media(max-width:380px){.site__dit :is(.visite,.fiche){zoom:.57}}
+.est-dedans .echelle{opacity:0}

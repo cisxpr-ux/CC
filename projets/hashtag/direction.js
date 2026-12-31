@@ -1,4 +1,4 @@
-// La direction artistique de Hashtag Bangers, en trois scènes à toucher : le mur qu'on peint à la bombe, les matières (cheddar, tenders, papier), la rue et sa bande. Appelée par scripts/projet.js ; le dessin : direction.css.
+// La direction artistique de Hashtag Bangers, en trois scènes à toucher : le mur qu'on peint à la bombe, les matières (cheddar, tenders, papier), la rue et sa bande. Appelée par modules/fiche/fiche.js ; le dessin : direction.css.
 // Tout vient de son atelier (SEA, outils/3DWEB/sites/hashtag-bangers) : la rue, les poses, les autocollants, le cheddar, le papier. Du 2D seulement, et rien ne tourne hors de l'écran.
 const DIRECTION = (() => {
   const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = t => t * t * (3 - 2 * t), hasard = (a, z) => a + Math.random() * (z - a), $$ = (q, d) => [...d.querySelectorAll(q)];

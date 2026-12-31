@@ -1,4 +1,4 @@
-/* La direction artistique de Gusto, seulement elle. Le commun aux quatre fiches : projet.css. Aucune ombre : l'épaisseur vient des photos. */
+/* La direction artistique de Gusto, seulement elle. Le commun aux quatre fiches : modules/fiche/fiche.css. Aucune ombre : l'épaisseur vient des photos. */
 
 /* ---------- Les couleurs : la pizza debout, la planche de chêne dessous, le liquide par-dessus (liquide.js) ---------- */
 .coulee{--d:min(86vw,64svh,660px);position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;margin-inline:calc(var(--cote)*-1);overflow:clip}

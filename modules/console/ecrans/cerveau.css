@@ -1,0 +1,11 @@
+.osc__data .crv__dit small{color:#ddd3ff}
+/* Ses outils (console/cerveau.js) : SEA et ce qui travaille pour elle */
+.osc__data .uti{background:#071b1d}
+.uti__nom{position:absolute;display:grid;place-items:center;height:44px;padding:0 .7em;color:#fff;font:700 1.3em/1.2 Gabarito,system-ui,sans-serif;white-space:nowrap;transition:color .25s}
+.uti.est-debout .uti__nom{font-size:1.15em}
+.uti__nom[aria-pressed]{color:var(--c)}
+.uti__sea{position:absolute;border-radius:50%}
+.uti__dit{position:absolute;left:0;right:0;bottom:1.5em;text-align:center;pointer-events:none}
+.osc__data .uti__dit b{display:block;font:800 2.1em/1.25 Anybody,Impact,sans-serif}
+.osc__data .uti__dit small{font-size:1.4em;color:#b9d8d5}
+.osc__data .est-debout .uti__dit small{font-size:1.2em}

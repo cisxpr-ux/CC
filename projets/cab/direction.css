@@ -1,4 +1,4 @@
-/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : projet.css. Ni ombre, ni couleur au survol ; la main seulement en tirant */
+/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : modules/fiche/fiche.css. Ni ombre, ni couleur au survol ; la main seulement en tirant */
 .z--direction :is(.telephones,.mur-peint,.eventail,.etagere){position:relative;margin-inline:calc(var(--cote)*-1)}
 .z--direction canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .z--direction :is(.telephones,.mur-peint,.depliant,.pendus,.etagere){touch-action:pan-y;user-select:none;-webkit-user-select:none}

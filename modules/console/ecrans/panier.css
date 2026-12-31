@@ -1,0 +1,3 @@
+/* « Le panier » et « Le paiement » : un dessin, le temps que la boutique arrive */
+.pce--panier{background:#eceae4 url(../../../images/stickers/panier.webp) 50%/auto 34% no-repeat}   /* le temps que la boutique arrive */
+[data-demo=paiement] .pce--panier{background-image:url(../../../images/stickers/paiement.webp)}

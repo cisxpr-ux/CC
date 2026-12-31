@@ -1,4 +1,4 @@
-// La direction artistique de Cab Store : du calme, et de la peinture. Appelé par scripts/projet.js, dessin dans direction.css.
+// La direction artistique de Cab Store : du calme, et de la peinture. Appelé par modules/fiche/fiche.js, dessin dans direction.css.
 //   couleurs : cinq vrais iPhone 15, un par couleur (telephones.js)   matières : le mur peint, la peinture suivante coule où l'on passe (mur.js)
 //   pièces : l'éventail de l'accueil (roue.js), le dépliant des rayons (depliant.js), le clou de la porte (pendus.js) et l'étagère (etagere.js)
 // Tout ce qui est en 3D partage une seule scène de la carte graphique (rendu.js). Sans WebGL, chaque pièce garde sa version à plat.

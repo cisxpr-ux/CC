@@ -1,0 +1,37 @@
+/* Le bouton en talon, et le ticket qu'il fait sortir */
+/* Le bouton est un talon de ticket : deux encoches, une couture, son code ; au clic, il se détache */
+.talon{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 78px;place-items:center;height:92px;background:#ffc629;color:var(--encre);--n:11px;--c:calc(100% - 78px);rotate:-3deg;border-radius:14px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 100%/100% 51% no-repeat}
+.talon b{position:relative;font:900 clamp(25px,2.3vw,31px)/1 Anybody,Impact,sans-serif;font-stretch:84%;letter-spacing:-.01em;white-space:nowrap}
+.talon::before{content:"";position:absolute;left:calc(var(--c) - 1.5px);top:17px;bottom:17px;width:3px;background:repeating-linear-gradient(#17181b 0 7px,#17181b00 7px 14px)}
+.talon i{width:34px;height:52px;background:repeating-linear-gradient(#17181b 0 3px,#17181b00 3px 5px,#17181b 5px 6px,#17181b00 6px 10px,#17181b 10px 14px,#17181b00 14px 17px)}
+.talon:hover{animation:talon .5s ease-in-out}
+@keyframes talon{30%{rotate:2deg}65%{rotate:-6deg}}
+.deroule__bouton{position:absolute;left:50%;top:50%;margin:-46px 0 0 -160px;width:320px;transition:rotate .35s,translate .35s cubic-bezier(.5,0,.9,.4),scale .3s .06s cubic-bezier(.5,0,.9,.4)}
+.est-parti .deroule__bouton,.est-sorti .deroule__bouton{rotate:24deg;translate:60px 30px;scale:0;pointer-events:none}
+.deroule__place{position:relative}
+.ticket{position:relative;width:min(470px,100%);margin-inline:auto;color:var(--encre)}
+.deroule:not(.est-sorti) .ticket{-webkit-mask-image:linear-gradient(#0000,#0000);mask-image:linear-gradient(#0000,#0000)}
+.ticket__lettres{position:absolute;inset:-60px -70px;width:calc(100% + 140px);height:calc(100% + 120px);pointer-events:none}
+.ticket__haut{position:relative;padding:30px 20px 34px;border-radius:26px 26px 0 0;background:var(--braise)}
+/* Le bas du bandeau ondule sur le papier */
+.ticket__haut::after{content:"";position:absolute;inset:auto 0 -1px;height:15px;background:radial-gradient(17px 15px at 50% 100%,#fffdf6 97%,#fffdf600) 50% 0/34px 15px repeat-x}
+.ticket__tete{position:relative;text-align:center;font:900 clamp(38px,3.3vw,48px)/1 Anybody,Impact,sans-serif;font-stretch:100%;letter-spacing:-.045em;text-transform:uppercase}
+.ticket__dessins{position:absolute;inset:0;width:100%;height:100%;stroke:var(--encre);stroke-width:3;stroke-linejoin:round}
+.ticket__corps{padding:8px 26px 12px;background:#fffdf6;--n:13px;-webkit-mask:radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--n),#000 calc(var(--n) + .7px)) 100% 0/51% 100% no-repeat}
+.ticket__lignes{margin:0;padding:0;list-style:none}
+.ticket__lignes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;height:clamp(74px,11.4svh,92px)}
+.ticket__lignes li+li{background:radial-gradient(circle,#c9c3b4 1.7px,#c9c3b400 2.2px) 50% 0/11px 5px repeat-x}
+.ticket__lignes h3{font-size:clamp(20px,1.75vw,25px);white-space:nowrap}
+.ticket__lignes p{margin-top:3px;color:#5b5648;font-size:16px;white-space:nowrap}
+.ticket__lignes img{width:clamp(56px,8.6svh,72px);height:auto;rotate:7deg}
+.ticket__lignes li:nth-child(even) img{rotate:-7deg}
+/* La souche se détache : deux encoches, une couture ; son bas est festonné, tout rond */
+.ticket__souche{position:relative;padding:20px 26px 32px;background:#fffdf6;--n:13px;--f:9.4px;-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 0 0/51% 60% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--n),#000 calc(var(--n) + .7px)) 100% 0/51% 60% no-repeat,linear-gradient(#000 0 0) 0 100%/100% calc(40% - var(--f) + 6px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--f) - .5px),#0000 var(--f)) 0 100%/5% var(--f) repeat-x;-webkit-mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%;mask-position:0 0,100% 0,0 calc(100% - var(--f) + 1.5px),0 100%}
+.ticket__souche::before{content:"";position:absolute;inset:-1.5px 22px auto;height:3px;background:repeating-linear-gradient(90deg,#c9c3b4 0 9px,#c9c3b400 9px 17px)}
+.ticket__total{display:flex;justify-content:space-between;align-items:baseline;font:900 clamp(19px,1.7vw,24px)/1 Anybody,Impact,sans-serif;font-stretch:86%;white-space:nowrap}
+.ticket__code{display:flex;justify-content:space-between;height:40px;margin-top:16px}
+.ticket__code i{background:var(--encre)}
+@media(max-width:760px){
+.deroule__bouton{width:290px;margin-left:-145px}.deroule__place{width:100%}
+.ticket{width:min(100%,360px)}.ticket__corps,.ticket__souche{padding-inline:20px}.ticket__lettres{inset:-40px -14px;width:calc(100% + 28px);height:calc(100% + 80px)}
+}

@@ -1,0 +1,58 @@
+/* Quatre pages qui se recouvrent ; chacune a sa mise en place, jamais quatre cartes pareilles. Les appareils : noyau/appareils/appareils.css */
+.vitrine{position:relative;background:#ec1c7b;color:#fff}
+.vitrine>h2{padding:clamp(120px,12vw,180px) var(--cote) 0;font-size:clamp(52px,9.4vw,150px);line-height:1}
+.robe{position:sticky;top:0;display:block;height:100vh;height:100svh;margin-bottom:46vh;margin-bottom:46svh;background:var(--fond);color:var(--encre)}
+.robe:last-child{margin-bottom:0}
+.vitrine::after{content:"";display:block;height:46vh;height:46svh}   /* la dernière s'arrête aussi */
+.robe__bord{position:absolute;z-index:2;left:0;right:0;top:0;height:clamp(76px,9.4vw,150px);translate:0 -50%;background:50% 50%/auto 100% repeat-x}
+.robe__vague{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(40px,6vw,92px);fill:var(--fond);stroke:none}
+.robe__dedans{position:relative;display:grid;height:100%;padding:clamp(64px,9.4svh,96px) var(--cote) clamp(26px,4.6svh,48px);overflow:hidden}
+.robe--gusto .robe__dedans,.robe--cheznous .robe__dedans{padding-top:calc(clamp(76px,9.4vw,150px)*.5 + clamp(14px,2.6svh,30px))}
+.robe--hashtag .robe__dedans{padding-top:clamp(44px,7svh,80px)}
+.robe__mur{position:absolute;inset:0;background:var(--encre);opacity:.1;-webkit-mask:url(../../images/projets/cheznous/mur.svg) 0 0/760px;mask:url(../../images/projets/cheznous/mur.svg) 0 0/760px}
+.robe__dedans>*:not(.robe__mur){position:relative}
+.robe h3{--part:.2;grid-area:nom;align-self:center;font:400 60px/1.1 var(--police),Impact,sans-serif;font-stretch:100%;letter-spacing:0;white-space:nowrap}
+.robe.est-haut h3{text-transform:uppercase}
+.robe__etat{grid-area:etat;font-size:17px;font-weight:600;white-space:nowrap}
+.robe__mac{grid-area:mac;align-self:center;justify-self:center;width:min(100%,calc(var(--hm)*1.62));will-change:transform}
+.robe .mac__vue img+img{will-change:transform;transform:translateY(100%)}
+.robe .robe__tel{align-self:center;justify-self:center;width:min(100%,calc(var(--ht)/2.12));will-change:transform}
+.robe__tel--0{grid-area:un}.robe__tel--1{grid-area:deux}
+.robe dl{grid-area:faits;margin:0}.robe dt{font-size:16px;opacity:.84}.robe dd{margin:2px 0 0;font:800 clamp(18px,1.4vw,22px)/1.2 Anybody,Impact,sans-serif;font-stretch:86%;white-space:nowrap}
+.robe__voir{grid-area:voir;justify-self:start;align-self:center;position:relative;display:block;white-space:nowrap;transition:scale .35s var(--glisse),rotate .35s var(--glisse)}
+.robe:active .robe__voir{scale:.95;rotate:-1.5deg}
+.robe__voir b{font-weight:400}
+.robe--hashtag .robe__voir{width:310px;padding-bottom:58px;font:400 20px/1.1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}.robe--hashtag .robe__voir img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.robe--gusto .robe__voir{width:350px}.robe--gusto .robe__voir img{width:100%;height:auto}.robe--gusto .robe__voir b{position:absolute;left:7%;top:0;width:60%;height:100%;display:grid;place-items:center;color:#3a1605;font:400 19.5px/1 Caprasimo,serif}
+.robe--cheznous .robe__voir{display:grid;place-items:center;width:262px;height:94px;background:url(../../images/boutons/ticket.webp) 50%/100% 100% no-repeat;rotate:-1.5deg;color:#d91e16;font:400 25px/1 "Chez Nous",Impact,sans-serif;text-transform:uppercase}
+.robe--cheznous .robe__voir::before{content:"";position:absolute;left:34%;top:-13px;width:32%;aspect-ratio:3.28;background:url(../../images/boutons/scotch.webp) 50%/100% 100% no-repeat}
+.robe--cab .robe__voir{display:flex;align-items:center;gap:14px;height:60px;padding:0 24px 0 28px;border-radius:14px;background:#17181b;color:#fff;font:600 20px/1 "Funnel Display",sans-serif}.robe--cab .robe__voir b{font-weight:600}.robe--cab .robe__voir svg{width:22px}
+/* À l'écran large, quatre mises en place */
+@media(min-width:1000px){
+.robe{--hm:min(60svh,43vw);--ht:58svh}
+.robe--hashtag .robe__dedans{grid-template:"nom nom nom nom" auto "etat mac un deux" auto "faits mac un deux" 1fr "voir mac un deux" auto/auto minmax(0,1fr) 15% 15%;column-gap:clamp(20px,2.6vw,46px);row-gap:clamp(12px,2.4svh,26px)}
+.robe--hashtag{--ht:56svh}.robe--hashtag .robe__tel--1{margin-top:7svh}
+.robe--hashtag dl{align-self:center;display:grid;gap:clamp(10px,2svh,20px)}
+.robe--gusto .robe__dedans{grid-template:"un mac etat" auto "un mac faits" 1fr "un mac voir" auto "nom nom nom" auto/17% minmax(0,1fr) auto;column-gap:clamp(24px,3.4vw,60px);row-gap:clamp(12px,2.4svh,26px)}
+.robe--gusto h3{--part:.23}.robe--gusto .robe__tel--1{display:none}.robe--gusto dl{align-self:center;display:grid;gap:clamp(10px,2svh,20px)}
+.robe--cheznous .robe__dedans{grid-template:"nom nom nom" auto "etat etat etat" auto "un mac deux" minmax(0,1fr) "faits faits voir" auto/20% minmax(0,1fr) 20%;column-gap:clamp(20px,3vw,50px);row-gap:clamp(12px,2.6svh,28px);align-items:center}
+.robe--cheznous h3{--part:.16;text-align:center}.robe--cheznous .robe__etat{justify-self:center;margin-top:-6px}.robe--cheznous{--hm:min(45svh,40vw);--ht:42svh}.robe--cheznous dl{display:flex;gap:clamp(22px,4vw,72px)}.robe--cheznous .robe__voir{justify-self:end}.robe--cheznous .robe__tel--0{rotate:-5deg}.robe--cheznous .robe__tel--1{rotate:5deg}
+.robe--cab .robe__dedans{grid-template:"nom un mac" 1fr "etat un mac" auto "faits un mac" auto "voir un mac" 1fr/minmax(0,.62fr) 17% minmax(0,1fr);column-gap:clamp(24px,3vw,54px);row-gap:clamp(12px,2.6svh,28px)}
+.robe--cab h3{--part:.3;align-self:end}.robe--cab .robe__mac{width:116%;justify-self:start}.robe--cab .robe__tel--1{display:none}.robe--cab dl{display:grid;gap:clamp(8px,1.6svh,16px)}.robe--cab .robe__voir{align-self:start;margin-top:6px}
+}
+/* Debout : le nom, l'ordinateur, puis le téléphone à côté des faits */
+@media(max-width:999px){
+.vitrine>h2{padding-top:92px;font-size:min(14.6vw,118px)}
+.robe{--hm:36svh;--ht:min(31svh,86vw)}.robe .robe__tel{width:calc(var(--ht)/2.12)}
+.robe__dedans{grid-template:"nom nom" auto "etat etat" auto "mac mac" minmax(0,1.05fr) "un faits" minmax(0,1.2fr) "voir voir" auto/auto minmax(0,1fr);gap:clamp(8px,1.7svh,24px) clamp(20px,6.4vw,64px);padding:clamp(58px,9svh,110px) var(--cote) clamp(20px,3.4svh,54px)}
+.robe h3{--part:.12}.robe__etat{margin-top:-4px;font-size:16px}
+.robe__tel--1{display:none}.robe dl{align-self:center;display:grid;gap:clamp(7px,1.3svh,20px)}.robe dt{font-size:15px}.robe dd{font-size:clamp(16px,2.6vw,25px);font-stretch:78%}
+.robe__voir{justify-self:center}
+.robe--gusto .robe__dedans,.robe--cab .robe__dedans{grid-template-areas:"nom nom" "etat etat" "mac mac" "faits un" "voir voir";grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:420px){.robe--cab dd{font-size:15.5px;font-stretch:70%}}
+@media(min-width:600px) and (max-width:999px){.robe{--hm:30svh;--ht:min(31svh,74vw)}.robe__tel--1{display:block}.robe__dedans{grid-template-areas:"nom nom nom" "etat etat etat" "mac mac mac" "un faits deux" "voir voir voir";grid-template-columns:auto minmax(0,1fr) auto}
+.robe--gusto .robe__dedans,.robe--cab .robe__dedans{grid-template-areas:"nom nom nom" "etat etat etat" "mac mac mac" "faits deux un" "voir voir voir";grid-template-columns:minmax(0,1fr) auto auto}.robe__voir{zoom:1.25}}
+@media(max-width:999px) and (max-height:700px){.robe__voir{zoom:.84}}
+/* Un téléphone couché : tout ne tient pas dans la hauteur, les pages se suivent au lieu de se recouvrir */
+@media(max-height:560px){.robe{position:relative;height:auto;margin-bottom:0}.robe__dedans{height:auto}.robe{--hm:300px;--ht:300px}.robe h3{--part:.24}.vitrine::after{display:none}}

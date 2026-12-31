@@ -61,6 +61,6 @@ export function studio(r) {
   const f = new THREE.PMREMGenerator(r), image = f.fromScene(salle, .03).texture; f.dispose(); studios.set(r, image); return image;
 }
 
-/* Les modèles .glb se lisent avec le lecteur de Cab Store (responsive/modele.js), qui attend THREE sur la page */
-let lecteur; export const modele = async adresse => { lecteur ??= new Promise((ok, non) => { window.THREE = THREE; document.head.append(Object.assign(document.createElement('script'), { src: '../../responsive/modele.js', onload: ok, onerror: non })); }); await lecteur; return CabModele(adresse); };
+/* Les modèles .glb se lisent avec le lecteur de Cab Store (noyau/modele.js), qui attend THREE sur la page */
+let lecteur; export const modele = async adresse => { lecteur ??= new Promise((ok, non) => { window.THREE = THREE; document.head.append(Object.assign(document.createElement('script'), { src: '../../noyau/modele.js', onload: ok, onerror: non })); }); await lecteur; return CabModele(adresse); };
 export const image = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };

@@ -1,0 +1,9 @@
+/* Le vol (modules/vol/vol.js) : il part de la nuit du mur et finit dans l'orange du suivant, sans couture */
+.vol{position:relative;background:linear-gradient(#110820 50%,var(--braise) 50%);margin-top:-1px}
+.vol__scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vol canvas{display:block;width:100%;height:100%}
+.vol__mots>div{position:absolute;top:0;bottom:0;left:var(--cote);width:46%;display:grid;align-content:center;gap:18px;color:#fff;visibility:hidden}
+.vol__mots>div:nth-child(even){left:auto;right:var(--cote);justify-items:end;text-align:right}
+.vol h2{font-size:clamp(40px,6.4vw,104px);line-height:.96;white-space:nowrap}
+.vol p{font-size:clamp(19px,1.7vw,26px);font-weight:600;white-space:nowrap}
+@media(orientation:portrait){.vol__mots>div,.vol__mots>div:nth-child(even){left:var(--cote);right:var(--cote);width:auto;top:19svh;bottom:auto;justify-items:center;text-align:center;gap:12px}.vol h2{font-size:min(14vw,96px)}}
