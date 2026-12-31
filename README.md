@@ -13,7 +13,7 @@ scripts/console.js            la console dans l'écran : six thèmes, ce que Cl�
                               les autres pièces de console/ sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
 scripts/sites.js              chaque site sur son côté, figé sur son vrai loader ; on clique, le loader part et on est dans le site, à l'échelle 1
 scripts/bordures.js           une matière entre deux sections (.lisiere, images/bordures/) : cheddar et papier de Hashtag, tomate et croûte de Gusto, crème de Chez Nous, carton de WoKp, carnet, lettres de SEA ; les images se raccordent
-images/boutons/               les boutons « Visiter », pris chez eux : fourchette (Hashtag), pelle (Gusto), étiquette et mot en viande (Chez Nous, outils/etiquette.py de SEA)
+images/boutons/               les boutons « Visiter », pris chez eux : fourchette (Hashtag), pelle (Gusto), étiquette et mot en viande (Chez Nous, outils/etiquette.py de SEA) ; la fourchette reste sous le rond de Hashtag, 14 px d’air, sans le toucher, comme sur leur site
 scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles emplissent la vitre, puis s'ouvrent en deux ailes sur le châssis, sans un mot, jusqu'à son pied (bande de chantier, calque, tampon « Charles Clément ») ; les pochons de sa boutique choisissent la statue ; images/wokp/ : pochons, béton et cadenas, repris du vrai site
 scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet ; le mode se choisit dans le titre ; les familles, en autocollants sans texte (images/choix/), sur une vraie goutte d'eau (scripts/goutte.js) ; la boîte se ferme pleine, puis se défait en lettres beiges, sur place
 scripts/page.js               la barre, les clips, le message, les crédits
@@ -35,3 +35,5 @@ polices/                      Anybody, Instrument Sans, Pacifico, et celles des 
 - **WoKp ne se dévoile pas** : châssis seul, aucun texte, aucun lien vers la maquette (Clément, 31/12/2026, 2 h 43).
 - **Une figurine de plus** : une image par ChatGPT (Codex du Mac, fiche `figurine-purple`), d'après la vraie poupée, avec le même socle et le même cadrage ; puis une planche de six débris. Les bords se nettoient avant (un alpha net, la couleur du dedans).
 - **Inspirations** : SEA, `outils/3DWEB/inspirations.md` (masolide, builtbyruturaj, Dishop).
+
+Sous chaque nom : « Site web » ou « Application », rien de plus (Clément, 31/12/2026, 5 h 17).

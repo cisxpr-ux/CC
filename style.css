@@ -244,14 +244,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .est-dedans .echelle{opacity:0}
 @media(max-width:760px){.echelle{inset:-12px}.echelle i{width:10px;height:10px}}
 .fenetre__corps{position:relative;border-radius:19px;overflow:hidden;background:#101114}
-.fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);padding:0 14px;font-size:13px;color:#c9ccd3;background:#101114}
+.fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);--marge:14px;padding:0 var(--marge);font-size:13px;color:#c9ccd3;background:#101114}
 .fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
 .fenetre__barre i:nth-child(2){background:#febc2e}.fenetre__barre i:nth-child(3){background:#28c840}
 .fenetre__barre span{margin-left:10px;white-space:nowrap}
 .site .fenetre{--barre:30px}
 .site .fenetre__barre i{width:9px;height:9px}
 /* La croix ourlée de Chez Nous : son trait, et un liseré à la couleur du site ; la cible fait 44 px une fois la fenêtre ouverte */
-.fenetre__sortir{--cible:max(30px,calc(44px/var(--vk,1)));position:absolute;right:0;top:calc(50% - var(--cible)/2);display:grid;place-items:center;width:var(--cible);height:var(--cible);opacity:0;visibility:hidden;transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
+.fenetre__sortir{--cible:max(30px,calc(44px/var(--vk,1)));position:absolute;right:calc(var(--marge) + 6.5px - var(--cible)/2);top:calc(50% - var(--cible)/2);display:grid;place-items:center;width:var(--cible);height:var(--cible);opacity:0;visibility:hidden;transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
 .fenetre__sortir svg{width:13px;overflow:visible;fill:none;stroke-width:3.4;stroke-linecap:round;stroke:#101114}
 .fenetre__sortir svg path:first-child{stroke:var(--accent);stroke-width:9}
 .fenetre__sortir:active{scale:.8}
@@ -262,7 +262,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .est-dedans .fenetre__droits{opacity:0}
 .fenetre__barre .fenetre__droits{height:100%;margin:0;background:none;opacity:0}
 .est-dedans .fenetre__barre .fenetre__droits{opacity:1}
-@media(max-width:760px){.est-dedans .fenetre__barre:has(.fenetre__droits)>span{visibility:hidden}.fenetre__barre .fenetre__droits{padding:0 22px 0 52px;font-size:5.7px;letter-spacing:-.02em}}
+@media(max-width:760px){.est-dedans .fenetre__barre:has(.fenetre__droits)>span{visibility:hidden}.fenetre__barre .fenetre__droits{padding:0 30px 0 52px;font-size:5.7px;letter-spacing:-.02em}}
 
 /* ---------- Les sites, sur le côté ---------- */
 .sites{position:relative;overflow-x:clip}
@@ -279,8 +279,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .visite__rond{position:relative;width:62px;height:62px}
 .visite__rond svg{width:100%;overflow:visible;fill:currentColor;font:400 12.4px/1 "Bowlby One",Impact,sans-serif;animation:visite-tourne 14s linear infinite}
 .visite__rond i{position:absolute;inset:31%;background:currentColor;-webkit-mask:url(images/boutons/diese.webp) 50%/contain no-repeat;mask:url(images/boutons/diese.webp) 50%/contain no-repeat}
-.visite__fourchette{position:absolute;left:0;bottom:-6px;width:100%;transform-origin:10% 60%}
-.visite__goutte{position:absolute;left:87%;bottom:-12px;width:4.5%;opacity:0}
+.visite__fourchette{position:absolute;left:0;bottom:-20px;width:100%;transform-origin:10% 60%}
+.visite__goutte{position:absolute;left:87%;bottom:-26px;width:4.5%;opacity:0}
 .visite__cri{position:absolute;left:34%;bottom:24px;width:120px;opacity:0;rotate:-14deg}
 .visite--gusto{transition:rotate .35s cubic-bezier(.2,.9,.3,1.6);transform-origin:10% 50%}
 .visite__bois{position:absolute;left:0;top:2px;width:264px;max-width:none}

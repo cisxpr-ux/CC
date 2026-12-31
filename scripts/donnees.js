@@ -2,9 +2,9 @@
 // vu : le mot de bienvenue de cette maquette, écrit pour la famille du restaurant ; retenu comme lu, on arrive droit sur son loader
 // police : la vraie police du site, chargée dans style.css ; taille : ce qu'elle fait à côté de la nôtre
 const SITES = [
-  { id: 'hashtag', bord: 'cheddar', droits: true, nom: 'Hashtag Bangers', dit: 'Site web · Burgers à commander', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
-  { id: 'gusto', bord: 'papier', nom: 'Gusto Pizz’', dit: 'Site web · Pizzas à commander', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
-  { id: 'cheznous', bord: 'tomate', nom: 'Chez Nous', dit: 'Site web · Kebabs à commander', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
+  { id: 'hashtag', bord: 'cheddar', droits: true, nom: 'Hashtag Bangers', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
+  { id: 'gusto', bord: 'papier', nom: 'Gusto Pizz’', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
+  { id: 'cheznous', bord: 'tomate', nom: 'Chez Nous', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
 ];
 // Les poupées WoKp en figurines de collection : même socle, même cadrage, chacune ses débris (images : ChatGPT, d'après les vraies poupées).
 // eclats : [image, gauche %, haut %, largeur en % de la hauteur, profondeur (1 : loin ; 3 : devant la fenêtre, floue)]
@@ -32,8 +32,8 @@ const FAMILLES = { tout: 'Tout', manger: 'Manger', boire: 'Boire', jouer: 'Jouer
 const WHATSAPP = '';
 // Les clips : filmés image par image (README), pour ne jamais ramer chez le visiteur
 const APPLIS = [
-  { nom: 'Dinislam', dit: 'Application · Le Coran, et plus', film: 'coran', accent: '#4fd0b0', garde: ['Contenu réservé', 'À la communauté musulmane.', 'Uniquement sur demande.', 'Touche le cœur, je te réponds.'] },
-  { nom: 'Le carnet', dit: 'Application · Tes notes en 3D', film: 'carnet', accent: '#f0a5b4' },
+  { nom: 'Dinislam', dit: 'Application', film: 'coran', accent: '#4fd0b0', garde: ['Contenu réservé', 'À la communauté musulmane.', 'Uniquement sur demande.', 'Touche le cœur, je te réponds.'] },
+  { nom: 'Le carnet', dit: 'Application', film: 'carnet', accent: '#f0a5b4' },
 ];
 
 // L'agence (agence.js) : ce que Clément fait, montré par ses vrais travaux, jamais par un dessin (Clément, 31/12/2026, 5 h 02). bande : la page, en hauteur, que le défilement fait passer ; film : un clip ; nom : ce qui est écrit sur la fenêtre
