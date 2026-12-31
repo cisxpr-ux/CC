@@ -41,8 +41,8 @@
 .piece--pelle b{position:absolute;left:5%;bottom:0;width:60%;height:calc(var(--l)*.347);display:grid;place-items:center;transform-origin:8% 50%;color:#3a1605;font:400 calc(var(--l)*.08)/1 Caprasimo,serif;letter-spacing:.04em}
 .pelle__pizza{left:67.7%;bottom:calc(var(--l)*.0235);width:30%;height:auto}
 /* Le carton : leur boîte, pliée en vrai */
-.piece--carton{--s:calc(var(--u)*194);--mur:calc(var(--u)*36);perspective:calc(var(--u)*1100);perspective-origin:50% 20%}
-.boite{position:absolute;left:50%;bottom:calc(var(--u)*-38);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);transform:rotateX(56deg);transform-style:preserve-3d}
+.piece--carton{--s:calc(var(--u)*172);--mur:calc(var(--u)*36);perspective:calc(var(--u)*1100);perspective-origin:50% 20%}
+.boite{position:absolute;left:50%;bottom:calc(var(--u)*-22);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);transform:rotateX(56deg);transform-style:preserve-3d}
 .boite>i,.boite__couvercle>i{position:absolute;background:url(../../images/projets/gusto/da/carton-nu.webp) 50%/cover}
 .boite__fond{inset:0}
 .boite__dos{left:0;width:100%;height:var(--mur);bottom:100%;transform-origin:50% 100%;transform:rotateX(-90deg);filter:brightness(.8)}
@@ -58,8 +58,8 @@
 .boite__couvercle>i:last-child{inset:100% 0 auto;height:calc(var(--mur)*.62);transform-origin:50% 0;transform:rotateX(-90deg);backface-visibility:visible}
 /* Les tiramisus : trois coupes sur une ronde */
 .piece--tiramisu img{left:50%;bottom:0;width:calc(var(--u)*270);height:auto;margin-left:calc(var(--u)*-135)}
-.moitie{left:calc(var(--u)*-18);bottom:calc(var(--u)*36);width:calc(var(--u)*246);height:auto}.moitie--haut{clip-path:inset(0 0 50%)}.moitie--bas{clip-path:inset(50% 0 0)}
-.lame{left:calc(var(--u)*240);bottom:calc(var(--u)*114);width:calc(var(--u)*210);height:auto}
+.moitie{left:0;bottom:calc(var(--u)*44);width:calc(var(--u)*220);height:auto}.moitie--haut{clip-path:inset(0 0 50%)}.moitie--bas{clip-path:inset(50% 0 0)}
+.lame{left:calc(var(--u)*230);bottom:calc(var(--u)*113.500);width:calc(var(--u)*190);height:auto}
 /* Le four : la même photo deux fois, la seconde ne garde que le feu et danse */
 .four__briques,.four__feu{left:0;bottom:calc(var(--u)*30);width:100%;height:auto}
 .four__feu{-webkit-mask:radial-gradient(ellipse 15% 26% at 72% 58%,#000 40%,#0000);mask:radial-gradient(ellipse 15% 26% at 72% 58%,#000 40%,#0000);transform-origin:72% 78%}

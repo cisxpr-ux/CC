@@ -18,7 +18,7 @@ const GESTES = {
   },
   async roulette({ q, jouer }) {   // elle traverse, la pizza se fend : une pour toi, une pour moi
     const h = q('.moitie--haut'), b = q('.moitie--bas'), loin = s => `translateY(${u(13 * s)}) rotate(${2.4 * s}deg)`; if (h.style.transform) { jouer(h, [{ transform: loin(-1) }, { transform: 'none' }], 260); await jouer(b, [{ transform: loin(1) }, { transform: 'none' }], 260); }
-    jouer(q('.lame'), [{ transform: `translateX(${u(0)})` }, { transform: `translateX(${u(26)}) rotate(4deg)`, offset: .2 }, { transform: `translateX(${u(-272)}) rotate(-2deg)`, offset: .66 }, { transform: `translateX(${u(-272)}) translateY(${u(-60)}) rotate(9deg)`, offset: .8 }, { transform: 'none' }], 1500, { easing: 'ease-in-out' });
+    jouer(q('.lame'), [{ transform: `translateX(${u(0)})` }, { transform: `translateX(${u(4)}) rotate(4deg)`, offset: .2 }, { transform: `translateX(${u(-246)}) rotate(-2deg)`, offset: .66 }, { transform: `translateX(${u(-246)}) translateY(${u(-60)}) rotate(9deg)`, offset: .8 }, { transform: 'none' }], 1500, { easing: 'ease-in-out' });
     jouer(h, [{ transform: 'none' }, { transform: loin(-1) }], 520, { delay: 960, easing: RESSORT }); return jouer(b, [{ transform: 'none' }, { transform: loin(1) }], 520, { delay: 960, easing: RESSORT });
   },
   four({ q, jouer, piece }) {   // la pizza crue entre dans la braise, elle ressort cuite
