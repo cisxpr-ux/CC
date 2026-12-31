@@ -15,7 +15,7 @@ scripts/page.js               la barre, les clips, l'agence, le message, les cr�
 scripts/trace.js              SEA : le curseur à sa vraie taille, qui tourne avec sa route, et sa traînée en lettres ; une section qui porte data-etape et data-cote est sur sa route
 scripts/glyphes.js            la planche de lettres, copie du héros de Cab Store
 scripts/ordinateur/           copie de SEA, outils/3DWEB/moteurs (clavier, ilot, ordinateur) : on corrige là-bas
-films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip »
+films/                        clips filmés image par image ; le carnet vient de SEA, outils/3DWEB/livre, modèle « carnet-clip » ; toujours à 60 images par seconde, sinon Chrome ralentit toute la page à 30
 images/loaders/               la première image du loader de chaque site, ordinateur et téléphone : à refaire si le loader change
 images/ecrans/                vrais écrans de nos sites et de « Ma carte » ; WoKp y est sans texte
 polices/                      Anybody, Instrument Sans, Pacifico, et celles des sites : Bowlby One, Caprasimo, Chez Nous
