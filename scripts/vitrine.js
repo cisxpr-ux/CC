@@ -5,14 +5,14 @@
   const image = (p, n, l, h) => `<img data-src="images/projets/${p.id}/${n}.webp" width="${l}" height="${h}" alt="" draggable="false">`;
   // Le bouton de chaque projet est un objet de chez lui
   const BOUTONS = {
-    hashtag: '<b>Voir le projet</b><img data-src="images/boutons/fourchette.webp" width="900" height="149" alt="" draggable="false">',
-    gusto: '<img data-src="images/projets/gusto/pelle.webp" width="700" height="243" alt="" draggable="false"><b>Voir le projet</b>',
-    cheznous: '<b>Voir le projet</b>',
-    cab: '<b>Voir le projet</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    hashtag: '<b>Direction artistique</b><img data-src="images/boutons/fourchette.webp" width="900" height="149" alt="" draggable="false">',
+    gusto: '<img data-src="images/projets/gusto/pelle.webp" width="700" height="243" alt="" draggable="false"><b>Direction artistique</b>',
+    cheznous: '<b>Direction artistique</b>',
+    cab: '<b>Direction artistique</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   };
   const BORDS = { gusto: 'images/projets/gusto/m1.webp', cheznous: 'images/bordures/creme.webp' };
   const ordre = ['hashtag', 'gusto', 'cab', 'cheznous'].map(n => PROJETS.find(p => p.id === n));   // deux rouges ne se suivent pas
-  zone.insertAdjacentHTML('beforeend', ordre.map(p => `<a class="robe robe--${p.id}${p.haut ? ' est-haut' : ''}" href="projets/${p.id}/" aria-label="Voir le projet ${p.nom}" style="--fond:${p.fonds[0]};--encre:${p.encres[0]};--police:${p.police.replace(/"/g, '\'')}">
+  zone.insertAdjacentHTML('beforeend', ordre.map(p => `<a class="robe robe--${p.id}${p.haut ? ' est-haut' : ''}" href="projets/${p.id}/" aria-label="Direction artistique de ${p.nom}" style="--fond:${p.fonds[0]};--encre:${p.encres[0]};--police:${p.police.replace(/"/g, '\'')}">
     ${BORDS[p.id] ? `<i class="robe__bord" style="background-image:url(${BORDS[p.id]})" aria-hidden="true"></i>` : p.id === 'cab' ? '<svg class="robe__vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 91V52c50-12 100 20 190 20S440 18 610 32s246 42 388 72 262-36 442-70v57z"/></svg>' : ''}
     <div class="robe__dedans">${p.mur ? '<i class="robe__mur" aria-hidden="true"></i>' : ''}
       <h3>${p.nom}</h3><p class="robe__etat">${p.etat}</p>

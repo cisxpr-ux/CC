@@ -28,7 +28,7 @@ h3{font:850 clamp(22px,2vw,30px)/1.1 Anybody,Impact,sans-serif;font-stretch:86%;
 .z{position:relative;padding:clamp(110px,12vw,190px) var(--cote);background:var(--fond);color:var(--encre)}
 .z>*:not(.bord,.mur,.peint,.plateau,dialog){position:relative}
 /* Entre deux sections, une vraie matière du projet, jamais un trait droit. --arete : la part de l'image au-dessus de la ligne ; les images se répètent un nombre entier de fois, jamais coupées */
-.bord{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(clamp(84px,10.4vw,170px)*var(--taille));translate:0 calc(var(--arete)*-100%);background:0 0/auto 100% round no-repeat;pointer-events:none}
+.bord{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(clamp(84px,10.4vw,170px)*var(--taille,1));translate:0 calc(var(--arete,.5)*-100%);background:0 0/auto 100% round no-repeat;pointer-events:none}
 .bord--vague{width:100%;height:clamp(40px,6vw,96px);translate:0 -1px;stroke:none}
 .mur{position:absolute;inset:0;background:var(--encre);opacity:.1;-webkit-mask:url(images/projets/cheznous/mur.svg) 0 0/760px;mask:url(images/projets/cheznous/mur.svg) 0 0/760px;pointer-events:none}
 /* Les deux boutons d'une fiche : ouvrir le site, parler du sien */

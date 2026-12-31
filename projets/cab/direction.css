@@ -1,1 +1,66 @@
-/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : projet.css */
+/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : projet.css. Ni ombre, ni couleur au survol ; la main seulement en tirant */
+.z--direction :is(.telephones,.mur-peint,.eventail,.etagere){position:relative;margin-inline:calc(var(--cote)*-1)}
+.z--direction canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.z--direction :is(.telephones,.mur-peint,.depliant,.pendus,.etagere){touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.z--direction .est-tire,.z--direction .est-tire *{cursor:grabbing}
+.z--direction :is(.est-3d,.depliant,.pendus) button{touch-action:pan-y}
+
+.z--direction :is(.telephones,.depliant,.etagere){overflow:clip}
+
+/* Les couleurs : cinq iPhone (telephones.js). À plat : leur nom et leur code, sur leur couleur */
+.telephones{height:clamp(420px,46vw,720px)}
+.telephones ul{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;height:100%;padding-inline:var(--cote)}
+.telephones li button{display:grid;align-content:center;width:100%;height:100%;border-radius:24px;background:var(--c);color:var(--e)}
+.telephones b{font:500 26px/1.3 "Funnel Display",sans-serif}.telephones small{font:500 17px/1.4 Geist,sans-serif}
+.telephones.est-3d ul,.etagere ul{display:block;padding:0}
+:is(.telephones,.etagere).est-3d button{position:absolute;display:block;border-radius:30px;background:none}
+.telephones.est-3d :is(b,small),.telephones__dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Les matières : le mur, grand comme la page, ses coulures sur le papier (mur.js) */
+.mur-peint{height:clamp(440px,52vw,820px)}
+.mur-peint button{position:absolute;inset:0;width:100%;background:var(--mur) 50%/cover}.mur-peint.est-3d button{background:none}
+.mur-peint button:focus-visible{outline-offset:-12px}
+
+/* L'éventail de l'accueil (roue.js) : la question au creux de la roue, puis la réponse, écrite à la main */
+.eventail{height:clamp(520px,44vw,680px);overflow:clip}
+.eventail canvas{-webkit-mask:linear-gradient(#000 80%,#0000 98%);mask:linear-gradient(#000 80%,#0000 98%)}
+.eventail ul{display:grid;grid-template-columns:repeat(4,minmax(0,170px));justify-content:center;gap:24px}
+.eventail button{display:block;width:100%;padding:0;border-radius:18px;background:var(--metal)}.eventail button img{width:100%;height:auto}
+.eventail p{font:500 clamp(24px,2.8vw,42px)/1.4 "Funnel Display",sans-serif;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+.eventail em{font:400 1em/1.5 Pacifico,cursive;letter-spacing:0;color:#4f5d27}
+.eventail.est-3d ul{display:block}.eventail.est-3d button{position:absolute;left:0;top:0;background:none}.eventail.est-3d button img{visibility:hidden}
+.eventail.est-3d p{position:absolute;inset:auto 0 9%;pointer-events:none}
+.eventail__titre{transition:opacity .25s,transform .5s var(--glisse)}.est-pris .eventail__titre{opacity:0;transform:translateY(-12px)}
+.eventail.est-3d li :is(span,em){display:inline-block;padding-inline:.12em;clip-path:inset(-20% 100% -30% 0);opacity:0;transition:clip-path .2s,opacity .2s}
+.eventail.est-3d .est-la :is(span,em){clip-path:inset(-20% -6% -30% -6%);opacity:1;transition:clip-path .7s var(--glisse) .12s,opacity .2s .12s}
+.eventail.est-3d .est-la em{transition:clip-path .9s var(--glisse) .38s,opacity .2s .38s}
+
+/* Le dépliant des rayons (depliant.js) : --l, la largeur d'une image ouverte ; le reste de la rangée se partage les pliées */
+.depliant{--l:min(34vw,560px);position:relative;height:calc(var(--l)*1.314);margin-top:clamp(50px,6vw,100px)}
+.depliant ul{display:flex;height:100%}.depliant li{position:relative;flex:1}.depliant button{display:block;width:100%;height:100%}.depliant button img{width:100%;height:100%;object-fit:cover}
+.depliant.est-3d ul{display:block}.depliant.est-3d li{position:absolute;left:0;top:0;width:0;height:100%}.depliant.est-3d button img{display:none}
+.depliant b{position:absolute;left:calc(var(--l)*.08);top:7%;color:#fff;font:500 clamp(24px,2.6vw,40px)/1.1 "Funnel Display",sans-serif;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+.depliant:not(.est-3d) b{display:none}
+
+/* La porte : la pancarte, le nom de la console, le câble (pendus.js) */
+.pendus{position:relative;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:start;justify-items:center;gap:clamp(18px,5vw,90px);max-width:1180px;margin:clamp(70px,8vw,130px) auto 0}
+.pendus img{width:100%;height:auto}
+.pendu{display:block;will-change:transform}
+.pendu--pancarte{width:min(100%,330px);transform-origin:50% 4.500%;transform-style:preserve-3d;aspect-ratio:700/637}
+.pendu--pancarte img{position:absolute;inset:0;backface-visibility:hidden}.pendu--pancarte img+img{transform:rotateY(180deg)}
+.osc{align-self:center;width:88%}
+.cable{position:relative;width:min(100%,270px)}.pendu--cable{width:100%;transform-origin:47% 15%}
+.cable .cable__clou{position:absolute;left:47%;top:15%;width:10%;translate:-50% -50%;pointer-events:none}
+
+/* L'étagère (etagere.js) */
+.etagere{height:clamp(380px,37vw,600px)}
+.etagere.est-3d button{border-radius:20px}
+
+@media(max-width:999px){.depliant{overflow:clip;--l:min(56vw,460px)}}
+@media(max-width:760px){
+.telephones{height:640px}.mur-peint{height:560px}.eventail{height:400px}.eventail.est-3d p{bottom:21%}
+.depliant{overflow:clip;--l:66vw}
+.pendus{grid-template-columns:1fr 1fr;row-gap:44px}.osc{grid-row:2;grid-column:1/-1;width:78%}
+.etagere{height:580px;margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){.eventail :is(.eventail__titre,li span,li em){transition:none}}

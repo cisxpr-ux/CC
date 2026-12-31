@@ -27,7 +27,7 @@ function monter() {
   });
   function plier(o, k) { if (k === o.k) return; o.k = k; o.p.plier(k); for (const a of Object.values(o.g.attributes)) a.needsUpdate = true; o.g.setDrawRange(0, o.p.nombre); o.corps.position.set(...o.p.centre.map(v => -v)); }
   const tailler = () => { L = innerWidth; H = innerHeight; rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.setSize(L, H, false); oeil.aspect = L / H; oeil.fov = 2 * Math.atan(H / 2 / LOIN) / D; oeil.updateProjectionMatrix(); for (const o of objets) { const b = o.bouton.getBoundingClientRect(); o.x = b.left + b.width / 2 - L / 2; o.y = H / 2 - b.top - b.height / 2; o.cote = b.width; } };
-  new ResizeObserver(tailler).observe(document.body); new ResizeObserver(tailler).observe(document.querySelector('main>img')); tailler();
+  new ResizeObserver(tailler).observe(document.body); new ResizeObserver(tailler).observe(document.querySelector('h1 img')); tailler();
 
   /* ---------- Le doigt, la souris, le clavier ---------- */
   const viser = e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('.plis button'); dessus = objets.find(o => o.bouton === b) ?? null; }, lacher = e => { if (e.pointerType !== 'mouse') dessus = null; };
