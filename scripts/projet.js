@@ -15,6 +15,10 @@
   };
   const matieres = p.matieres ? p.matieres.map((m, i) => `<i class="bande" data-sens="${i % 2 ? 1 : -1}" style="background-image:url(${src(m)})"></i>`).join('') : `<div class="toiles">${Array.from({ length: p.peintures ?? p.murs }, (_, i) => `<i style="background-image:url(${src((p.murs ? 'm' : 'p') + i)})"></i>`).join('')}</div>`;
 
+  // La direction artistique a son dossier par projet : projets/<id>/direction.js pose DIRECTION = { couleurs(aide), matieres(aide), pieces(aide), vivre(section, aide) } ; ce qu'il ne pose pas garde la forme commune
+  const D = typeof DIRECTION === 'undefined' ? {} : DIRECTION, aide = { p, R, src, img, calme, copier };
+  async function copier(code) { try { await navigator.clipboard.writeText(code); return true; } catch { return false; } }   // presse-papiers fermé : le code reste lisible
+
   document.title = `${p.nom}, le projet · Charles Clément`; document.documentElement.style.setProperty('--titre', p.police); document.documentElement.style.setProperty('--accent', p.accent); document.body.classList.toggle('est-haut', !!p.haut);
   document.body.innerHTML = `<p class="droits">Propriété intellectuelle de Charles Clément</p>
   <a class="retour" href="${R}${p.id === 'cab' ? '' : `#site-${p.id}`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg>Retour</a>
@@ -25,10 +29,10 @@
     <a class="voir" href="${p.site}" target="_blank" rel="noopener">Ouvrir le site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a>`)}
   ${zone(1, 'idee', `<h2 style="--accent:${p.fort ?? p.accent}">${p.idee.map(l => `<span data-large=".8">${l}</span>`).join('')}</h2><ul>${p.phrases.map(l => `<li>${l}</li>`).join('')}</ul>`)}
   ${zone(2, 'direction', `<h2 data-large=".74">${p.direction}</h2>
-    <h3>Les couleurs</h3><ul class="palette palette--${p.teinte}">${p.palette.map(([c, n, e], i) => `<li style="--c:${c};--e:${e}"><button type="button" data-code="${c}" aria-label="Copier ${n}, ${c}">${p.teinte === 'sauce' ? img(`bol${i}`, 'loading="lazy"') : p.teinte === 'pizza' ? img('mini', 'loading="lazy"') : ''}<i></i><span><b>${n}</b><small>${c}</small></span></button></li>`).join('')}</ul>
+    <h3>Les couleurs</h3>${D.couleurs?.(aide) ?? `<ul class="palette palette--${p.teinte}">${p.palette.map(([c, n, e], i) => `<li style="--c:${c};--e:${e}"><button type="button" data-code="${c}" aria-label="Copier ${n}, ${c}">${p.teinte === 'sauce' ? img(`bol${i}`, 'loading="lazy"') : p.teinte === 'pizza' ? img('mini', 'loading="lazy"') : ''}<i></i><span><b>${n}</b><small>${c}</small></span></button></li>`).join('')}</ul>`}
     <h3>Les lettres</h3><ul class="lettres">${p.lettres.map(([f, m, r, k]) => `<li><p data-large="${k}" style="font-family:${f.replace(/"/g, '\'')},sans-serif">${m}</p><span><b>${f.replace(/"/g, '')}</b>${r}</span></li>`).join('')}</ul>
-    <h3>Les matières</h3><div class="matieres">${matieres}</div>
-    <h3>Les pièces</h3><ul class="pieces">${p.pieces.map(x => PIECES[x[0]](x)).join('')}</ul>`)}
+    <h3>Les matières</h3>${D.matieres?.(aide) ?? `<div class="matieres">${matieres}</div>`}
+    <h3>Les pièces</h3>${D.pieces?.(aide) ?? `<ul class="pieces">${p.pieces.map(x => PIECES[x[0]](x)).join('')}</ul>`}`)}
   ${zone(3, 'ecrans', `<div class="tenue"><div class="legendes">${p.ecrans.map(([, t, d]) => `<div><h2>${t}</h2><p>${d}</p></div>`).join('')}</div>${mac(p.ecrans.map(([n]) => img(n, 'width="1360" height="850"')).join(''))}</div>`)}
   ${zone(4, 'tels', `<h2 data-large=".7">Dans la poche aussi</h2><ul>${p.tel.map(tel).join('')}</ul>`)}
   ${zone(5, 'fait', `<h2 data-large=".6">Ce que j’ai fait</h2><ul>${p.fait.map(([s, t, d]) => `<li><img src="${R}images/stickers/${s}.webp" width="256" height="256" alt="" loading="lazy" draggable="false"><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul><a class="tien" href="${R}#parler">On fait le tien ?</a>`)}
@@ -46,7 +50,9 @@
   if (!calme) setInterval(() => { for (const e of poses) if (vus.has(e)) { const k = +e.dataset.k, n = ((+e.dataset.i || 0) + 1) % (k * 2 - 2), q = n < k ? n : k * 2 - 2 - n; e.dataset.i = n; e.style.backgroundPosition = `${q / (k - 1) * 100}% 0`; } }, 420);
 
   /* ---------- Une couleur touchée se copie, sa forme rebondit ---------- */
-  document.querySelector('.palette').onclick = async e => { const b = e.target.closest('button'); if (!b) return; const s = b.querySelector('small'); try { await navigator.clipboard.writeText(b.dataset.code); s.textContent = 'Copié'; } catch { /* presse-papiers fermé : le code reste lisible */ } setTimeout(() => { s.textContent = b.dataset.code; }, 1100); if (!calme) b.animate([{ scale: 1 }, { scale: .93, rotate: '-1.5deg', offset: .3 }, { scale: 1.04, rotate: '1deg', offset: .65 }, { scale: 1 }], { duration: 460, easing: 'ease-out' }); };
+  document.querySelector('.palette')?.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const s = b.querySelector('small'); if (await copier(b.dataset.code)) s.textContent = 'Copié'; setTimeout(() => { s.textContent = b.dataset.code; }, 1100); if (!calme) b.animate([{ scale: 1 }, { scale: .93, rotate: '-1.5deg', offset: .3 }, { scale: 1.04, rotate: '1deg', offset: .65 }, { scale: 1 }], { duration: 460, easing: 'ease-out' }); });
+
+  D.vivre?.(document.querySelector('.z--direction'), aide);
 
   /* ---------- Le défilement ---------- */
   const ecrans = document.querySelector('.z--ecrans'), images = $$('.mac__vue img', ecrans), legendes = $$('.legendes>div', ecrans), tels = $$('.tel'), plat = document.querySelector('.z--accueil .mac'), bandes = $$('.bande'), voles = $$('.vole'), fin = document.querySelector('.suite'), finMac = $$('.suite .mac')[0], N = images.length; let vu = -1, demande = 0, avant = 0; ecrans.style.setProperty('--n', N); images.forEach((im, i) => { im.style.visibility = i ? 'hidden' : 'visible'; }); legendes[0].classList.add('est-ici');
