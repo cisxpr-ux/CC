@@ -5,7 +5,7 @@
 .z--direction .est-tire,.z--direction .est-tire *{cursor:grabbing}
 .z--direction :is(.est-3d,.depliant,.pendus) button{touch-action:pan-y}
 
-.z--direction :is(.telephones,.etagere){overflow:clip}
+.z--direction :is(.telephones,.depliant,.etagere){overflow:clip}
 
 /* Les couleurs : cinq iPhone (telephones.js). À plat : leur nom et leur code, sur leur couleur */
 .telephones{height:clamp(420px,46vw,720px)}

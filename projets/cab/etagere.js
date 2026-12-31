@@ -35,7 +35,7 @@ export async function etagere(zone, { src, calme }) {
       const debout = l / h < 1.35, champ = debout ? 4.36 : Math.max(2.02, 6.3 * h / l), W = champ * l / h, rangs = debout ? [[2, 1], [0, 3, 4]] : [[0, 1, 2, 3, 4]], places = [], haut = 1.72;
       rangs.forEach((rang, n) => { const y = debout ? (n ? -haut : 0) : -.72, large = rang.reduce((t, i) => t + objets[i].l, 0), marge = debout ? .13 : .55, air = Math.min(debout ? .3 : .62, (W - marge * 2 - large) / (rang.length - 1)); let x = -(large + air * (rang.length - 1)) / 2; planches[n].position.set(0, y - EP / 2, 0); for (const i of rang) { places[i] = { x: x + objets[i].l / 2, y: y + objets[i].h / 2, z: .1 }; x += objets[i].l + air; } });
       planches[1].visible = debout; const Z = debout ? 1.5 : 1, loupe = 1 / (1 - Z / (champ / 2 / Math.tan(Math.PI / 18)));   // devant, un objet paraît plus grand et plus loin du milieu : on le ramène au-dessus de sa place
-      return { champ, places, regard: [0, .16, 1], centre: debout ? -.3 : -.05, ecarter: (i, ici) => places[i].y - objets[i].h / 2 === places[ici].y - objets[ici].h / 2 ? Math.sign(places[i].x - places[ici].x) * (debout ? .08 : .22) : 0, devant: i => ({ x: places[i].x / loupe, y: places[i].y + .16, z: Z, s: debout ? 1.02 : 1.14 }) };
+      return { champ, places, regard: [0, .16, 1], centre: debout ? -.3 : -.05, ecarter: (i, ici) => places[i].y - objets[i].h / 2 === places[ici].y - objets[ici].h / 2 ? Math.sign(places[i].x - places[ici].x) * (debout ? 0 : .22) : 0, devant: i => ({ x: places[i].x / loupe, y: places[i].y + .16, z: Z, s: debout ? 1.02 : 1.14 }) };
     },
   });
   zone.classList.add('est-3d'); return r;
