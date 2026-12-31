@@ -1,5 +1,5 @@
-// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, elles tissent un rideau
-// à ses couleurs, et il s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
+// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, elles emplissent la vitre
+// à ses couleurs, et la matière s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
 // Derrière, on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
 // Tout suit le défilement, dans les deux sens. Les têtes et le glisser échangent les statues aussi.
 {
@@ -25,24 +25,28 @@
     const l = scene.clientWidth, h = scene.clientHeight; eclats.forEach((o, n) => o.s.firstChild.animate([{ transform: `translate(${(50 - o.x) / 100 * l}px,${(60 - o.y) / 100 * h}px) rotate(${o.tour * 9}deg) scale(.1)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }], { duration: 1000, delay: 330 + n * 25, easing: 'cubic-bezier(.2,1.25,.35,1)', fill: 'backwards' }));
   }
 
-  /* ---------- Riese se défait : la même matière en lettres que l'ouverture. Il s'efface de haut en bas ; chaque lettre s'envole d'où il s'efface et prend sa maille dans le rideau.
-     Le rideau : deux ailes, x0 de 0, au milieu, à 1, au mur. aile(v), la même ici et dans le shader : où en est son bord à la hauteur v ; le haut part d'abord, le bas suit en courbe. ---------- */
-  const aile = (v, o, t) => { const e = doux(borner(o * 1.5 - .5 * v ** 1.5)); return borner(e + Math.sin(v * 8 - t * 2.2) * .035 * Math.sin(Math.PI * e)); };
+  /* ---------- Riese se défait : la même matière en lettres que l'ouverture. Il s'efface de haut en bas ; chaque lettre s'envole d'où il s'efface et prend sa maille dans la vitre.
+     La matière emplit l'écran, jamais plus (3 h 28 : « quelque chose qui se matérialise dans l'écran ») : deux ailes, x0 de 0, au milieu, à 1, au mur. aile(v), la même ici et dans le shader : où en est son bord à la hauteur v ; le milieu part d'abord, le haut et le bas suivent en courbe. ---------- */
+  const aile = (v, o, t) => { const e = doux(borner(o * 1.55 - .55 * Math.abs(v * 2 - 1) ** 1.6)); return borner(e + Math.sin(v * 9 - t * 2.2) * .03 * Math.sin(Math.PI * e)); };
   const l = CabGlyphes(toile, `
-    attribute vec2 place, maille; attribute vec4 encre, sort; uniform vec2 taille; uniform mat3 plan; uniform float k, o, t, ppp, corps, grain;
+    attribute vec2 place, maille; attribute vec4 encre, sort; uniform vec2 taille; uniform mat3 plan, vitre; uniform float k, o, t, ppp, corps, grain;
     float doux(float x) { x = clamp(x, 0., 1.); return x * x * (3. - 2. * x); }
     void main() {
       float h = sort.x, v = maille.y, q = clamp((k * 1.62 - sort.y * .62 - h * .1) / .9, 0., 1.), vol = doux(q), arc = sin(vol * 3.1416);
-      float e = doux(o * 1.5 - .5 * pow(v, 1.5)), a = clamp(e + sin(v * 8. - t * 2.2) * .035 * sin(3.1416 * e), 0., 1.);
-      /* Les plis de l'étoffe : ils se serrent contre le mur en s'ouvrant */
-      float pli = sin(maille.x * 25. + v * 2.4 - t * 1.6), x = a + maille.x * (1. - a) + pli * .007 * (1. + a * 1.5), y = v + sin(maille.x * 7. + t * 1.5) * .009 + a * (1. - maille.x) * .05 * sin(v * 5. + t);
-      vec2 m = vec2(.5 + sort.z * .5 * x, y), but; vec3 w = plan * vec3(m, 1.); but = w.xy / w.z;
+      float e = doux(o * 1.55 - .55 * pow(abs(v * 2. - 1.), 1.6)), a = clamp(e + sin(v * 9. - t * 2.2) * .03 * sin(3.1416 * e), 0., 1.);
+      /* Un courant traverse la matière ; près du bord de l'aile, des lettres se détachent et filent vers le mur */
+      float bordure = smoothstep(.22, 0., maille.x) * sin(3.1416 * a), x = a + maille.x * (1. - a) + bordure * h * .16, courant = sin(maille.x * 5. * sort.z + v * 7. - t * 1.5) * .5 + sin(v * 13. - maille.x * 9. + t * 1.1) * .3 + sin((maille.x + v) * 21. + t * 2.3) * .2;
+      vec3 w = plan * vec3(.5 + sort.z * .5 * x, v, 1.); vec2 but = w.xy / w.z;
       vec2 p = mix(place, but, vol) + vec2(sort.z * (30. + h * 130.) * arc + sin(place.y * .03 + t * 2.) * 16. * arc, -(60. + h * 190.) * arc);
-      gl_Position = vec4(p.x / taille.x * 2. - 1., 1. - p.y / taille.y * 2., 0., 1.); gl_PointSize = ppp * mix(corps, grain * (1. + pli * .12), vol) * (1. + arc * .5);
-      float jour = .66 + .34 * pli, bond = step(.92, fract(h * 71. + floor(t * 2.4 + h * 9.) * .381));
+      gl_Position = vec4(p.x / taille.x * 2. - 1., 1. - p.y / taille.y * 2., 0., 1.); gl_PointSize = ppp * mix(corps, grain, vol) * (1. + arc * .5);
+      float jour = .6 + .4 * courant, bond = step(.92, fract(h * 71. + floor(t * 2.4 + h * 9.) * .381));
       rang = min(floor(clamp(encre.a * mix(1., .45 + .6 * jour, vol), 0., .999) * RAMPE) + bond, RAMPE - 1.); teinte = mix(encre.rgb, vec3(1.), arc * .25) * mix(1., .5 + .62 * jour, vol); penche = arc * (h - .5) * 5.;
-      voile = step(.0005, q) * mix(1., sort.w, smoothstep(.75, 1., vol)) * (1. - smoothstep(.975, 1., x) * vol) * (1. - smoothstep(.92, 1., a));
-    }`, ['taille', 'plan', 'k', 'o', 't', 'ppp', 'corps', 'grain'], [['place', 2], ['maille', 2], ['encre', 4], ['sort', 4]]);
+      /* Tout se passe dans la vitre : rien ne dépasse sur la barre ni sur les bords ; en bas, la statue est devant */
+      vec3 z = vitre * vec3(p, 1.); vec2 ou = z.xy / z.z; float dans = step(.008, ou.y) * step(.004, ou.x) * step(ou.x, .996) * max(step(ou.y, .996), 1. - step(.55, vol));
+      voile = dans * step(.0005, q) * mix(1., sort.w, smoothstep(.75, 1., vol)) * (1. - smoothstep(.975, 1., x) * vol) * (1. - smoothstep(.92, 1., a));
+    }`, ['taille', 'plan', 'vitre', 'k', 'o', 't', 'ppp', 'corps', 'grain'], [['place', 2], ['maille', 2], ['encre', 4], ['sort', 4]]);
+  // La projection, et son inverse, qui dit où une lettre tombe dans la vitre
+  const projeter = () => { const [a, b, c, d, e, f, g, h, i] = plan(), A = e * i - f * h, B = f * g - d * i, C = d * h - e * g, n = a * A + b * B + c * C; l.g.uniformMatrix3fv(l.u.plan, false, [a, b, c, d, e, f, g, h, i]); l.g.uniformMatrix3fv(l.u.vitre, false, [A, c * h - b * i, b * f - c * e, B, a * i - c * g, c * d - a * f, C, b * g - a * h, a * e - b * d].map(v => v / n)); };
   let lue = null; const taille = () => `${toile.clientWidth}x${toile.clientHeight}`, preparer = () => { if (l && ici === 1 && lue !== taille()) { lue = taille(); lire(); } };
   // Le shell penche : ses quatre coins à l'écran donnent la projection exacte, du carré de l'étoffe à la vitre
   const plan = () => {
@@ -57,7 +61,7 @@
     const l0 = vue.clientWidth, h0 = vue.clientHeight, g = Math.sqrt(l0 * h0 / (eux.length * .94) / 1.4), G = Math.ceil(l0 / g / 2) * 2, N = Math.ceil(h0 / g / 1.4), mailles = Array.from({ length: G * N }, (_, k) => ({ x: (k % G + .5) / G, y: (Math.floor(k / G) + .5) / N, prise: false })), haut = [...eux].sort((p, q) => p.y - q.y), d = [];
     for (let r = 0; r < N; r++) { const e = haut.slice(Math.round(r / N * haut.length), Math.round((r + 1) / N * haut.length)).sort((p, q) => p.x - q.x); e.forEach((x, n) => { x.m = mailles[r * G + Math.min(G - 1, Math.floor((n + .5) / e.length * G))]; }); for (let q = e.length; q < G; q++) { const x = { ...e[q % e.length], h: (q * .618) % 1 }; e.push(x); eux.push(x); } e.forEach((x, n) => { x.m = mailles[r * G + n % G]; }); }
     for (const e of eux) { const cote = e.m.x < .5 ? -1 : 1, garde = e.m.prise ? 0 : 1; e.m.prise = true; d.push(e.x, e.y, Math.abs(e.m.x - .5) * 2, e.m.y, ...e.encre, e.plein, e.h, e.v, cote, garde); }
-    toile.width = L * ppp; toile.height = H * ppp; l.charger(d); l.g.uniform2f(l.u.taille, L, H); l.g.uniform1f(l.u.ppp, ppp); l.g.uniform1f(l.u.corps, ch * 1.4); l.g.uniform1f(l.u.grain, h0 / N * 1.42); l.g.uniformMatrix3fv(l.u.plan, false, plan()); l.g.uniform1f(l.u.k, 0); l.dessiner();   // un premier dessin, caché : la carte graphique est prête
+    toile.width = L * ppp; toile.height = H * ppp; l.charger(d); l.g.uniform2f(l.u.taille, L, H); l.g.uniform1f(l.u.ppp, ppp); l.g.uniform1f(l.u.corps, ch * 1.4); l.g.uniform1f(l.u.grain, h0 / N * 1.42); projeter(); l.g.uniform1f(l.u.k, 0); l.dessiner();   // un premier dessin, caché : la carte graphique est prête
   }
 
   /* ---------- Le défilement mène tout ---------- */
@@ -66,10 +70,10 @@
     const v = q < .14 ? 0 : 1; if (v !== voulu) { voulu = v; aller(v, v ? 1 : -1); } if (q > .29 && ici !== 1) aller(1);
     part += (borner((q - .3) / .36) - part) * vite; defile += (doux(borner((q - .68) / .3)) - defile) * vite; if (part < .0005) part = 0;
     page.style.transform = `translate3d(0,${-defile * Math.max(0, page.offsetHeight - vue.clientHeight)}px,0)`;
-    // tisse : 0, Riese entier ; 1, le rideau est fermé. ouvre : les deux ailes ; le fond du shell se découpe sur leur bord
-    const tisse = borner(part / .58), ouvre = borner((part - .6) / .4), h = t / 1000; if (ouvre !== avantOuvre || (ouvre > 0 && ouvre < 1)) { avantOuvre = ouvre; const bord = Array.from({ length: 25 }, (_, n) => [aile(n / 24, ouvre, h) * 100, n / 24 * 100]); portes.forEach((p, n) => { p.style.clipPath = ouvre ? `polygon(${bord.map(([x, y]) => `${(n ? x : 100 - x).toFixed(2)}% ${y.toFixed(1)}%`).join(',')},${n ? '101% 100%,101% 0' : '-1% 100%,-1% 0'})` : ''; p.style.visibility = ouvre >= 1 ? 'hidden' : ''; }); }
+    // tisse : 0, Riese entier ; 1, la vitre est pleine. ouvre : les deux ailes ; le fond du shell se découpe sur leur bord
+    const tisse = borner(part / .58), ouvre = borner((part - .6) / .4), h = t / 1000; if (ouvre !== avantOuvre || (ouvre > 0 && ouvre < 1)) { avantOuvre = ouvre; const bord = Array.from({ length: 25 }, (_, n) => [aile(n / 24, ouvre, h) * 100, n / 24 * 100]); portes.forEach((p, n) => { p.style.clipPath = ouvre ? `polygon(${bord.map(([x, y]) => `${(n ? x + 1.6 : 98.4 - x).toFixed(2)}% ${y.toFixed(1)}%`).join(',')},${n ? '101% 100%,101% 0' : '-1% 100%,-1% 0'})` : ''; p.style.visibility = ouvre >= 1 ? 'hidden' : ''; }); }
     const ligne = tisse * 172, im = corps.firstChild; im.style.maskImage = part && ici === 1 ? `linear-gradient(180deg,transparent ${ligne - 3}%,#000 ${ligne + 5}%)` : ''; scene.style.visibility = tisse >= 1 ? 'hidden' : ''; rang.style.opacity = 1 - borner(part * 5); rang.style.visibility = part > .2 ? 'hidden' : '';
-    if (l) { toile.style.visibility = part > 0 && part < 1 ? 'visible' : 'hidden'; if (part > 0 && part < 1 && ici === 1) { preparer(); l.g.uniformMatrix3fv(l.u.plan, false, plan()); l.g.uniform1f(l.u.k, tisse); l.g.uniform1f(l.u.o, ouvre); l.g.uniform1f(l.u.t, h); l.dessiner(); } }
+    if (l) { toile.style.visibility = part > 0 && part < 1 ? 'visible' : 'hidden'; if (part > 0 && part < 1 && ici === 1) { preparer(); projeter(); l.g.uniform1f(l.u.k, tisse); l.g.uniform1f(l.u.o, ouvre); l.g.uniform1f(l.u.t, h); l.dessiner(); } }
     const droit = 1 - borner(part * 8); corps.style.transform = `rotateY(${m.x * 14 * droit}deg) rotateX(${-m.y * 6 * droit}deg) translate3d(${m.x * -12 * droit}px,0,0)`;
     eclats.forEach((o, n) => { o.s.style.transform = `translate3d(${m.x * -40 * o.z}px,${Math.sin(t / 1400 + n * 1.7) * 8 * o.z - part * 260 * o.z}px,0) rotate(${o.tour + Math.sin(t / 2300 + n) * 9 + part * 120}deg)`; o.s.firstChild.style.opacity = 1 - borner(part * 1.8); });
     if (!calme) demande = requestAnimationFrame(vivre);

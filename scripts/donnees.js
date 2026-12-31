@@ -30,8 +30,8 @@ const FAMILLES = { tout: 'Tout', manger: 'Manger', boire: 'Boire', jouer: 'Jouer
 // garde : le clip reste derrière un flou et un cadenas ; le message est dans index.html (.respect)
 // Les clips : filmés image par image (README), pour ne jamais ramer chez le visiteur
 const APPLIS = [
-  { nom: 'Dinislam', dit: 'Le Coran, en vrai livre.', film: 'coran', accent: '#4fd0b0', garde: 'Propriété à respecter' },
-  { nom: 'Le carnet', dit: 'Tes notes, sur du papier.', film: 'carnet', accent: '#f0a5b4' },
+  { nom: 'Dinislam', dit: 'Une application avec le Coran intégré et plein de belles fonctionnalités.', film: 'coran', accent: '#4fd0b0', garde: 'Propriété à respecter' },
+  { nom: 'Le carnet', dit: 'Tes notes, sur du papier en 3D.', film: 'carnet', accent: '#f0a5b4' },
 ];
 
 // L'agence : trois offres, montrées par de vrais écrans. ecrans : [image, forme (large ou haute)]
@@ -44,7 +44,7 @@ const SAVOIR = [
   ['burger-scandal', 'Direction artistique', 'Une par maison.'],
   ['orangina', 'Vraie 3D', 'Ton produit, à tourner.'],
   ['playstation-5', 'Boutiques', 'WordPress et WooCommerce.'],
-  ['nintendo-switch', 'Applications', 'Sur le web ou sur Mac.'],
+  ['iphone-15', 'Applications', 'Ordinateur et téléphone.'],
 ];
 const ETAPES = [['On se parle', 'Ton commerce, tes envies.'], ['Tu vois ta maquette', 'Un vrai site, à essayer.'], ['On l’ajuste', 'Jusqu’à ce qu’il te ressemble.'], ['Il est en ligne', 'Et tu gardes la main.']];
 const ENVIES = ['Un site animé', 'De la 3D', 'Une commande en ligne', 'Une boutique', 'Une application'];
@@ -68,8 +68,8 @@ const MENU = [
     { id: 'figurines', nom: 'Figurines', mot: 'Tes personnages sculptés', photo: 'images/figurines/riese-tete.webp', couleur: '#0f8f86', lien: '#wokp', vue: ['objet', 'images/figurines/riese.webp'] },
   ] },
   { id: 'applis', nom: 'Applis', lignes: [
-    { id: 'dinislam', nom: 'Dinislam', mot: 'Le Coran, en vrai livre', photo: 'images/affiches/coran.webp', couleur: '#0b7480', lien: '#applis', vue: ['ecran', 'images/affiches/coran.webp'] },
-    { id: 'carnet', nom: 'Le carnet', mot: 'Tes notes, sur du papier', photo: 'images/affiches/carnet.webp', couleur: '#b2445a', lien: '#applis', vue: ['ecran', 'images/affiches/carnet.webp'] },
+    { id: 'dinislam', nom: 'Dinislam', mot: 'Ordinateur et téléphone', photo: 'images/affiches/coran.webp', couleur: '#0b7480', lien: '#applis', vue: ['ecran', 'images/affiches/coran.webp'] },
+    { id: 'carnet', nom: 'Le carnet', mot: 'Ordinateur et téléphone', photo: 'images/affiches/carnet.webp', couleur: '#b2445a', lien: '#applis', vue: ['ecran', 'images/affiches/carnet.webp'] },
   ] },
   { id: 'contact', nom: 'Contact', lignes: [
     { id: 'parler', nom: 'Parler de ton site', mot: 'On commence quand tu veux', photo: o_('the-turc'), couleur: '#c23a1b', lien: '#parler', vue: ['objet', o_('the-turc')] },

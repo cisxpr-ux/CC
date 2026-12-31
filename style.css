@@ -94,6 +94,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .fenetre{--barre:42px;--verre:255 240 214;position:relative;padding:10px;border-radius:29px;background:rgb(var(--verre)/.15);box-shadow:inset 0 0 0 1px rgb(var(--verre)/.26);transform-style:preserve-3d;transform:rotateY(calc(-17deg*var(--s,1) + var(--p,0)*10deg*var(--s,1))) rotateX(calc(5deg - var(--p,0)*9deg)) rotateZ(calc(1.4deg*var(--s,1)));transition:transform .7s var(--glisse)}
 .fenetre::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgb(var(--verre)/.2);transform:translateZ(-14px)}
 .page .fenetre{--verre:92 74 40}
+/* Le cadre à quatre poignées, comme dans un outil de dessin, à la couleur du site */
+.echelle{position:absolute;inset:-17px;border:1.5px solid var(--accent);pointer-events:none;transition:opacity .3s}
+.echelle i{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--accent)}
+.echelle i:nth-child(1){left:-7px;top:-7px}.echelle i:nth-child(2){right:-7px;top:-7px}.echelle i:nth-child(3){right:-7px;bottom:-7px}.echelle i:nth-child(4){left:-7px;bottom:-7px}
+.est-dedans .echelle{opacity:0}
+@media(max-width:760px){.echelle{inset:-12px}.echelle i{width:10px;height:10px}}
 .fenetre__corps{position:relative;border-radius:19px;overflow:hidden;background:#101114}
 .fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);padding:0 14px;font-size:13px;color:#c9ccd3;background:#101114}
 .fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
@@ -127,24 +133,26 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .sites__voile{position:fixed;z-index:29;inset:0;background:var(--nuit);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .sites__voile.est-la{opacity:.94;visibility:visible;transition-delay:0s}
 .dedans{overflow:hidden}
-.dedans .barre,.dedans .trace{visibility:hidden}
+.dedans .barre{visibility:hidden}
 @media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:44px;align-content:center}.site--gauche .site__dit{order:0}.site__scene,.site--gauche .site__scene{width:min(80%,26svh);justify-self:center}.fenetre__vue{background-image:var(--tel)}.site__dit p{margin:10px 0 20px}}
 
-/* ---------- Le curseur de CIS et sa traînée ---------- */
+/* ---------- SEA : le curseur, son nom, sa traînée ---------- */
 main{position:relative}
 .trace{position:absolute;z-index:8;inset:0;overflow:hidden;pointer-events:none;transition:opacity .5s}
-.avant-entree .trace{opacity:0}
-.trace path{fill:none;stroke:#8f6bff;stroke-linecap:round;stroke-linejoin:round}
-.trace__fait{stroke-width:2;opacity:.5}
-.trace__vif{stroke-width:calc(1.5px + var(--n)*1.5px);opacity:calc(.12 + var(--n)*.16)}
+.avant-entree .trace,.dedans .trace{opacity:0}
+.trace svg{position:absolute;width:0;height:0;visibility:hidden}
+.trace canvas{position:absolute;left:0;top:0;width:100%}
 .trace__curseur{position:absolute;left:0;top:0;width:0;height:0}
-.trace__curseur img{position:absolute;left:-13px;top:-11px;width:64px;max-width:none;height:64px}
-.trace__curseur span{position:absolute;left:26px;top:30px;height:30px;padding:0 13px;border-radius:11px;background:#6e4cc4;color:#fff;font-size:15px;font-weight:700;line-height:30px;white-space:nowrap;opacity:0;transition:opacity .2s}
-.trace__curseur.en-route span{opacity:1}
-.trace__curseur.a-gauche span{left:auto;right:12px}
-.trace__curseur i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #a98bff;animation:onde .6s var(--glisse) both}
+.trace__curseur img{position:absolute;left:-9.3px;top:-10px;width:32px;max-width:none;height:32px;transform-origin:9.3px 10px}
+.trace__curseur span{position:absolute;left:0;top:19px;display:flex;translate:-50% 0;height:24px;padding:0 9px;border-radius:9px;background:#17181b;font:900 13px/24px Anybody,Impact,sans-serif;font-stretch:104%;letter-spacing:.05em}
+.trace__curseur b{font-weight:inherit;background:linear-gradient(90deg,#9f7bff,#ff5ca8,#ff8a4c,#ffc93c,#36d3d6,#9f7bff) 0 0/500% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sea-couleur 5s linear infinite,sea-saut 2.6s ease-in-out infinite}
+.trace__curseur b:nth-child(2){animation-delay:-.7s,.14s}.trace__curseur b:nth-child(3){animation-delay:-1.4s,.28s}
+@keyframes sea-couleur{to{background-position:-500% 0}}
+@keyframes sea-saut{0%,70%,100%{transform:none}82%{transform:translateY(-3px)}92%{transform:translateY(1px)}}
+.trace__curseur i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2.5px solid #c45cf6;animation:onde .6s var(--glisse) both}
 @keyframes onde{from{transform:scale(.2)}to{transform:scale(1.5);opacity:0}}
-@media(max-width:760px){.trace__curseur img{width:46px;height:46px;left:-9px;top:-8px}.trace__curseur span{left:18px;top:22px;height:25px;line-height:25px;font-size:13px;padding:0 10px}}
+@media(max-width:1100px){.trace__curseur span{opacity:0;transition:opacity .2s}.trace__curseur.en-route span{opacity:1}}
+@media(prefers-reduced-motion:reduce){.trace__curseur b{animation:none}}
 
 /* ---------- WoKp : les statues devant le shell, puis dedans ---------- */
 .wokp{--fond:#24182f;--accent:#ffd029;position:relative;height:620vh;background:var(--fond)}
@@ -197,17 +205,33 @@ main{position:relative}
 .sphere__barre [aria-pressed=true]{background:#fff;color:var(--encre)}
 .sphere__barre [data-fait=ranger]{background:var(--braise);color:var(--encre)}
 @media(max-width:760px){.sphere__barre button{padding:0 14px;font-size:16px}}
+/* Le choix : des autocollants, comme l'Indécis de Hashtag, et une goutte d'eau qui va de l'un à l'autre */
+.est-boule .sphere__barre{width:min(660px,calc(100% - 20px));height:136px;bottom:clamp(8px,2.4svh,26px);border-radius:0;background:none;overflow:visible;transition:none}
+.sphere__barre [data-pour=boule]{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+.sphere__barre [data-filtre]{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:5px;height:100%;padding:0;border-radius:0;background:none;color:#7f848e;font:400 clamp(14px,1.45vw,20px)/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase;transition:color .3s}
+.sphere__barre [data-filtre][aria-pressed=true]{background:none;color:#fff}
+.vignette{position:relative;display:grid;width:min(112px,24vw)}
+.vignette img{grid-area:1/1;width:100%;height:auto;transition:scale .4s cubic-bezier(.2,.9,.3,1.5),rotate .4s cubic-bezier(.2,.9,.3,1.5)}
+.vignette img:first-child{scale:.82}
+.vignette img:last-child,[aria-pressed=true]>.vignette img:first-child{visibility:hidden}
+[aria-pressed=true]>.vignette img:last-child{visibility:visible;scale:1.1;rotate:-3deg}
+.eau{position:absolute;inset:-60px 0 -26px;filter:url(#eau);pointer-events:none}
+.eau>*{position:absolute;left:0;top:calc(50% + 19px);background:#2b8cff}
+.eau>i{width:var(--goutte,140px);height:132px;border-radius:47% 53% 50% 50%/56% 58% 42% 44%}
+.eau>b{border-radius:50%;margin-top:-34px}
+@media(max-width:760px){.est-boule .sphere__barre{height:112px}.eau>i{height:112px}}
 
 /* ---------- Les applis ---------- */
 .applis{--fond:var(--papier);position:relative;margin-top:clamp(48px,8.4vw,120px);padding:clamp(64px,9vw,130px) var(--cote) clamp(90px,11vw,170px);background:var(--fond);color:var(--encre)}
-.applis__pages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,6vw,100px);margin-top:clamp(50px,6vw,90px);padding-inline:15px}
+.applis__dit{margin-top:16px;color:var(--doux-clair)}
+.applis__pages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,7vw,110px);margin-top:clamp(50px,6vw,90px);padding-inline:34px}
 .page video{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
 .page{perspective:1500px}
 .page:nth-child(1){--s:-.8}.page:nth-child(2){--s:.8}
 @media(max-width:760px){.page:nth-child(1){--s:-.5}.page:nth-child(2){--s:.5}}
 .page figcaption{margin-top:38px}
-.page p{margin-top:6px;color:var(--doux-clair)}
-@media(max-width:760px){.applis__pages{grid-template-columns:1fr;padding-inline:10px}}
+.page p{margin-top:6px;color:var(--doux-clair);text-wrap:balance}
+@media(max-width:760px){.applis__pages{grid-template-columns:1fr;padding-inline:14px}}
 
 /* Un clip gardé : flou, cadenas en autocollant (le style de Hashtag), et un mot au toucher */
 .garde{position:absolute;inset:42px 0 0;width:100%;display:grid;align-content:center;justify-items:center;background:rgb(6 38 37/.42);backdrop-filter:blur(13px) saturate(1.25);-webkit-backdrop-filter:blur(13px) saturate(1.25);color:#fff}

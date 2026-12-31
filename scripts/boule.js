@@ -5,7 +5,7 @@
 // Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle s'envole).
 // Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur tous les écrans.
 {
-  document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false">${nom}</button>`).join('');
+  document.querySelector('.boule [data-pour=boule]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false"><span class="vignette"><img src="images/choix/${cle}.webp" alt="" width="360" height="260" draggable="false"><img src="images/choix/${cle}-pris.webp" alt="" width="360" height="260" draggable="false"></span>${nom}</button>`).join('') + '<div class="eau" aria-hidden="true"><i></i><i></i><i></i></div>';
   document.querySelector('.boule .cache').innerHTML = OBJETS.map((o, i) => `<li><button type="button" data-objet="${i}">${o.nom}</button></li>`).join('');
   const zone = document.querySelector('.boule'), toile = zone.querySelector('.sphere__toile'), g = toile.getContext('2d'), barre = zone.querySelector('.sphere__barre'), fiche = zone.querySelector('.sphere__fiche');
   const objets = OBJETS, boite = { ouvert: 'images/objets/coffret-ouvert.webp', couvercle: 'images/objets/couvercle.webp', ferme: 'images/objets/coffret-nu.webp' }, CALME = matchMedia('(prefers-reduced-motion: reduce)').matches, GRILLE = n => ({ x: (n > 40 ? 21 : n > 24 ? 23 : 31) * Math.PI / 180, y: (n > 40 ? 17.5 : 24) * Math.PI / 180, rangs: n > 40 ? 3 : 1 }), BORD = 80 * Math.PI / 180;
@@ -31,10 +31,10 @@
 
   function tailler() {
     L.l = zone.clientWidth; L.h = zone.clientHeight; L.dpr = Math.min(devicePixelRatio || 1, 2); toile.width = L.l * L.dpr; toile.height = L.h * L.dpr;
-    const r = Math.min(L.h * .33, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .35), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .535, pris: Math.min(L.h * .36, L.l * .6, 330) });
+    const r = Math.min(L.h * .3, L.l * .43); Object.assign(L, { rx: r, ry: Math.min(r * 1.1, L.h * .275), mur: Math.min(L.h * .284, L.l * .36), y: L.h * .485, pris: Math.min(L.h * .36, L.l * .6, 330) });
     zone.style.setProperty('--pris', `${L.pris}px`);
     
-    decor = null; mesurerBarre(); dessiner();
+    decor = null; mesurerBarre(); mouiller(true); dessiner();
   }
 
   // --- Le fond : des courbes de niveau, à peine là, calculées une fois ---
@@ -119,10 +119,20 @@
   }
   function reveiller() { if (!visible) return; if (CALME) { proche = versProche; devant = pris && !pris.part ? 1 : 0; if (pris?.part) { pris = null; etat(); } souffle = 2; ancienne = null; if (glisse) { centre.x = glisse.x; centre.y = glisse.y; glisse = null; } if (range >= 0) { range = -1; zone.classList.remove('est-rangement'); } dessiner(); } else if (!image) { avant = performance.now(); image = requestAnimationFrame(tourner); } }
 
+  // --- L'eau : sous le choix, une goutte. On change : elle s'étire, laisse deux gouttes qui la rattrapent, éclabousse en arrivant (le filtre #eau les fond ensemble) ---
+  const eau = barre.querySelector('.eau'), gouttes = [...eau.children].map((e, i) => ({ e, x: 0, v: 0, raide: [230, 120, 74][i], frein: [19, 15, 12][i] })); let vise = 0, coule = 0, avantEau = 0;
+  function mouiller(net) {
+    const b = barre.querySelector('[data-filtre][aria-pressed=true]'); if (!b?.offsetWidth) return; const x = b.offsetLeft + b.offsetWidth / 2, sens = Math.sign(x - vise), bouge = Math.abs(x - vise) > 4; vise = x; eau.style.setProperty('--goutte', `${Math.min(b.offsetWidth * .96, 150)}px`);
+    if (net || CALME) { gouttes.forEach(o => { o.x = vise; o.v = 0; }); poserEau(); return; } if (!coule) { avantEau = performance.now(); coule = requestAnimationFrame(couler); }
+    if (bouge) setTimeout(() => { for (let i = 0; i < 9; i++) { const d = document.createElement('b'), a = (i / 8 - .5) * 2.5, h = 26 + (i * 37 % 42), l = Math.sin(a) * (54 + i * 13 % 40) + sens * 22, t = 7 + i * 5 % 11; d.style.cssText = `left:${x}px;width:${t}px;height:${t}px`; eau.append(d); d.animate([{ transform: 'translate(-50%,-50%) scale(1.3)' }, { transform: `translate(calc(-50% + ${l * .6}px),${-h - 40}px) scale(1)`, offset: .42, easing: 'cubic-bezier(.4,0,.9,.5)' }, { transform: `translate(calc(-50% + ${l}px),${24}px) scale(.2)` }], { duration: 620 + i * 26, easing: 'cubic-bezier(.1,.7,.4,1)' }).finished.then(() => d.remove()); } }, 210);
+  }
+  const poserEau = () => gouttes.forEach(({ e, x, v }, i) => { const s = Math.min(.42, Math.abs(v) / 2600); e.style.transform = `translate(${x}px,-50%) translateX(-50%) scale(${(1 + s) * [1, .62, .36][i]},${(1 - s * .62) * [1, .62, .36][i]})`; });
+  function couler(t) { const dt = Math.min((t - avantEau) / 1000, .034); avantEau = t; let vit = false; for (const o of gouttes) { for (let i = 0; i < 4; i++) { o.v += ((vise - o.x) * o.raide - o.v * o.frein) * dt / 4; o.x += o.v * dt / 4; } if (Math.abs(vise - o.x) > .3 || Math.abs(o.v) > 4) vit = true; } poserEau(); coule = vit ? requestAnimationFrame(couler) : 0; }
+
   // --- Les gestes ---
   function filtrer(cle) {
     if (cle === choix) return; ancienne = { liste, rangs }; choix = cle; liste = objets.map((o, i) => i).filter(i => cle === 'tout' || objets[i].famille === cle); rangs = GRILLE(liste.length).rangs; souffle = 0; centre.vy = 0; glisse = { x: centre.x, y: Math.round(centre.y) };
-    zone.querySelectorAll('[data-filtre]').forEach(f => f.setAttribute('aria-pressed', f.dataset.filtre === cle)); reveiller();
+    zone.querySelectorAll('[data-filtre]').forEach(f => f.setAttribute('aria-pressed', f.dataset.filtre === cle)); mouiller(); reveiller();
   }
   function approcher(c, r) { versProche = 1; centre.vx = centre.vy = 0; glisse = { x: c ?? Math.round(centre.x), y: r ?? Math.round(centre.y) }; etat(); reveiller(); }
   function reculer() { versProche = 0; glisse = { x: centre.x, y: Math.round(centre.y) }; etat(); reveiller(); }

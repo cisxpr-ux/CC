@@ -9,7 +9,7 @@
   zone.innerHTML = SITES.map((s, i) => `<article class="site site--${i % 2 ? 'gauche' : 'droite'}" id="site-${s.id}" data-etape="${s.nom}" data-cote="${i % 2 ? 'droite' : 'gauche'}" style="--fond:${s.fond};--accent:${s.accent};--sur:${s.sur};--police:'${s.police}';--facteur:${s.taille}">
     <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="${['M0 120V62C190 8 372 4 566 46s352 62 540 22 254-62 334-34v86z', 'M0 120V40c150-44 330-32 520 14s338 60 520 20S1330 6 1440 44v76z', 'M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z'][i % 3]}"/></svg>
     <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p><button class="appel" type="button">Visiter</button></div>
-    <div class="site__scene"><div class="fenetre"><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${s.nom}</span><button type="button" class="fenetre__sortir">Sortir</button></div>
+    <div class="site__scene"><div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${s.nom}</span><button type="button" class="fenetre__sortir">Sortir</button></div>
       <div class="fenetre__vue" style="--pc:url(images/loaders/${s.id}-pc.webp);--tel:url(images/loaders/${s.id}-tel.webp)"></div><button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button></div></div></div>
   </article>`).join('') + '<div class="sites__voile"></div>';
   const voile = zone.querySelector('.sites__voile');
