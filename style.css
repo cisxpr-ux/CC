@@ -350,7 +350,7 @@ main{position:relative}
 .eclat{position:absolute;translate:-50% -50%;will-change:transform}
 .eclat img{width:100%;height:auto}
 .wokp__lettres{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none;visibility:hidden}
-/* À gauche, ce que c'est ; à droite, les deux pochons de sa boutique : celui qui est là sort la tête du sien */
+/* À gauche, ce que c'est ; à droite, les deux pochons de sa boutique : chacun se cache derrière le sien */
 .wokp__dit{position:absolute;z-index:4;left:var(--cote);top:50%;translate:0 -50%}
 .wokp__dit h2{font:400 clamp(34px,3.5vw,58px)/1 Ultra,Georgia,serif;letter-spacing:0}
 .wokp__dit p{margin:14px 0 26px;font-size:16px;white-space:nowrap}
@@ -358,18 +358,17 @@ main{position:relative}
 .plaque{position:relative;display:inline-grid;place-items:center;height:52px;padding:0 30px;border:3px solid #1b1d21;border-radius:18px 4px 14px 6px;background:radial-gradient(circle at 13px 50%,#1b1d21 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 13px) 50%,#1b1d21 0 2px,transparent 2.5px),#ffd93b;color:#1b1d21;font:400 13px/1 Ultra,Georgia,serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;rotate:-1deg;transform-style:preserve-3d;transition:translate .12s}
 .plaque::before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:#0c0812;transform:translate3d(5px,5px,-1px);transition:transform .12s}
 .plaque:active{translate:5px 5px}.plaque:active::before{transform:translate3d(0,0,-1px)}
-.wokp__rang{position:absolute;z-index:4;right:max(var(--cote),92px);top:50%;translate:0 -50%;display:grid;gap:30px}
-.wokp__rang button{position:relative;width:118px;rotate:-4deg;transition:transform .5s cubic-bezier(.2,1.5,.35,1)}
+.wokp__rang{position:absolute;z-index:4;right:max(var(--cote),112px);top:50%;translate:0 -50%;display:grid;gap:30px}
+.wokp__rang button{position:relative;width:104px;rotate:-4deg;transition:transform .5s cubic-bezier(.2,1.5,.35,1)}
 .wokp__rang button+button{rotate:4deg}
-.wokp__rang button>img{display:block;width:100%;height:auto}
-.wokp__rang span{position:absolute;inset:0;clip-path:polygon(11% 27%,34% 23%,62% 26%,88% 25%,86% 58%,80% 85%,50% 90%,17% 84%);transition:clip-path .5s var(--glisse)}
-.wokp__rang span img{position:absolute;left:13%;top:26%;width:74%;height:auto;transition:transform .5s cubic-bezier(.2,1.5,.35,1)}
+.wokp__rang button>img{position:relative;display:block;width:100%;height:auto}
+.wokp__rang .wokp__corps{position:absolute;top:50%;max-width:none;translate:var(--cache) -50%;transition:translate .6s cubic-bezier(.2,1.4,.35,1)}
+.cache-purple .wokp__corps{right:0;width:112%;--cache:-22%}.cache-riese .wokp__corps{left:0;width:84%;--cache:52%}
 .wokp__rang [aria-pressed=true]{transform:scale(1.08)}
-.wokp__rang [aria-pressed=true] span{clip-path:polygon(-10% -40%,34% -40%,62% -40%,110% -40%,88% 58%,80% 85%,50% 90%,17% 84%)}
-.wokp__rang [aria-pressed=true] span img{transform:translateY(-34%) scale(1.12)}
+.cache-purple[aria-pressed=true] .wokp__corps{--cache:-39%}.cache-riese[aria-pressed=true] .wokp__corps{--cache:69%}
 @media(min-width:1301px){.wokp__scene{width:calc(var(--w)*.84)}}
 @media(max-width:1300px){.wokp__cadre{padding-bottom:128px;align-content:center}.wokp__dit{left:0;right:0;top:auto;bottom:max(18px,2.6svh);translate:none;display:grid;justify-items:center}.wokp__dit h2{display:none}.wokp__dit p{margin:0 0 14px}.wokp__rang{left:50%;right:auto;top:auto;bottom:max(16px,2.4svh);translate:-50% 0;display:flex;gap:252px}.wokp__rang button{width:62px}}
-@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(133vw,62svh)}.wokp__fenetre{--s:.5}.figurine{height:auto;width:56%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}.wokp__rang{gap:228px}.wokp__rang button{width:56px}.plaque{padding:0 24px;font-size:12px}}
+@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(133vw,62svh)}.wokp__fenetre{--s:.5}.figurine{height:auto;width:56%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}.wokp__rang{gap:218px}.wokp__rang button{width:46px}.plaque{padding:0 24px;font-size:12px}}
 
 /* ---------- La boule d'objets (outils/sites/pieces/sphere de SEA) ---------- */
 .boule{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--nuit)}
