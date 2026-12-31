@@ -30,8 +30,9 @@ function BUREAU(boite, lancer) {
     for (const s of etincelles) { g.globalAlpha = borner(1 - s.t / s.d); g.fillStyle = s.c; g.font = `800 ${s.g}px ui-monospace,"SF Mono",Menlo,monospace`; g.fillText(s.s, s.x, s.y); } g.globalAlpha = 1;
   }
   const cligner = () => { clin = 0; const x = P[0] + OEIL.x; for (let i = 0; i < 9; i++) { const a = -Math.PI * (.06 + .5 * i / 8), v = 130 + 150 * Math.random(); etincelles.push({ x: x + 18, y: OEIL.y, vx: Math.cos(a) * v * gros, vy: Math.sin(a) * v * gros, t: 0, d: .5 + Math.random() * .4, c: TEINTES[i % 6], s: PLEINES[i % 7], g: (24 + Math.random() * 14) * gros }); } };
-  /* La projection de l'écran penché, du rectangle de la boîte à ses quatre coins */
-  const plan = ([A, B, C, D], l, h) => { const e = [0, 1].map(i => A[i] - B[i] + C[i] - D[i]), u = [0, 1].map(i => B[i] - C[i]), v = [0, 1].map(i => D[i] - C[i]), n = u[0] * v[1] - v[0] * u[1], p = (e[0] * v[1] - v[0] * e[1]) / n, q = (u[0] * e[1] - e[0] * u[1]) / n; return `matrix3d(${[(B[0] - A[0] + p * B[0]) / l, (B[1] - A[1] + p * B[1]) / l, 0, p / l, (D[0] - A[0] + q * D[0]) / h, (D[1] - A[1] + q * D[1]) / h, 0, q / h, 0, 0, 1, 0, A[0], A[1], 0, 1].map(x => +x.toFixed(7)).join(',')})`; };
+  /* La projection de l'écran penché : carre, du carré de 0 à 1 à ses quatre coins, en matrice 3 × 3 (les lettres s'en servent aussi) ; plan, la même pour une boîte de l sur h, en CSS */
+  const carre = ([A, B, C, D]) => { const e = [0, 1].map(i => A[i] - B[i] + C[i] - D[i]), u = [0, 1].map(i => B[i] - C[i]), v = [0, 1].map(i => D[i] - C[i]), n = u[0] * v[1] - v[0] * u[1], p = (e[0] * v[1] - v[0] * e[1]) / n, q = (u[0] * e[1] - e[0] * u[1]) / n; return [B[0] - A[0] + p * B[0], B[1] - A[1] + p * B[1], p, D[0] - A[0] + q * D[0], D[1] - A[1] + q * D[1], q, A[0], A[1], 1]; };
+  const plan = (coins, l, h) => { const m = carre(coins); return `matrix3d(${[m[0] / l, m[1] / l, 0, m[2] / l, m[3] / h, m[4] / h, 0, m[5] / h, 0, 0, 1, 0, m[6], m[7], 0, 1].map(x => +x.toFixed(7)).join(',')})`; };
   const gonfle = plein => .06 + (gros > 1 ? .16 : .36) * plein * plein * (3 - 2 * plein);   // la tête grossit à mesure qu'elle se remplit
   toile.style.transformOrigin = `${P[0]}px ${P[1]}px`;
   function vivre(dt, vitre, { leve, plein }) {
@@ -49,5 +50,5 @@ function BUREAU(boite, lancer) {
     const t = Object.assign(document.createElement('canvas'), { width: L, height: H }), p = t.getContext('2d', { willReadFrequently: true }), k = L / l, liste = []; p.translate(...P); p.scale(COTE / 100, COTE / 100); p.fill(new Path2D(echo.getAttribute('d'))); p.resetTransform(); for (const c of [-1, 1]) { p.beginPath(); p.roundRect(P[0] + c * OEIL.x - OEIL.l / 2, OEIL.y - OEIL.h / 2, OEIL.l, OEIL.h, OEIL.l / 2); p.fill(); }
     const d = p.getImageData(0, 0, L, H).data; for (let y = cl * k * .7; y < H; y += cl * k * 1.4) for (let x = cl * k / 2; x < L; x += cl * k) if (d[((y | 0) * L + (x | 0)) * 4 + 3] > 120) liste.push([x / L, y / H]); return liste;
   }
-  return { vivre, arriver, places, plan, gonfle, coeur: [P[0] / L, P[1] / H] };
+  return { vivre, arriver, places, carre, plan, gonfle, coeur: [P[0] / L, P[1] / H] };
 }
