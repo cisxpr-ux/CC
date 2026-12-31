@@ -30,7 +30,7 @@
     else { const l = $$('li', lignes).find(x => x.dataset.dit === b.dataset.dit); clearInterval(plumes.get(l)); l?.remove(); } lignes.classList.toggle('est-vide', !lignes.children.length); adresser();
   };
   /* ---------- Trois pas : son commerce, ses envies, le rendez-vous ---------- */
-  const volets = $$('.volet'), pas = $$('.pas button'), cadre = $('.volets'), suite = $('.suite'), retour = $('.retour'); let ici = 0;
+  const volets = $$('.volet'), pas = $$('.pas button'), cadre = $('.volets'), suite = $('.suite'), retour = $('.parler__retour'); let ici = 0;
   const caler = () => { cadre.style.height = `${volets[ici].offsetHeight}px`; };
   const aller = (n, main) => { const sens = Math.sign(n - ici); ici = n; volets.forEach((v, i) => { v.inert = i !== n; v.classList.toggle('est-la', i === n); v.style.setProperty('--x', i < n ? '-1' : '1'); }); pas.forEach((b, i) => { b.toggleAttribute('aria-current', i === n); b.classList.toggle('est-fait', i < n); }); $('.pas').style.setProperty('--n', n); retour.hidden = !n; suite.hidden = n === volets.length - 1; caler(); if (main && sens && $('.pas').getBoundingClientRect().top < 60) $('.pas').scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }); };
   pas.forEach((b, i) => { b.onclick = () => aller(i, true); }); suite.onclick = () => aller(ici + 1, true); retour.onclick = () => aller(ici - 1, true); aller(0); new ResizeObserver(caler).observe(volets[0]); document.fonts.ready.then(caler);

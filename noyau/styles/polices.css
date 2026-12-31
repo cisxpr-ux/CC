@@ -1,4 +1,4 @@
-/* Les polices du site, de ses fiches et de ses titres : dossier polices/ */
+/* Les polices de la page et des fiches, dossier polices/ : le navigateur ne prend que celles qu'il écrit */
 @font-face{font-family:Anybody;src:url(../../polices/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 @font-face{font-family:"Gabarito";src:url(../../polices/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Pacifico;src:url(../../polices/pacifico.woff2) format("woff2");font-display:swap}
@@ -8,3 +8,6 @@
 @font-face{font-family:Ultra;src:url(../../polices/ultra.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Chez Nous";src:url(../../polices/chez-nous.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Funnel Display";src:url(../../polices/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Bricolage;src:url(../../polices/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(../../polices/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Geist;src:url(../../polices/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}

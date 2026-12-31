@@ -30,7 +30,6 @@
 .pce iframe{width:100%;height:100%;border:0;opacity:0;transition:opacity .3s}
 .pce iframe.est-la{opacity:1}
 .est-debout .pce iframe{height:91%}
-.est-debout :is(.pce--jeu,.pce--panier,.pce--cerveau) iframe{height:100%}
-@media(prefers-reduced-motion:reduce){.osc__data *{animation:none!important}}
+.est-debout :is(.pce--jeu,.pce--panier) iframe{height:100%}
 .est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 288px - 33cqw))}   /* plus il est large, plus il penche : la phrase garde son air dessous */
 .est-debout .osc__data .dmo__menu{font-size:.8em}

@@ -1,24 +1,16 @@
-/* Les couleurs, les tailles et les réglages communs à toute la page */
+/* La page d'accueil : ses couleurs, ses tailles, ses titres */
 :root{
-  --cis-sea:#6a35ff; --cis-sea-clair:#c3b0ff;   /* SEA : son iris (scripts/console/iris) */
+  --cis-sea:#6a35ff; --cis-sea-clair:#c3b0ff;   /* l'iris de SEA */
   --nuit:#17181b; --nuit-2:#24262a; --nuit-3:#33363c; --papier:#f3f4f5; --encre:#17181b; --doux:#a4a8b0; --doux-clair:#5b6069; --braise:#ff5a2b;
   --t-titre:clamp(31px,6.4vw,104px); --t-moyen:clamp(24px,2.3vw,34px); --t-texte:18px;
-  --cote:clamp(20px,5vw,84px); --glisse:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
 }
-*{box-sizing:border-box;margin:0;min-width:0}
 html{background:var(--nuit);scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--nuit-3) var(--nuit)}
-body{background:var(--nuit);color:#fff;font:500 var(--t-texte)/1.45 "Gabarito",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--nuit)}
 h1,h2{font:900 var(--t-titre)/.95 Anybody,Impact,sans-serif;font-stretch:78%;letter-spacing:-.03em;white-space:nowrap}
 h3{font:850 var(--t-moyen)/1.1 Anybody,Impact,sans-serif;font-stretch:86%;letter-spacing:-.015em}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-button{border:0;background:none;padding:0}
-a,button{cursor:default}   /* la main, seulement quand on tire : dans tous ses sites (Clément, 31/12/2026) */
-a,button,canvas{-webkit-tap-highlight-color:transparent}
-img,video,canvas{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+video,canvas{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-:focus{outline:none}
 :focus-visible{outline:3px solid var(--braise);outline-offset:3px}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{position:relative}
