@@ -1,8 +1,10 @@
 // Les sites, chacun sur son côté, dans une fenêtre penchée. Elle montre le vrai loader du site, figé. On clique : la fenêtre s'agrandit, le loader part, et on est dans le vrai site.
 // La page de la fenêtre a la taille du navigateur : une fois ouverte, le site est à l'échelle 1, et la fenêtre tient toujours en entier. « Sortir » la remet sur son loader.
 {
-  const zone = document.querySelector('.sites'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, BARRE = 30, BORD = 8;
+  const zone = document.querySelector('.sites'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, BARRE = 30, BORD = 10;
   let interdit = false, ouverte = null;
+  // La barre de défilement du site laisse une gouttière blanche à droite : sa largeur, mesurée ici, sort du cadre
+  const gouttiere = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;width:100px;height:100px;overflow:scroll;scrollbar-width:auto'; document.body.append(d); const l = d.offsetWidth - d.clientWidth; d.remove(); return l; };
   document.addEventListener('securitypolicyviolation', e => { if (/frame|child/.test(e.effectiveDirective)) { interdit = true; } });
   zone.innerHTML = SITES.map((s, i) => `<article class="site site--${i % 2 ? 'gauche' : 'droite'}" id="site-${s.id}" data-etape="${s.nom}" data-cote="${i % 2 ? 'droite' : 'gauche'}" style="--fond:${s.fond};--accent:${s.accent};--sur:${s.sur};--police:'${s.police}';--facteur:${s.taille}">
     <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="${['M0 120V62C190 8 372 4 566 46s352 62 540 22 254-62 334-34v86z', 'M0 120V40c150-44 330-32 520 14s338 60 520 20S1330 6 1440 44v76z', 'M0 120V70C210 118 356 14 590 26s372 84 566 58 210-70 284-62v98z'][i % 3]}"/></svg>
@@ -15,7 +17,7 @@
     const f = el.querySelector('.fenetre'), vue = el.querySelector('.fenetre__vue'), s = SITES[i]; let k = 1;
     const mesurer = () => {
       if (ouverte?.f === f) return; const tel = innerWidth < 760, w = vue.clientWidth; if (!w) return; k = (innerWidth - (tel ? 0 : 48)) / (w + 2 * BORD);
-      const l = w * k, h = innerHeight - (tel ? 0 : 28) - (BARRE + 2 * BORD) * k; f.style.setProperty('--l', l.toFixed(1)); f.style.setProperty('--h', h.toFixed(1)); f.style.setProperty('--e', 1 / k);
+      const l = w * k, h = innerHeight - (tel ? 0 : 28) - (BARRE + 2 * BORD) * k; f.style.setProperty('--l', l.toFixed(1)); f.style.setProperty('--h', h.toFixed(1)); f.style.setProperty('--e', 1 / k); f.style.setProperty('--gouttiere', gouttiere());
     };
     new ResizeObserver(mesurer).observe(vue); addEventListener('resize', mesurer); mesurer();
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fetch(s.adresse, { mode: 'no-cors' }).catch(() => {}); } }, { rootMargin: '60% 0px' }).observe(el);   // le site est déjà là quand on clique

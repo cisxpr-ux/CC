@@ -11,7 +11,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;min-width:0}
-html{background:var(--nuit);scrollbar-width:thin;scrollbar-color:var(--nuit-3) var(--nuit)}
+html{background:var(--nuit);scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--nuit-3) var(--nuit)}
 body{background:var(--nuit);color:#fff;font:500 var(--t-texte)/1.45 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{font:900 var(--t-titre)/.95 Anybody,Impact,sans-serif;font-stretch:78%;letter-spacing:-.03em;white-space:nowrap}
 h3{font:850 var(--t-moyen)/1.1 Anybody,Impact,sans-serif;font-stretch:86%;letter-spacing:-.015em}
@@ -90,10 +90,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .est-debout .osc__vue{inset:62cqh 7cqw 5cqh;width:auto;height:auto}
 .est-debout .osc__image--ecran img{width:auto;height:100%}
 
-/* ---------- Une fenêtre : un châssis beige, avec son épaisseur, qui se voit dès qu'elle penche ---------- */
-.fenetre{--barre:42px;position:relative;padding:8px;border-radius:27px;background:#efe5d2;outline:1px solid #fbf5ea;outline-offset:-1px;transform-style:preserve-3d;transform:rotateY(calc(-17deg*var(--s,1) + var(--p,0)*10deg*var(--s,1))) rotateX(calc(5deg - var(--p,0)*9deg)) rotateZ(calc(1.4deg*var(--s,1)));transition:transform .7s var(--glisse)}
-.fenetre::before,.fenetre::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#cdbd9d;transform:translateZ(-8px)}
-.fenetre::after{background:#b19f7c;transform:translateZ(-16px)}
+/* ---------- Une fenêtre : une bordure de verre beige, arrondie comme elle, qu'on devine ; derrière, un second bord lui donne son épaisseur ---------- */
+.fenetre{--barre:42px;--verre:255 240 214;position:relative;padding:10px;border-radius:29px;background:rgb(var(--verre)/.15);box-shadow:inset 0 0 0 1px rgb(var(--verre)/.26);transform-style:preserve-3d;transform:rotateY(calc(-17deg*var(--s,1) + var(--p,0)*10deg*var(--s,1))) rotateX(calc(5deg - var(--p,0)*9deg)) rotateZ(calc(1.4deg*var(--s,1)));transition:transform .7s var(--glisse)}
+.fenetre::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgb(var(--verre)/.2);transform:translateZ(-14px)}
+.page .fenetre{--verre:92 74 40}
 .fenetre__corps{position:relative;border-radius:19px;overflow:hidden;background:#101114}
 .fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);padding:0 14px;font-size:13px;color:#c9ccd3;background:#101114}
 .fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
@@ -115,7 +115,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .site__scene{width:min(100%,calc((100svh - 290px)*1.95));justify-self:end;perspective:1500px;--p:0;--s:1}
 .site--gauche .site__scene{--s:-1;justify-self:start}
 .fenetre__vue{position:relative;aspect-ratio:var(--l)/var(--h);overflow:hidden;background:var(--fond) var(--pc) 50% 50%/cover}
-.fenetre__vue iframe{position:absolute;left:0;top:0;width:calc(var(--l)*1px);height:calc(var(--h)*1px);border:0;transform:scale(var(--e));transform-origin:0 0;opacity:0;pointer-events:none}
+.fenetre__vue iframe{position:absolute;left:0;top:0;width:calc((var(--l) + var(--gouttiere,0) + 1)*1px);height:calc((var(--h) + 1)*1px);max-width:none;border:0;transform:scale(var(--e));transform-origin:0 0;opacity:0;pointer-events:none}
 .fenetre__vue iframe.est-prete{opacity:1}
 .fenetre__toucher{position:absolute;inset:0;width:100%;height:100%}
 .est-dedans,.sort{z-index:30}
@@ -147,7 +147,7 @@ main{position:relative}
 @media(max-width:760px){.trace__curseur img{width:46px;height:46px;left:-9px;top:-8px}.trace__curseur span{left:18px;top:22px;height:25px;line-height:25px;font-size:13px;padding:0 10px}}
 
 /* ---------- WoKp : les statues devant le shell, puis dedans ---------- */
-.wokp{--fond:#24182f;--accent:#ffd029;position:relative;height:520vh;background:var(--fond)}
+.wokp{--fond:#24182f;--accent:#ffd029;position:relative;height:620vh;background:var(--fond)}
 .wokp__cadre{--w:min(1120px,80vw,112svh);--hv:calc(var(--w)*.576);position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;perspective:1700px}
 .wokp__cadre>*{grid-area:1/1}
 .wokp__fenetre{--s:.72;width:var(--w)}
@@ -156,8 +156,11 @@ main{position:relative}
 .wokp__page{width:100%;height:auto;will-change:transform}
 .wokp__porte{position:absolute;top:0;bottom:0;left:0;width:50.1%;background:radial-gradient(circle,var(--geant) 0 2px,transparent 2.4px) 0 0/22px 22px,var(--figure);transition:background-color .5s .1s}
 .wokp__porte+.wokp__porte{left:auto;right:0}
+.wokp__coin{position:absolute;left:0;top:0;width:0;height:0}
+.wokp__coin:nth-of-type(4),.wokp__coin:nth-of-type(5){left:100%}
+.wokp__coin:nth-of-type(5),.wokp__coin:nth-of-type(6){top:100%}
 .wokp__scene{position:relative;z-index:2;width:calc(var(--w)*1.14);height:calc(var(--hv) + 58px);margin-top:26px;container-type:size;perspective:1300px;touch-action:pan-y}
-.figurine{position:absolute;left:50%;bottom:0;height:64%;translate:-50% 0;will-change:transform}
+.figurine{position:absolute;left:50%;bottom:0;height:50%;translate:-50% 0;will-change:transform}
 .figurine img{height:100%;width:auto}
 .eclat{position:absolute;translate:-50% -50%;will-change:transform}
 .eclat img{width:100%;height:auto}
@@ -167,7 +170,7 @@ main{position:relative}
 .wokp__rang img{width:100%}
 .wokp__rang [aria-pressed=true]{opacity:1;transform:scale(1.16)}
 @media(max-width:1300px){.wokp__rang{left:50%;top:auto;bottom:max(16px,2.4svh);translate:-50% 0;display:flex}}
-@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(133vw,62svh)}.wokp__fenetre{--s:.5}.figurine{height:auto;width:74%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}}
+@media(max-width:760px){.wokp__cadre{--w:80vw;--hv:min(133vw,62svh)}.wokp__fenetre{--s:.5}.figurine{height:auto;width:56%}.figurine img{width:100%;height:auto}.wokp__entete,.wokp__page{width:190%;max-width:none}.eclat{scale:.6}}
 
 /* ---------- La boule d'objets (outils/sites/pieces/sphere de SEA) ---------- */
 .boule{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--nuit)}

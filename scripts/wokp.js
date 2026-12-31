@@ -1,10 +1,11 @@
-// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, le shell s'ouvre,
-// et on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
+// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, elles tissent un rideau
+// à ses couleurs, et il s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
+// Derrière, on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
 // Tout suit le défilement, dans les deux sens. Les têtes et le glisser échangent les statues aussi.
 {
   const zone = document.querySelector('.wokp'), $ = q => zone.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, scene = $('.wokp__scene'), page = $('.wokp__page'), vue = $('.wokp__vue'), rang = $('.wokp__rang'), portes = zone.querySelectorAll('.wokp__porte'), toile = $('.wokp__lettres');
   const image = (id, src) => `images/figurines/${id}${src}.webp`, borner = v => Math.min(1, Math.max(0, v)), doux = t => t * t * (3 - 2 * t), m = { x: 0, y: 0, vx: 0, vy: 0 };
-  let ici = -1, corps = null, eclats = [], visible = false, demande = 0, avant = 0, voulu = 0, part = 0, defile = 0;
+  let ici = -1, corps = null, eclats = [], visible = false, demande = 0, avant = 0, voulu = 0, part = 0, defile = 0, avantOuvre = -1;
   for (const f of FIGURINES) for (const n of ['', ...f.eclats.map(e => `-${e[0]}`)]) new Image().src = image(f.id, n);
 
   /* ---------- Les statues ---------- */
@@ -24,34 +25,51 @@
     const l = scene.clientWidth, h = scene.clientHeight; eclats.forEach((o, n) => o.s.firstChild.animate([{ transform: `translate(${(50 - o.x) / 100 * l}px,${(60 - o.y) / 100 * h}px) rotate(${o.tour * 9}deg) scale(.1)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none', opacity: 1 }], { duration: 1000, delay: 330 + n * 25, easing: 'cubic-bezier(.2,1.25,.35,1)', fill: 'backwards' }));
   }
 
-  /* ---------- Riese se défait : la même matière en lettres que l'ouverture. Il s'efface de haut en bas, chaque lettre s'envole d'où il s'efface ---------- */
+  /* ---------- Riese se défait : la même matière en lettres que l'ouverture. Il s'efface de haut en bas ; chaque lettre s'envole d'où il s'efface et prend sa maille dans le rideau.
+     Le rideau : deux ailes, x0 de 0, au milieu, à 1, au mur. aile(v), la même ici et dans le shader : où en est son bord à la hauteur v ; le haut part d'abord, le bas suit en courbe. ---------- */
+  const aile = (v, o, t) => { const e = doux(borner(o * 1.5 - .5 * v ** 1.5)); return borner(e + Math.sin(v * 8 - t * 2.2) * .035 * Math.sin(Math.PI * e)); };
   const l = CabGlyphes(toile, `
-    attribute vec2 place; attribute vec4 encre; attribute vec2 sort; uniform vec2 taille; uniform float k, t, ppp, corps;
+    attribute vec2 place, maille; attribute vec4 encre, sort; uniform vec2 taille; uniform mat3 plan; uniform float k, o, t, ppp, corps, grain;
     float doux(float x) { x = clamp(x, 0., 1.); return x * x * (3. - 2. * x); }
     void main() {
-      float q = clamp((k * 1.55 - sort.y - .06 * sort.x) / .5, 0., 1.), e = q * q, a = sort.x * 6.283 + t * .4;
-      vec2 p = place + vec2(cos(a) * (60. + sort.x * 220.), sin(a) * 90. - 170. - sort.x * 240.) * e + vec2(sin(place.y * .02 + t * 2.) * 26. * q, 0.);
-      gl_Position = vec4(p.x / taille.x * 2. - 1., 1. - p.y / taille.y * 2., 0., 1.); gl_PointSize = ppp * corps * (1. + e * 1.1);
-      float bond = step(.9, fract(sort.x * 71. + floor(t * 3. + sort.x * 9.) * .381)); rang = min(floor(encre.a * RAMPE) + bond, RAMPE - 1.); teinte = mix(encre.rgb, vec3(1.), sin(q * 3.1416) * .25); penche = e * (sort.x - .5) * 5.;
-      voile = step(.001, q) * doux(q * 9.) * (1. - doux((q - .45) / .55));
-    }`, ['taille', 'k', 't', 'ppp', 'corps'], [['place', 2], ['encre', 4], ['sort', 2]]);
+      float h = sort.x, v = maille.y, q = clamp((k * 1.62 - sort.y * .62 - h * .1) / .9, 0., 1.), vol = doux(q), arc = sin(vol * 3.1416);
+      float e = doux(o * 1.5 - .5 * pow(v, 1.5)), a = clamp(e + sin(v * 8. - t * 2.2) * .035 * sin(3.1416 * e), 0., 1.);
+      /* Les plis de l'étoffe : ils se serrent contre le mur en s'ouvrant */
+      float pli = sin(maille.x * 25. + v * 2.4 - t * 1.6), x = a + maille.x * (1. - a) + pli * .007 * (1. + a * 1.5), y = v + sin(maille.x * 7. + t * 1.5) * .009 + a * (1. - maille.x) * .05 * sin(v * 5. + t);
+      vec2 m = vec2(.5 + sort.z * .5 * x, y), but; vec3 w = plan * vec3(m, 1.); but = w.xy / w.z;
+      vec2 p = mix(place, but, vol) + vec2(sort.z * (30. + h * 130.) * arc + sin(place.y * .03 + t * 2.) * 16. * arc, -(60. + h * 190.) * arc);
+      gl_Position = vec4(p.x / taille.x * 2. - 1., 1. - p.y / taille.y * 2., 0., 1.); gl_PointSize = ppp * mix(corps, grain * (1. + pli * .12), vol) * (1. + arc * .5);
+      float jour = .66 + .34 * pli, bond = step(.92, fract(h * 71. + floor(t * 2.4 + h * 9.) * .381));
+      rang = min(floor(clamp(encre.a * mix(1., .45 + .6 * jour, vol), 0., .999) * RAMPE) + bond, RAMPE - 1.); teinte = mix(encre.rgb, vec3(1.), arc * .25) * mix(1., .5 + .62 * jour, vol); penche = arc * (h - .5) * 5.;
+      voile = step(.0005, q) * mix(1., sort.w, smoothstep(.75, 1., vol)) * (1. - smoothstep(.975, 1., x) * vol) * (1. - smoothstep(.92, 1., a));
+    }`, ['taille', 'plan', 'k', 'o', 't', 'ppp', 'corps', 'grain'], [['place', 2], ['maille', 2], ['encre', 4], ['sort', 4]]);
   let lue = null; const taille = () => `${toile.clientWidth}x${toile.clientHeight}`, preparer = () => { if (l && ici === 1 && lue !== taille()) { lue = taille(); lire(); } };
+  // Le shell penche : ses quatre coins à l'écran donnent la projection exacte, du carré de l'étoffe à la vitre
+  const plan = () => {
+    const b = toile.getBoundingClientRect(), [A, B, C, D] = [...vue.querySelectorAll('.wokp__coin')].map(c => { const r = c.getBoundingClientRect(); return [r.left - b.left, r.top - b.top]; }), e = [0, 1].map(i => A[i] - B[i] + C[i] - D[i]), u = [0, 1].map(i => B[i] - C[i]), v = [0, 1].map(i => D[i] - C[i]), n = u[0] * v[1] - v[0] * u[1], g = (e[0] * v[1] - v[0] * e[1]) / n, h = (u[0] * e[1] - e[0] * u[1]) / n;
+    return [B[0] - A[0] + g * B[0], B[1] - A[1] + g * B[1], g, D[0] - A[0] + h * D[0], D[1] - A[1] + h * D[1], h, A[0], A[1], 1];
+  };
   async function lire() {   // relu à chaque taille d'écran, là où se tient la statue
     const L = toile.clientWidth, H = toile.clientHeight, i = new Image(); i.src = image('riese', ''); await i.decode(); if (!L || !l) return;
-    const ppp = Math.min(devicePixelRatio, 2), h = corps.offsetHeight, w = h * i.width / i.height, s = scene.getBoundingClientRect(), b = toile.getBoundingClientRect(), x0 = s.left - b.left + s.width / 2 - w / 2, y0 = s.top - b.top + corps.offsetTop, cl = Math.max(3.4, w / 110), ch = cl * 1.4, C = Math.floor(w / cl), R = Math.floor(h / ch), c = Object.assign(document.createElement('canvas'), { width: C, height: R }).getContext('2d', { willReadFrequently: true }), d = []; c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, C, R); const px = c.getImageData(0, 0, C, R).data;
-    for (let k = 0; k < C * R; k++) { const o = k * 4; if (px[o + 3] < 120) continue; const r = [px[o] / 255, px[o + 1] / 255, px[o + 2] / 255], clair = r[0] * .3 + r[1] * .59 + r[2] * .11, vif = Math.min(1.7, .75 / Math.max(.2, ...r)), y = Math.floor(k / C); d.push(x0 + (k % C + .5) * cl, y0 + (y + .5) * ch, ...r.map(v => Math.min(1, v * vif)), Math.min(.98, .25 + clair), (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296, y / R); }
-    toile.width = L * ppp; toile.height = H * ppp; l.charger(d); l.g.uniform2f(l.u.taille, L, H); l.g.uniform1f(l.u.ppp, ppp); l.g.uniform1f(l.u.corps, ch * 1.4); l.g.uniform1f(l.u.k, 0); l.dessiner();   // un premier dessin, caché : la carte graphique est prête
+    const ppp = Math.min(devicePixelRatio, 2), h = corps.offsetHeight, w = h * i.width / i.height, s = scene.getBoundingClientRect(), b = toile.getBoundingClientRect(), x0 = s.left - b.left + s.width / 2 - w / 2, y0 = s.top - b.top + corps.offsetTop, cl = Math.max(2.5, w / 118), ch = cl * 1.4, C = Math.floor(w / cl), R = Math.floor(h / ch), c = Object.assign(document.createElement('canvas'), { width: C, height: R }).getContext('2d', { willReadFrequently: true }), eux = []; c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, C, R); const px = c.getImageData(0, 0, C, R).data;
+    for (let k = 0; k < C * R; k++) { const o = k * 4; if (px[o + 3] < 120) continue; const r = [px[o] / 255, px[o + 1] / 255, px[o + 2] / 255], clair = r[0] * .3 + r[1] * .59 + r[2] * .11, vif = Math.min(1.8, .8 / Math.max(.2, ...r)), y = Math.floor(k / C); eux.push({ x: x0 + (k % C + .5) * cl, y: y0 + (y + .5) * ch, encre: r.map(v => Math.min(1, v * vif)), plein: Math.min(.98, .3 + clair), h: (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296, v: y / R }); }
+    // Une maille par lettre, ou presque ; celles d'en haut tissent le haut, celles de gauche la gauche
+    const l0 = vue.clientWidth, h0 = vue.clientHeight, g = Math.sqrt(l0 * h0 / (eux.length * .94) / 1.4), G = Math.ceil(l0 / g / 2) * 2, N = Math.ceil(h0 / g / 1.4), mailles = Array.from({ length: G * N }, (_, k) => ({ x: (k % G + .5) / G, y: (Math.floor(k / G) + .5) / N, prise: false })), haut = [...eux].sort((p, q) => p.y - q.y), d = [];
+    for (let r = 0; r < N; r++) { const e = haut.slice(Math.round(r / N * haut.length), Math.round((r + 1) / N * haut.length)).sort((p, q) => p.x - q.x); e.forEach((x, n) => { x.m = mailles[r * G + Math.min(G - 1, Math.floor((n + .5) / e.length * G))]; }); for (let q = e.length; q < G; q++) { const x = { ...e[q % e.length], h: (q * .618) % 1 }; e.push(x); eux.push(x); } e.forEach((x, n) => { x.m = mailles[r * G + n % G]; }); }
+    for (const e of eux) { const cote = e.m.x < .5 ? -1 : 1, garde = e.m.prise ? 0 : 1; e.m.prise = true; d.push(e.x, e.y, Math.abs(e.m.x - .5) * 2, e.m.y, ...e.encre, e.plein, e.h, e.v, cote, garde); }
+    toile.width = L * ppp; toile.height = H * ppp; l.charger(d); l.g.uniform2f(l.u.taille, L, H); l.g.uniform1f(l.u.ppp, ppp); l.g.uniform1f(l.u.corps, ch * 1.4); l.g.uniform1f(l.u.grain, h0 / N * 1.42); l.g.uniformMatrix3fv(l.u.plan, false, plan()); l.g.uniform1f(l.u.k, 0); l.dessiner();   // un premier dessin, caché : la carte graphique est prête
   }
 
   /* ---------- Le défilement mène tout ---------- */
   function vivre(t) {
     demande = 0; if (!visible) return; const dt = Math.min((t - avant) / 1000 || 0, .05), k = 1 - Math.exp(-5 * dt), vite = calme ? 1 : 1 - Math.exp(-8 * dt), b = zone.getBoundingClientRect(), q = borner(-b.top / (b.height - innerHeight)); avant = t; m.x += (m.vx - m.x) * k; m.y += (m.vy - m.y) * k;
-    const v = q < .17 ? 0 : 1; if (v !== voulu) { voulu = v; aller(v, v ? 1 : -1); } if (q > .34 && ici !== 1) aller(1);
-    part += (borner((q - .36) / .2) - part) * vite; defile += (doux(borner((q - .58) / .4)) - defile) * vite; if (part < .0005) part = 0;
+    const v = q < .14 ? 0 : 1; if (v !== voulu) { voulu = v; aller(v, v ? 1 : -1); } if (q > .29 && ici !== 1) aller(1);
+    part += (borner((q - .3) / .36) - part) * vite; defile += (doux(borner((q - .68) / .3)) - defile) * vite; if (part < .0005) part = 0;
     page.style.transform = `translate3d(0,${-defile * Math.max(0, page.offsetHeight - vue.clientHeight)}px,0)`;
-    const ouvre = doux(borner((part - .42) / .58)); portes.forEach((p, n) => { p.style.transform = `translateX(${(n ? 1 : -1) * ouvre * 101}%)`; });
-    const ligne = (part * 1.55) * 100, im = corps.firstChild; im.style.maskImage = part && ici === 1 ? `linear-gradient(180deg,transparent ${ligne - 3}%,#000 ${ligne + 5}%)` : ''; scene.style.visibility = part >= 1 ? 'hidden' : ''; rang.style.opacity = 1 - borner(part * 5); rang.style.visibility = part > .2 ? 'hidden' : '';
-    if (l) { toile.style.visibility = part > 0 && part < 1 ? 'visible' : 'hidden'; if (part > 0 && part < 1 && ici === 1) { preparer(); l.g.uniform1f(l.u.k, part); l.g.uniform1f(l.u.t, t / 1000); l.dessiner(); } }
+    // tisse : 0, Riese entier ; 1, le rideau est fermé. ouvre : les deux ailes ; le fond du shell se découpe sur leur bord
+    const tisse = borner(part / .58), ouvre = borner((part - .6) / .4), h = t / 1000; if (ouvre !== avantOuvre || (ouvre > 0 && ouvre < 1)) { avantOuvre = ouvre; const bord = Array.from({ length: 25 }, (_, n) => [aile(n / 24, ouvre, h) * 100, n / 24 * 100]); portes.forEach((p, n) => { p.style.clipPath = ouvre ? `polygon(${bord.map(([x, y]) => `${(n ? x : 100 - x).toFixed(2)}% ${y.toFixed(1)}%`).join(',')},${n ? '101% 100%,101% 0' : '-1% 100%,-1% 0'})` : ''; p.style.visibility = ouvre >= 1 ? 'hidden' : ''; }); }
+    const ligne = tisse * 172, im = corps.firstChild; im.style.maskImage = part && ici === 1 ? `linear-gradient(180deg,transparent ${ligne - 3}%,#000 ${ligne + 5}%)` : ''; scene.style.visibility = tisse >= 1 ? 'hidden' : ''; rang.style.opacity = 1 - borner(part * 5); rang.style.visibility = part > .2 ? 'hidden' : '';
+    if (l) { toile.style.visibility = part > 0 && part < 1 ? 'visible' : 'hidden'; if (part > 0 && part < 1 && ici === 1) { preparer(); l.g.uniformMatrix3fv(l.u.plan, false, plan()); l.g.uniform1f(l.u.k, tisse); l.g.uniform1f(l.u.o, ouvre); l.g.uniform1f(l.u.t, h); l.dessiner(); } }
     const droit = 1 - borner(part * 8); corps.style.transform = `rotateY(${m.x * 14 * droit}deg) rotateX(${-m.y * 6 * droit}deg) translate3d(${m.x * -12 * droit}px,0,0)`;
     eclats.forEach((o, n) => { o.s.style.transform = `translate3d(${m.x * -40 * o.z}px,${Math.sin(t / 1400 + n * 1.7) * 8 * o.z - part * 260 * o.z}px,0) rotate(${o.tour + Math.sin(t / 2300 + n) * 9 + part * 120}deg)`; o.s.firstChild.style.opacity = 1 - borner(part * 1.8); });
     if (!calme) demande = requestAnimationFrame(vivre);

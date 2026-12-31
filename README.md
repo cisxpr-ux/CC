@@ -9,7 +9,7 @@ scripts/ouverture.js          le Mac au centre ; on entre, CIS s'écrit, le menu
 scripts/lettres.js            la matière en lettres (peinture de Cab Store, vagues de Try) : quatre angles, l'écran, puis CIS
 scripts/console.js            le menu dans l'écran ; ses pièces (console/) sont des copies d'OSC, Cab Store, modules/etagere : on corrige là-bas
 scripts/sites.js              chaque site sur son côté, figé sur son vrai loader ; on clique, le loader part et on est dans le site, à l'échelle 1
-scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, le shell s'ouvre sur le châssis, sans un mot
+scripts/wokp.js               les statues devant le shell fermé ; Riese se défait en lettres, elles tissent un rideau qui s'ouvre en deux ailes sur le châssis, sans un mot
 scripts/boule.js              Orbit & Wall : la boule et le mur (copie branchée de SEA, outils/sites/pieces/sphere), jamais deux fois le même objet
 scripts/page.js               la barre, les clips, l'agence, le message, les crédits
 scripts/trace.js              le curseur de CIS et sa traînée ; une section qui porte data-etape et data-cote est sur sa route
