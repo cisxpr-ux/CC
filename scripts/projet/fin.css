@@ -1,0 +1,11 @@
+/* La fin (fin.js) : le nom du projet d'après, et son MacBook qui dépasse du bas de la page */
+.fin{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;height:clamp(520px,96svh,860px);padding:clamp(130px,14vw,200px) var(--cote) 0;background:var(--fond);color:var(--encre);text-align:center}
+.fin>span{font-weight:600}
+.fin strong{width:max-content;margin-top:6px;font-family:var(--police),Impact,sans-serif;line-height:1.2}
+.fin__mac{align-self:stretch;width:min(820px,72vw);margin-top:clamp(20px,3vw,44px);overflow:clip}.fin__mac .mac{will-change:transform}
+/* Le dernier projet : une page blanche, prête */
+.fin--tien{grid-template-rows:auto auto auto minmax(0,1fr)}
+.fin nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(18px,2vw,30px)}
+.fin .voir{margin:0}
+.fin__page{display:grid;place-items:center;height:100%;background:#fff;color:#17181b;font:400 6cqw/1.2 var(--police),sans-serif}
+@media(max-width:760px){.fin{height:620px}.fin--tien{height:720px}.fin__mac{width:100%}.fin nav{flex-direction:column}}
