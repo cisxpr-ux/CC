@@ -8,10 +8,9 @@
 .echelle i:nth-child(1){left:-7px;top:-7px}.echelle i:nth-child(2){right:-7px;top:-7px}.echelle i:nth-child(3){right:-7px;bottom:-7px}.echelle i:nth-child(4){left:-7px;bottom:-7px}
 @media(max-width:760px){.echelle{inset:-12px}.echelle i{width:10px;height:10px}}
 .fenetre__corps{position:relative;border-radius:19px;overflow:hidden;background:#101114}
-.fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);--marge:14px;padding:0 var(--marge);font-size:13px;color:#c9ccd3;background:#101114}
+.fenetre__barre{container-type:inline-size;position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);--marge:14px;padding:0 var(--marge);font-size:13px;color:#c9ccd3;background:#101114}
 .fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
 .fenetre__barre i:nth-child(2){background:#febc2e}.fenetre__barre i:nth-child(3){background:#28c840}
-.fenetre__barre{container-type:inline-size}
 .fenetre__barre>span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font-size:min(13px,2.7cqw);pointer-events:none}
 @container(max-width:260px){.fenetre__barre>span{padding-left:46px;font-size:3.6cqw}}
 /* La croix ourlée de Chez Nous : son trait, et un liseré à la couleur du site ; la cible fait 44 px une fois la

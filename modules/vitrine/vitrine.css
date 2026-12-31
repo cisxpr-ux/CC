@@ -56,4 +56,4 @@
 .robe--gusto .robe__dedans,.robe--cab .robe__dedans{grid-template-areas:"nom nom nom" "etat etat etat" "mac mac mac" "faits deux un" "voir voir voir";grid-template-columns:minmax(0,1fr) auto auto}.robe__voir{zoom:1.25}}
 @media(max-width:999px) and (max-height:700px){.robe__voir{zoom:.84}}
 /* Un téléphone couché : tout ne tient pas dans la hauteur, les pages se suivent au lieu de se recouvrir */
-@media(max-height:560px){.robe{position:relative;height:auto;margin-bottom:0}.robe__dedans{height:auto}.robe{--hm:300px;--ht:300px}.robe h3{--part:.24}.vitrine::after{display:none}}
+@media(max-height:560px){.robe{--hm:300px;--ht:300px;position:relative;height:auto;margin-bottom:0}.robe__dedans{height:auto}.robe h3{--part:.24}.vitrine::after{display:none}}
