@@ -1,6 +1,6 @@
 // L'ouverture. 1 : le Mac au centre, la matière en lettres dans les quatre angles, un play dans l'écran, et les yeux de SEA qui en descendent (bureau.js). 2 : on clique sur le play : la matière le remplit, lui et les yeux.
 // 3 : elle écrit CIS dans l'écran du Mac, une lumière en fait du satin. 4 : il file vers nous, on entre dans l'écran, et la console est déjà dedans (console.js). EXIT, ou Échap, rejoue le tout à l'envers.
-// La page et la console ne se mêlent pas (Clément, 31/12/2026, 4 h 41) : seul le play fait entrer, et on entre une fois avant de défiler plus bas (16 h 12). Dedans, la page est verrouillée ; on n'en sort que par EXIT, Échap, ou le bouton final.
+// La page et la console ne se mêlent pas (Clément, 31/12/2026, 4 h 41) : seul le play fait entrer, et on entre une fois avant de défiler plus bas (16 h 12). Dedans, la page est verrouillée ; on n'en sort que par EXIT ou Échap.
 import * as module from 'three';
 const THREE = window.THREE = { ...module }, $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUIT = '#08070d', OUVERT = 104, ALLER = 4.6, RETOUR = 1.4;   // les secondes pour entrer, et pour ressortir
@@ -9,7 +9,7 @@ const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (v, a, b
 const souris = { x: 0, y: 0, vx: 0, vy: 0 }; addEventListener('pointermove', e => { souris.vx = e.clientX / innerWidth - .5; souris.vy = e.clientY / innerHeight - .5; }, { passive: true });
 const L0 = innerWidth, H0 = innerHeight, lieu = { leve: 0, x: L0 / 2, y: H0 / 2, l: Math.min(L0 * .5, 700), h: H0 * .62, vitre: [[L0 * .3, H0 * .2], [L0 * .7, H0 * .2], [L0 * .7, H0 * .62], [L0 * .3, H0 * .62]] };
 const apporter = src => new Promise((ok, non) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = non; document.head.append(s); });
-const bureau = BUREAU($('.bureau'), () => { but = 1; ensuite = null; page.classList.add('en-console'); dispatchEvent(new Event('console')); verrouiller(false); try { sessionStorage.setItem('cis-mac', 'vu'); } catch { /* stockage fermé */ } suivre(); });
+const bureau = BUREAU($('.bureau'), () => { but = 1; page.classList.add('en-console'); dispatchEvent(new Event('console')); verrouiller(false); try { sessionStorage.setItem('cis-mac', 'vu'); } catch { /* stockage fermé */ } suivre(); });
 let lettres = null, menu = null, mac = null, eveiller = null;
 
 async function monter() {
@@ -40,13 +40,12 @@ async function monter() {
 }
 
 /* ---------- La boucle ---------- */
-// but : 0, devant le Mac ; 1, dans la console. chemin : où l'on en est, mené par le temps seul, jamais par la page. ensuite : où aller, une fois ressorti
-let but = 0, chemin = 0, ensuite = null, avant = 0, mene = -1, visible = true, demande = 0;
+// but : 0, devant le Mac ; 1, dans la console. chemin : où l'on en est, mené par le temps seul, jamais par la page.
+let but = 0, chemin = 0, avant = 0, mene = -1, visible = true, demande = 0;
 const haut = () => -section.getBoundingClientRect().top / innerHeight;
-function sortir(vers = null) { if (!but) return; but = 0; ensuite = vers; suivre(); }
+function sortir() { if (!but) return; but = 0; suivre(); }
 function ressorti() {
-  page.classList.remove('en-console'); const vers = ensuite && $(ensuite); ensuite = null;
-  if (vers) vers.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); else $('.bureau__play').focus({ preventScroll: true, focusVisible: false });
+  page.classList.remove('en-console'); $('.bureau__play').focus({ preventScroll: true, focusVisible: false });
 }
 function boucle(t) {
   demande = 0; if (!visible && !page.classList.contains('en-console')) return; const dt = Math.min((t - avant) / 1000 || 0, .05), y = haut(); avant = t;
