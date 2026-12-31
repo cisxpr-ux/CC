@@ -54,6 +54,10 @@ Sous chaque nom : « Site web » ou « Application », rien de plus (Clément, 3
 
 **La porte** (entree/, scripts/porte.js) : pas de code. Six origamis en vrais plis ; ils bougent au survol ou sous le doigt, un seul ouvre : la grue violette. Elle vole au centre, se déplie, et sa feuille devient le fond du chargeur. Une fois par onglet. Changer celui qui ouvre : `cle: true` dans `entree/porte.js` ; le déroulé est réglé pour une feuille posée sur la pointe (grue, baleine, bateau). pliage.js et origamis.js : copies de Cab Store, on corrige là-bas. Sans WebGL, ils sont dessinés à plat et la grue ouvre quand même. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.
 
+**Le lien privé** (coffre/) : le site en ligne est chiffré, dans `Site-SEA/maquettes/cc/` ; la clé est dans le lien, après le `#`, et ne part jamais sur le réseau. L'appareil qui a ouvert le lien une fois la garde. Publier : `node coffre/fermer.mjs <Site-SEA>/maquettes/cc`, puis commit et push de Site-SEA. `coffre/cle.txt` : à garder dans ce dépôt seulement s'il est privé ; la changer coupe tous les anciens liens. porte.html : la page « Page privée » ; gardien.js : il déchiffre, sur l'appareil.
+
+**La carte graphique** (scripts/carte.js) : un téléphone ne garde que huit scènes 3D. Les pièces lourdes de la console (LOURDS, console/ecrans.js) se montent quand on les regarde et se démontent après : une à la fois au téléphone, trois à l'ordinateur ; les deux gouttes partagent une seule scène (EAU, goutte.js).
+
 **L'ouverture** : la faille s'ouvre en entier, puis le Mac arrive et se lève, puis les lettres poussent dans les quatre angles ; CIS s'écrit dans l'écran du Mac. Tant qu'on n'est pas entré une fois dans le Mac, la page ne défile pas (classe `devant-mac`, sessionStorage `cis-mac`).
 
 **La barre d'une fenêtre** porte toujours « Propriété intellectuelle de Charles Clément », au milieu (SIGNE, donnees.js), jamais une consigne. **Les menus de la console** ont la forme de la laque (images/boutons/menu.svg : les deux bouts gardent leur dessin, le milieu s'étire).
