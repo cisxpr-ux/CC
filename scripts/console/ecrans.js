@@ -29,11 +29,11 @@ const ECRANS = (() => {
   /* ---------- Animation : un ressort qu'on lance ; le burger qui s'ouvre est dans pieces.js ---------- */
   const TEINTES = ['#8f6bff', '#c45cf6', '#ff5ca8', '#ff8a4c', '#ffc93c', '#36d3d6'];
   const ressort = (e, gagner) => {
-    e.innerHTML = `<canvas></canvas>${choix(['Souple', 'Vif', 'Sec'])}<p class="dmo__data"><small>Raideur</small><b></b></p>`; const R = [[70, 5], [190, 11], [420, 38]], dit = e.querySelector('b'), im = photo(sticker('ressort')); let r = 0, but = { x: .5, y: .42 }, seul = 0; const b = { x: .5, y: .42, vx: 0, vy: 0 }, file = [];
-    const z = toile(e, (x, y, genre) => { if (genre === 'passe') return; but = { x: Math.max(.1, Math.min(.9, x)), y: Math.max(.14, Math.min(.72, y)) }; seul = -1; gagner(); }); dit.textContent = R[0][0];
-    e.querySelector('.dmo__choix').onclick = ev => { const n = ev.target.closest('button'); if (!n) return; r = +n.dataset.n; prendre(e, n); dit.textContent = R[r][0]; but = { x: but.x > .5 ? .22 : .78, y: .42 }; seul = -1; gagner(); };
+    e.innerHTML = `<canvas></canvas>${choix(['Souple', 'Vif', 'Sec'])}<p class="dmo__data"><small>Raideur</small><b></b></p>`; const R = [[70, 5], [190, 11], [420, 38]], dit = e.querySelector('b'), im = photo(sticker('ressort')); let r = 0, but = { x: .5, y: .37 }, seul = 0; const b = { x: .5, y: .37, vx: 0, vy: 0 }, file = [];
+    const z = toile(e, (x, y, genre) => { if (genre === 'passe') return; but = { x: Math.max(.1, Math.min(.9, x)), y: Math.max(.14, Math.min(.6, y)) }; seul = -1; gagner(); }); dit.textContent = R[0][0];
+    e.querySelector('.dmo__choix').onclick = ev => { const n = ev.target.closest('button'); if (!n) return; r = +n.dataset.n; prendre(e, n); dit.textContent = R[r][0]; but = { x: but.x > .5 ? .22 : .78, y: .37 }; seul = -1; gagner(); };
     return boucle((dt, t) => {
-      if (seul >= 0 && (seul += dt) > 1.6) { seul = .001; but = { x: but.x > .5 ? .25 : .75, y: .3 + .3 * Math.abs(Math.sin(t)) }; }
+      if (seul >= 0 && (seul += dt) > 1.6) { seul = .001; but = { x: but.x > .5 ? .25 : .75, y: .26 + .26 * Math.abs(Math.sin(t)) }; }
       const [k, c] = R[r]; for (let i = 0; i < 4; i++) { const p = dt / 4; b.vx += (k * (but.x - b.x) - c * b.vx) * p; b.vy += (k * (but.y - b.y) - c * b.vy) * p; b.x += b.vx * p; b.y += b.vy * p; } file.unshift([b.x, b.y]); file.length = Math.min(file.length, 34);
       const { g, l, h, em } = z, d = em * 7.4, v = Math.hypot(b.vx * l, b.vy * h) / 1400, a = Math.atan2(b.vy * h, b.vx * l), s = Math.min(.24, v * .16); g.clearRect(0, 0, l, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${em * 1.25}px ui-monospace,Menlo,monospace`;
       for (let i = 4; i < file.length; i += 2) { g.globalAlpha = (1 - i / file.length) * .9; g.fillStyle = TEINTES[(i >> 1) % 6]; g.fillText('SEA#8B3C'[(i >> 1) % 8], file[i][0] * l, file[i][1] * h); } g.globalAlpha = 1;
@@ -50,7 +50,7 @@ const ECRANS = (() => {
 
   const DEMOS = { police, couleur: PIECES.matiere, ressort, burger: PIECES.burger, boissons: PIECES.boissons, jeu: JEU_CONSOLE, panier: PANIER, paiement: CAISSE, carnet: ARCHITECTURE, maison: (e, gagner) => RESPONSIVE(e, gagner, choix, prendre), parole: (e, gagner) => CERVEAU(e, gagner, choix, prendre), magie };
   const monter = (ligne, gagner, teinter) => {
-    const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${ligne.barre}</span></div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;
+    const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i>${SIGNE}</div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;
     const vie = DEMOS[ligne.id](boite.querySelector('.osc__data'), gagner, teinter); boite.querySelectorAll('.dmo__menu').forEach(m => nager.observe(m)); return { boite, montrer: vie.montrer, cacher: vie.cacher, preparer: vie.preparer };
   };
   return Object.assign(monter, { choix, prendre, nager });   // son menu à goutte sert aussi aux lignes de la console, au téléphone

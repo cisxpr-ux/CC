@@ -2,7 +2,7 @@
 // vu : le mot de bienvenue de cette maquette, écrit pour la famille du restaurant ; retenu comme lu, on arrive droit sur son loader
 // police : la vraie police du site, chargée dans style.css ; taille : ce qu'elle fait à côté de la nôtre
 const SITES = [
-  { id: 'hashtag', bord: 'cheddar', droits: true, nom: 'Hashtag Bangers', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
+  { id: 'hashtag', bord: 'cheddar', nom: 'Hashtag Bangers', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-Hashtag/', fond: '#2a1030', accent: '#ff3f96', sur: '#17181b', police: 'Bowlby One', taille: .74, haut: true },
   { id: 'gusto', bord: 'papier', nom: 'Gusto Pizz’', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-Gusto/', fond: '#7d0c15', accent: '#ffc62e', sur: '#17181b', police: 'Caprasimo', taille: 1.08 },
   { id: 'cheznous', bord: 'tomate', nom: 'Chez Nous', dit: 'Site web', adresse: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', fond: '#161d38', accent: '#ffc629', sur: '#17181b', police: 'Chez Nous', taille: 1.3, haut: true, vu: 'chez-nous-bienvenue' },
 ];
@@ -67,31 +67,33 @@ const PALETTES = [
   ['#0f0313', '#2a0a4e', '#622c5e', '#965679', '#e9bdba', '#ffe4db'],   // Prune
   ['#c8abad', '#ddd3d2', '#f2fdfe', '#d3e8eb', '#b8dbdf', '#5e6c6d'],   // Dragée
 ];
+// Ce que porte la barre de chaque fenêtre, au milieu (Clément, 31/12/2026, 16 h 14) : jamais une consigne
+const SIGNE = '<span>Propriété intellectuelle de Charles Clément</span>';
 const s_ = n => `images/stickers/${n}.webp`;
 const MENU = [
   { id: 'design', nom: 'Design', dit: 'Je dessine tout.', photo: s_('design'), lignes: [
-    { id: 'police', nom: 'Les lettres', mot: 'Je les choisis', photo: s_('police'), couleur: '#c2246e', vif: '#ff8cc4', barre: 'Essaie une police' },
-    { id: 'couleur', nom: 'Les couleurs', mot: 'Je les accorde', photo: s_('couleur'), couleur: '#7b2c6a', vif: '#ff6162', barre: 'Touche la matière' },
+    { id: 'police', nom: 'Les lettres', mot: 'Je les choisis', photo: s_('police'), couleur: '#c2246e', vif: '#ff8cc4' },
+    { id: 'couleur', nom: 'Les couleurs', mot: 'Je les accorde', photo: s_('couleur'), couleur: '#7b2c6a', vif: '#ff6162' },
   ] },
   { id: 'animation', nom: 'Animation', dit: 'Tout à la main.', photo: s_('animation'), lignes: [
-    { id: 'ressort', nom: 'Le mouvement', mot: 'Je le règle', photo: s_('ressort'), couleur: '#5b46d6', vif: '#b3a6ff', barre: 'Touche l’écran' },
-    { id: 'burger', nom: 'Le burger', mot: 'Étage par étage', photo: s_('objet'), couleur: '#5b46d6', vif: '#b3a6ff', barre: 'Touche le burger' },
+    { id: 'ressort', nom: 'Le mouvement', mot: 'Je le règle', photo: s_('ressort'), couleur: '#5b46d6', vif: '#b3a6ff' },
+    { id: 'burger', nom: 'Le burger', mot: 'Étage par étage', photo: s_('objet'), couleur: '#5b46d6', vif: '#b3a6ff' },
   ] },
   { id: '3d', nom: '3D', dit: 'Ça sort de l’écran.', photo: s_('3d'), lignes: [
-    { id: 'boissons', nom: 'Les canettes', mot: 'De vrais objets', photo: s_('canette'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Interagis avec l’objet' },
-    { id: 'jeu', nom: 'Le jeu', mot: 'Je l’ai codé', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a', barre: 'Interagis' },
+    { id: 'boissons', nom: 'Les canettes', mot: 'De vrais objets', photo: s_('canette'), couleur: '#b9500f', vif: '#ffb14a' },
+    { id: 'jeu', nom: 'Rubix’Z', mot: 'Je l’ai codé', photo: s_('jeu'), couleur: '#b9500f', vif: '#ffb14a' },
   ] },
   { id: 'commande', nom: 'Commande', dit: 'Ça commande tout seul.', photo: s_('commande'), lignes: [
-    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis' },
-    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0', barre: 'Interagis' },
+    { id: 'panier', nom: 'Le panier', mot: 'Je le fais simple', photo: s_('panier'), couleur: '#12835a', vif: '#6fe8b0' },
+    { id: 'paiement', nom: 'Le paiement', mot: 'Je le fais court', photo: s_('paiement'), couleur: '#12835a', vif: '#6fe8b0' },
   ] },
   { id: 'applis', nom: 'Applis', dit: 'Je code mes outils.', photo: s_('applis'), lignes: [
-    { id: 'carnet', nom: 'L’architecture', mot: 'SEA et ses bras', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Architecture' },
-    { id: 'maison', nom: 'Le responsive', mot: 'Tous les écrans', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff', barre: 'Responsive' },
+    { id: 'carnet', nom: 'L’architecture', mot: 'SEA et ses bras', photo: s_('carnet'), couleur: '#2b56c8', vif: '#8dbaff' },
+    { id: 'maison', nom: 'Le responsive', mot: 'Tous les écrans', photo: s_('maison'), couleur: '#2b56c8', vif: '#8dbaff' },
   ] },
   { id: 'ia', nom: 'SEA', dit: 'SEA travaille avec moi.', photo: s_('ia'), lignes: [
-    { id: 'parole', nom: 'Son cerveau', mot: 'Pose une question', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Cerveau' },
-    { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1', barre: 'Choisis un métier' },
+    { id: 'parole', nom: 'Son cerveau', mot: 'Pose une question', photo: s_('parole'), couleur: '#0f8f86', vif: '#6bebe1' },
+    { id: 'magie', nom: 'Elle fabrique', mot: 'Je la dirige', photo: s_('magie'), couleur: '#0f8f86', vif: '#6bebe1' },
   ] },
 ];
 

@@ -3,7 +3,6 @@
 // Le bouton de chaque site est un vrai bouton de chez lui : la fourchette de Hashtag, la pelle de Gusto, l'étiquette de Chez Nous et son mot en viande (SEA, outils/3DWEB/sites) ; il fait son geste, puis on entre.
 {
   const zone = document.querySelector('.sites'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, BARRE = 30, BORD = 10;
-  const DROITS = '<p class="fenetre__droits">Propriété intellectuelle de Charles Clément</p>';
   const BOUTONS = {
     hashtag: 'Visiter<span class="visite__rond"><svg viewBox="0 0 84 84" aria-hidden="true"><path id="visite-tour" d="M42 42m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0" fill="none"/><text textLength="204"><textPath href="#visite-tour" textLength="204">ONLY YOU MATTER • </textPath></text></svg><i></i></span><img class="visite__goutte" src="images/boutons/goutte.webp" alt=""><img class="visite__fourchette" src="images/boutons/fourchette.webp" alt="" width="900" height="149"><img class="visite__cri" src="images/boutons/grrrr-cri.webp" alt="">',
     gusto: '<img class="visite__bois" src="images/boutons/pelle.webp" alt="" width="820" height="285"><img class="visite__pizza" src="images/boutons/pizza.webp" alt="" width="460" height="460"><b>Visiter</b>',
@@ -22,8 +21,8 @@
   zone.innerHTML = SITES.map((s, i) => `<article class="site site--${i % 2 ? 'gauche' : 'droite'}" id="site-${s.id}" data-etape="${s.nom}" data-cote="${i % 2 ? 'droite' : 'gauche'}" style="--fond:${s.fond};--accent:${s.accent};--sur:${s.sur};--police:'${s.police}';--facteur:${s.taille}">
     <i class="lisiere" data-m="${s.bord}" aria-hidden="true"></i>
     <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p><button class="visite visite--${s.id}" type="button" aria-label="Visiter ${s.nom}">${BOUTONS[s.id]}</button><a class="fiche" href="projets/${s.id}/">Voir le projet</a></div>
-    <div class="site__scene"><div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${s.nom}</span>${s.droits ? DROITS : ''}<button type="button" class="fenetre__sortir" aria-label="Sortir du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
-      <div class="fenetre__vue" style="--pc:url(images/loaders/${s.id}-pc.webp);--tel:url(images/loaders/${s.id}-tel.webp)">${DROITS}</div><button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button></div></div></div>
+    <div class="site__scene"><div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i>${SIGNE}<button type="button" class="fenetre__sortir" aria-label="Sortir du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
+      <div class="fenetre__vue" style="--pc:url(images/loaders/${s.id}-pc.webp);--tel:url(images/loaders/${s.id}-tel.webp)"></div><button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button></div></div></div>
   </article>`).join('') + '<div class="sites__voile"></div>';
   const voile = zone.querySelector('.sites__voile');
   zone.querySelectorAll('.site').forEach((el, i) => {

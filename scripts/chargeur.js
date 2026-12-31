@@ -1,7 +1,7 @@
 // Le chargeur : la première chose qu'on voit. Les yeux de SEA : deux petits traits couchés, faits de lettres blanches, jamais des yeux d'humain (Clément, 31/12/2026, 3 h 56). Ils clignent, l'un regarde
 // à gauche, l'autre à droite, et recommencent tant que le Mac n'est pas prêt. Puis leurs lettres se rangent en un trait debout, et c'est une faille, celle de la mémoire genèse (SEA, modules/vue/genese/faille.js) :
-// elle se fend, et le fond se consume autour d'elle en lettres de sa propre couleur, jusqu'aux bords de l'écran. Ce qu'elle découvre prend vie : le Mac s'ouvre, la matière monte derrière lui.
-//   CHARGEUR.pret()    le Mac et sa matière sont là (ouverture.js)      CHARGEUR.ouvert    la promesse tenue quand la faille s'ouvre
+// elle se fend, et le fond se consume autour d'elle en lettres de sa propre couleur, jusqu'aux bords de l'écran. Elle découvre le noir ; tout ouverte, le Mac arrive, puis la matière dans les quatre angles (ouverture.js).
+//   CHARGEUR.pret()    le Mac et sa matière sont là (ouverture.js)      CHARGEUR.ouvert    la promesse tenue quand la faille est tout ouverte
 // Les yeux bougent par transformations seules : ils restent fluides pendant que la 3D se prépare. La faille ne s'ouvre qu'une fois tout prêt.
 window.CHARGEUR = (() => {
   const boite = document.querySelector('.chargeur'), yeux = [...boite.querySelectorAll('.chargeur__oeil')], trait = boite.querySelector('.chargeur__trait'), fond = boite.querySelector('.chargeur__fond'), page = document.documentElement;
@@ -60,7 +60,7 @@ void main() {
   /* ---------- Le déroulé ---------- */
   const finir = () => { clearInterval(scintille); page.classList.remove('en-charge'); boite.remove(); }, images = suite => new Promise(ok => { let t0; requestAnimationFrame(function image(m) { t0 ??= m; if (suite((m - t0) / 1000)) requestAnimationFrame(image); else ok(); }); });
   (async () => {
-    const effacer = async () => { ceder(); await jouer(boite, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); finir(); }; let fait = false; const tout = Promise.race([la, attendre(PATIENCE)]).then(() => { fait = true; });
+    const effacer = async () => { await jouer(boite, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); finir(); ceder(); }; let fait = false; const tout = Promise.race([la, attendre(PATIENCE)]).then(() => { fait = true; });
     if (calme) { yeux.forEach(o => { o.style.opacity = 1; }); await tout; return effacer(); }
     await Promise.all(yeux.map(o => jouer(o, [{ scale: '.2 .08', opacity: 0 }, { scale: '1.08 .08', opacity: 1, offset: .45 }, { scale: '1 1', opacity: 1 }], { duration: 560 }))); await attendre(280);
     do await tour(); while (!fait);
@@ -71,11 +71,11 @@ void main() {
     trait.style.visibility = 'visible'; yeux.forEach(o => { o.style.visibility = 'hidden'; });
     await images(t => { g.clearRect(0, 0, L, H); for (const s of signes) { const k = borner((t / SE_RANGER - s.d) / .7), e = k * k * (3 - 2 * k), y = 1 - (1 - k) ** 3; g.fillText(lettre(s.k, age()), s.x + (s.X - s.x) * e, s.y + (s.Y - s.y) * y); } return t < SE_RANGER + .16; });
     /* Le noir se fend, résiste un peu, puis se consume jusqu'aux bords */
-    fond.style.visibility = 'visible'; nuit.dessiner(0, 0, 0); boite.classList.add('se-fend'); let cede = false;
+    fond.style.visibility = 'visible'; nuit.dessiner(0, 0, 0); boite.classList.add('se-fend');
     await images(t => {
-      const f = borner(t / FEND), trace = 1 - (1 - f) ** 3, k = borner((t - FEND * .7) / OUVRE), ouvre = .022 * (1 - (1 - borner(k / .16)) ** 3) + .978 * k ** 2.3, vie = 1 - borner((ouvre - .02) / .22); if (!cede && k > .1) { cede = true; ceder(); }
+      const f = borner(t / FEND), trace = 1 - (1 - f) ** 3, k = borner((t - FEND * .7) / OUVRE), ouvre = .022 * (1 - (1 - borner(k / .16)) ** 3) + .978 * k ** 2.3, vie = 1 - borner((ouvre - .02) / .22);
       nuit.dessiner(t, trace, ouvre); g.clearRect(0, 0, L, H); if (vie) { g.globalAlpha = vie; for (const s of signes) { const Y = H / 2 + (s.Y - H / 2) * (1 + .22 * trace + ouvre), x = faille.cote(Y, s.c, trace, ouvre), tremble = f < 1 ? (alea(s.k + Math.floor(t * 40)) - .5) * 5 * f : 0; g.fillText(lettre(s.k, age()), x + s.c * trace * haut * .7 + tremble, Y); } } return k < .92;   // passé là, il ne reste plus une lettre
-    }); nuit.rendre(); finir();
+    }); nuit.rendre(); finir(); ceder();
   })();
   return { pret, ouvert };
 })();

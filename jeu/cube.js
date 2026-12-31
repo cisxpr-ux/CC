@@ -5,49 +5,40 @@
  *   deplier(k, places)      ses vingt-six petits cubes quittent leur place pour d'autres : k, de 0, le cube, à 1, tous arrivés ; places : une par petit cube, dans le repère de corps, { p, q, e }
  * Sa démarche est dans marche.js.
  */
+/* Six couleurs à nous, celles du papier et de l'encre : vermillon, ocre, indigo, jade, ivoire, cerisier ; la nuit, sur la neige, l'ivoire devient violet. Le cube, les carrés à trouver, le logo et les mots prennent celles-là. */
+window.CabTeintes = ['#e2371f', '#f5b32a', '#2f63d6', '#2aa26c', MONDE.nuit ? '#a562f2' : '#f6eedd', '#f0839f'];
+/*
+ * Un petit cube (Clément, 31/12/2026, 16 h 20 : les faces « collées », les angles « un peu arrondis ») : un seul volume, aux arêtes et aux coins ronds. La couleur n'est pas posée dessus : c'est la face elle-même, jusqu'à un fin liseré noir que la matière trace au pixel (encre.js, faces).
+ *   CabPetitCube(cote, teinte)   teinte(axe, sens) : la couleur de cette face, ou null, noire  →  { p, n, c, f, index } ; f : la place sur la face, de -1 à 1, puis 1 si elle est peinte
+ */
+window.CabPetitCube = (cote, teinte) => {
+	const V = THREE.Vector3, d = cote / 2 * .992, r = d * .34, PLAT = 1 - .34, pas = [-1, -.92, -.82, -PLAT, PLAT, .82, .92, 1], N = pas.length - 1, p = [], n = [], c = [], f = [], index = [], NOIR = [0, 0, 0];
+	for (let axe = 0; axe < 3; axe += 1) for (const s of [-1, 1]) {
+		const t = teinte(axe, s), rvb = t ? new THREE.Color(t).toArray() : NOIR, a = p.length / 3, u = (axe + 1) % 3, v = (axe + 2) % 3;
+		for (const x of pas) for (const y of pas) {
+			const q = [0, 0, 0]; q[axe] = s * d; q[u] = x * d; q[v] = y * d;
+			const dedans = q.map((k) => Math.max(r - d, Math.min(d - r, k))), m = new V(...q.map((k, i) => k - dedans[i])).normalize().toArray();
+			p.push(...dedans.map((k, i) => k + m[i] * r)); n.push(...m); c.push(...rvb); f.push(x, y, t ? 1 : 0);
+		}
+		for (let i = 0; i < N; i += 1) for (let j = 0; j < N; j += 1) { const k = a + i * (N + 1) + j, l = k + N + 1; index.push(...(s > 0 ? [k, l, l + 1, k, l + 1, k + 1] : [k, l + 1, l, k, k + 1, l + 1])); }
+	}
+	return { p, n, c, f, index };
+};
 window.CabCube = (cote) => {
 	const { maille, matiere, hasard } = CabEncre, P = cote / 3, V = THREE.Vector3, corps = new THREE.Group(), Q = () => new THREE.Object3D().quaternion;
-	/* Six couleurs à nous, celles du papier et de l'encre : vermillon, ivoire, indigo, jade, ocre, cerisier. */
-	const TEINTES = { '1,0': '#d8331c', '-1,0': '#e79a93', '1,1': '#f6eedd', '-1,1': '#e2a32c', '1,2': '#27468f', '-1,2': '#2c7a5b' }, NOIR = new THREE.Color('#1c1917').toArray();
-	const M = corps.matrix.constructor, blocs = [], matrices = Array.from({ length: 26 }, () => new M()), tout = { p: [], n: [], c: [], b: [], i: [] };
-	/* Un petit cube : un bloc noir aux bords ronds, et sur chaque face du dehors une pastille en relief, ronde aux coins elle aussi. */
+	const [rouge, ocre, bleu, vert, clair, rose] = CabTeintes, TEINTES = { '1,0': rouge, '-1,0': rose, '1,1': clair, '-1,1': ocre, '1,2': bleu, '-1,2': vert };
+	const M = corps.matrix.constructor, blocs = [], matrices = Array.from({ length: 26 }, () => new M()), tout = { p: [], n: [], c: [], f: [], b: [], i: [] };
+	/* Un petit cube : CabPetitCube. Le casse-tête entier garde ses coins et ses arêtes un peu ronds : ce qui dépasse de la forme arrondie se couche dessus. */
+	const ROND = cote * .1, dur = cote / 2 - ROND;
 	function petit(ou) {
-		const p = [], n = [], c = [], index = [], N = 6, r = P * .26, ROND = cote * .17, d = P / 2 * .985;
-		const surface = (axe, s, f) => {
-			const a = p.length / 3, u = (axe + 1) % 3, v = (axe + 2) % 3;
-			for (let i = 0; i <= N; i += 1) for (let j = 0; j <= N; j += 1) { const { q, m, t } = f(i, j, u, v); p.push(...q); n.push(...m); c.push(...t); }
-			for (let i = 0; i < N; i += 1) for (let j = 0; j < N; j += 1) { const k = a + i * (N + 1) + j, l = k + N + 1; index.push(...(s > 0 ? [k, l, l + 1, k, l + 1, k + 1] : [k, l + 1, l, k, k + 1, l + 1])); }
-		};
-		/* Les pas se serrent sur les bords, là où ça tourne. */
-		const pas = [-1, -.93, -.8, 0, .8, .93, 1];
-		for (let axe = 0; axe < 3; axe += 1) for (const s of [-1, 1]) {
-			surface(axe, s, (i, j, u, v) => {
-				const q = [0, 0, 0]; q[axe] = s * d; q[u] = pas[i] * d; q[v] = pas[j] * d;
-				const dedans = q.map((x) => Math.max(-(d - r), Math.min(d - r, x))), m = new V(...q.map((x, k) => x - dedans[k])).normalize().toArray();
-				return { q: dedans.map((x, k) => x + m[k] * r), m, t: NOIR };
-			});
-			if (ou[axe] !== s) continue;
-			const t = new THREE.Color(TEINTES[`${s},${axe}`]).toArray(), l = d * .86, rond = .3;
-			surface(axe, s, (i, j, u, v) => {
-				/* Le dernier rang de points descend dans le bloc : la pastille a une tranche. */
-				const bord = i === 0 || j === 0 || i === N || j === N, a = Math.max(-1, Math.min(1, (i - N / 2) / (N / 2 - 1))), b = Math.max(-1, Math.min(1, (j - N / 2) / (N / 2 - 1)));
-				const ca = Math.max(0, Math.abs(a) - 1 + rond), cb = Math.max(0, Math.abs(b) - 1 + rond), h = Math.hypot(ca, cb), k = h > rond ? rond / h : 1, q = [0, 0, 0], m = [0, 0, 0];
-				q[u] = Math.sign(a) * (Math.min(Math.abs(a), 1 - rond) + ca * k) * l; q[v] = Math.sign(b) * (Math.min(Math.abs(b), 1 - rond) + cb * k) * l;
-				q[axe] = s * (bord ? d * .98 : d + P * .035); m[axe] = s;
-				return { q, m, t };
-			});
-		}
-		/* Le casse-tête entier a ses coins et ses arêtes ronds (Clément, 26/12/2026, 20 h 59) : ce qui dépasse de la forme arrondie se couche dessus. */
-		const dur = cote / 2 - ROND;
+		const { p, n, c, f, index } = CabPetitCube(P, (axe, s) => (ou[axe] === s ? TEINTES[`${s},${axe}`] : null));
 		for (let i = 0; i < p.length; i += 3) {
-			const G = new V(...ou.map((x, k) => x * P + p[i + k])), dedans = new V(...G.toArray().map((x) => Math.max(-dur, Math.min(dur, x)))), v = G.clone().sub(dedans), trop = v.length() - ROND, m = new V(n[i], n[i + 1], n[i + 2]);
-			if (v.toArray().filter((x) => Math.abs(x) > 1e-5).length < 2 || v.dot(m) < v.length() * .4) continue;
-			const pastille = c[i] !== NOIR[0] || c[i + 1] !== NOIR[1];
-			if (trop > 0) { v.setLength(ROND + (pastille ? P * .02 : -P * .015)); dedans.add(v).toArray().forEach((x, k) => { p[i + k] = x - ou[k] * P; }); }
-			v.normalize().toArray().forEach((x, k) => { n[i + k] = x; });
+			const G = new V(...ou.map((x, k) => x * P + p[i + k])), dedans = new V(...G.toArray().map((x) => Math.max(-dur, Math.min(dur, x)))), v = G.clone().sub(dedans), m = new V(n[i], n[i + 1], n[i + 2]);
+			if (v.length() <= ROND || v.dot(m) < v.length() * .4) continue;
+			v.setLength(ROND); dedans.add(v).toArray().forEach((x, k) => { p[i + k] = x - ou[k] * P; }); v.normalize().toArray().forEach((x, k) => { n[i + k] = x; });
 		}
 		const base = tout.p.length / 3, rang = blocs.length;
-		tout.p.push(...p); tout.n.push(...n); tout.c.push(...c); index.forEach((x) => tout.i.push(x + base));
+		tout.p.push(...p); tout.n.push(...n); tout.c.push(...c); tout.f.push(...f); index.forEach((x) => tout.i.push(x + base));
 		for (let i = 0; i < p.length / 3; i += 1) tout.b.push(rang);
 		const o = new THREE.Object3D();
 		o.position.set(...ou.map((x) => x * P));
@@ -60,8 +51,9 @@ window.CabCube = (cote) => {
 	for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) petit([x, y, z]);
 	const forme = maille(tout.p, tout.c, tout.i), Nombres = forme.attributes.normal.constructor;
 	forme.attributes.normal.array.set(tout.n);
+	forme.setAttribute('face', new Nombres(Float32Array.from(tout.f), 3));
 	forme.setAttribute('bloc', new Nombres(Float32Array.from(tout.b), 1));
-	const peau = new THREE.Mesh(forme, matiere({ grain: .1, clair: .3, blocs: matrices }));
+	const peau = new THREE.Mesh(forme, matiere({ grain: .05, clair: .4, blocs: matrices, faces: true }));
 	peau.frustumCulled = false; peau.receiveShadow = true;
 	/* Son ombre est celle d'un bloc plein : l'œil n'y voit pas les fentes, et l'écran a vingt-cinq dessins de moins. */
 	const ombre = new THREE.Mesh(new THREE.BoxGeometry(cote * .93, cote * .93, cote * .93), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));

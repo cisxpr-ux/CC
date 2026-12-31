@@ -50,4 +50,8 @@ polices/                      Anybody (titres), Gabarito (tous les petits textes
 
 Sous chaque nom : « Site web » ou « Application », rien de plus (Clément, 31/12/2026, 5 h 17).
 
-**La porte** : le site ne s'ouvre qu'avec un code à six chiffres (entree/, scripts/porte.js), une fois par onglet. Au doigt, le pavé de chiffres est sur la page, sans le clavier du téléphone. En changer : `python3 -c "import hashlib,secrets;s=secrets.token_hex(12);print(s,hashlib.pbkdf2_hmac('sha256',b'NOUVEAU',bytes.fromhex(s),400000).hex())"`, puis SEL et EMPREINTE dans entree/index.html. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.
+**La porte** (entree/, scripts/porte.js) : pas de code. Six origamis en vrais plis ; ils bougent au survol ou sous le doigt, un seul ouvre : la grue violette. Elle vole au centre, se déplie, et sa feuille devient le fond du chargeur. Une fois par onglet. Changer celui qui ouvre : `cle: true` dans `entree/porte.js` ; le déroulé est réglé pour une feuille posée sur la pointe (grue, baleine, bateau). pliage.js et origamis.js : copies de Cab Store, on corrige là-bas. Sans WebGL, ils sont dessinés à plat et la grue ouvre quand même. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.
+
+**L'ouverture** : la faille s'ouvre en entier, puis le Mac arrive et se lève, puis les lettres poussent dans les quatre angles ; CIS s'écrit dans l'écran du Mac. Tant qu'on n'est pas entré une fois dans le Mac, la page ne défile pas (classe `devant-mac`, sessionStorage `cis-mac`).
+
+**La barre d'une fenêtre** porte toujours « Propriété intellectuelle de Charles Clément », au milieu (SIGNE, donnees.js), jamais une consigne. **Les menus de la console** ont la forme de la laque (images/boutons/menu.svg : les deux bouts gardent leur dessin, le milieu s'étire).

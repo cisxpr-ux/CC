@@ -2,52 +2,17 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Charles Clément</title>
-<link rel="icon" href="../images/figurines/purple-tete.webp"><link rel="preload" as="image" href="../images/enseigne/nom.webp">
-<style>
-@font-face{font-family:Anybody;src:url(../polices/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%}
-@font-face{font-family:Gabarito;src:url(../polices/gabarito.woff2) format("woff2");font-weight:400 900}
-*{box-sizing:border-box;margin:0}
-html{height:100%;background:#120a1c;color:#fff;color-scheme:dark}
-body{min-height:100svh;display:grid;place-items:center;overflow:hidden;font:900 20px/1 Anybody,Impact,sans-serif}
-.coulee{position:fixed;inset:0 0 auto;height:min(24svh,190px);background:url(../images/enseigne/coulee.webp) 50% 100%/auto 100% repeat-x}
-form{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(16px,3.4svh,30px);width:min(100%,410px);padding:24px}
-img{width:min(330px,70vw,44svh);height:auto;user-select:none;-webkit-user-drag:none}
-.cases{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%}
-.cases i{display:grid;place-items:center;aspect-ratio:1;border-radius:32%;background:#2a1838;font:600 clamp(24px,7vw,30px)/1 Gabarito,system-ui,sans-serif}
-.cases i.est-la{background:#fff;color:#120a1c}
-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
-p{height:20px;font:600 17px/20px Gabarito,system-ui,sans-serif;color:#ffc629}
-/* Au doigt, les chiffres sont sur la page : rien ne dépend du clavier du téléphone */
-.pave{display:none}
-@media(any-pointer:coarse){.coulee{height:min(12svh,104px)}.pave{--t:clamp(50px,9.6svh,78px);display:grid;grid-template-columns:repeat(3,var(--t));justify-content:center;gap:clamp(8px,1.8svh,16px) clamp(18px,7vw,30px)}form{gap:clamp(8px,1.9svh,20px);padding:min(13svh,112px) 24px 12px}img{width:min(300px,64vw,32svh)}.cases input{pointer-events:none}}
-.pave button{display:grid;place-items:center;width:var(--t);height:var(--t);padding:0;border:0;border-radius:50%;background:#2a1838;color:#fff;font:600 clamp(26px,4.2svh,34px)/1 Gabarito,system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
-.pave button:active{scale:.94}
-.pave button:nth-child(10){grid-column:2}
-.pave button:last-child{background:none}
-.pave svg{display:block;width:30px;margin:auto}
-.non{animation:non .4s}
-@keyframes non{20%,60%{translate:-10px}40%,80%{translate:10px}}
-</style>
+<link rel="icon" href="../images/figurines/purple-tete.webp"><link rel="preload" as="image" href="../images/enseigne/nom.webp"><link rel="preload" as="image" href="../images/enseigne/coulee.webp"><link rel="modulepreload" href="../lib/three.module.js"><link rel="modulepreload" href="../lib/three.core.js">
+<link rel="stylesheet" href="porte.css">
+<script type="importmap">{"imports":{"three":"../lib/three.module.js"}}</script>
 </head>
 <body>
-<div class="coulee" aria-hidden="true"></div>
-<form autocomplete="off"><img src="../images/enseigne/nom.webp" alt="Charles Clément"><div class="cases"><i></i><i></i><i></i><i></i><i></i><i></i><input inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Le code, six chiffres" autofocus></div><p aria-live="polite"></p><div class="pave"></div></form>
-<script>
-// Le code n'est écrit nulle part : seule son empreinte est ici (PBKDF2). En changer : README, « La porte ».
-const SEL = '58b6ffdb2b075abec5b5e43d', EMPREINTE = 'fa2ade59a963c08050039be0be6c04467bb281279a0b4ff65a00e889faef370a', champ = document.querySelector('input'), cases = [...document.querySelectorAll('.cases i')], dit = document.querySelector('p'), form = document.querySelector('form');
-const octets = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
-async function juste(code) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']), b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: octets(SEL), iterations: 400000 }, k, 256); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join('') === EMPREINTE; }
-champ.oninput = async () => {
-  champ.value = champ.value.replace(/\D/g, '').slice(0, 6); cases.forEach((c, i) => { c.textContent = champ.value[i] || ''; c.classList.toggle('est-la', !!champ.value[i]); }); dit.textContent = ''; if (champ.value.length < 6) return;
-  if (await juste(champ.value)) { sessionStorage.setItem('cis-porte', 'ouverte'); const racine = new URL('../', location.href), vers = new URL(new URLSearchParams(location.search).get('vers') || '', racine); location.replace(vers.href.startsWith(racine.href) ? vers : racine); return; }
-  if (champ.value.length < 6) return; dit.textContent = 'Ce n’est pas ça'; form.classList.add('non'); setTimeout(() => { form.classList.remove('non'); champ.value = ''; champ.oninput(); }, 700);
-};
-// Le pavé écrit dans le même champ que le clavier : un seul chemin vers la vérification
-const pave = document.querySelector('.pave');
-pave.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button type="button" value="${n}">${n}</button>`).join('') + '<button type="button" value="" aria-label="Effacer"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h17v18H10L2 11z"/><path d="m15 8 6 6m0-6-6 6"/></svg></button>';
-pave.onclick = e => { const b = e.target.closest('button'); if (!b || (b.value && champ.value.length > 5)) return; champ.value = b.value ? champ.value + b.value : champ.value.slice(0, -1); champ.oninput(); };
-if (matchMedia('(any-pointer:coarse)').matches) { champ.inputMode = 'none'; champ.blur(); }
-form.onsubmit = e => e.preventDefault();
-</script>
+<i class="coulee" aria-hidden="true"></i><i class="coulee coulee--bas" aria-hidden="true"></i>
+<main><img src="../images/enseigne/nom.webp" width="560" height="338" alt="Charles Clément" draggable="false"><h1>Un seul s’ouvre</h1><div class="plis"></div></main>
+<canvas aria-hidden="true"></canvas>
+<script src="pliage.js"></script>
+<script src="origamis.js"></script>
+<script src="porte.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>

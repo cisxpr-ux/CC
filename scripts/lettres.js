@@ -1,5 +1,5 @@
 // La matière de l'ouverture : celle de Cab Store (peinture, rubans) et celle de Try (ses vagues), écrites en lettres dans les quatre angles et au milieu, dans l'écran du Mac.
-// Une seule matière, trois états : au repos ; venue remplir le play et les yeux de SEA (bureau.js), les angles du haut d'abord ; puis elle écrit CIS devant le Mac, comme OSC au démarrage (Cab Store, modules/etagere/eveil.js).
+// Une seule matière, trois états : au repos ; venue remplir le play et les yeux de SEA (bureau.js), les angles du haut d'abord ; puis elle écrit CIS dans l'écran du Mac, jamais sur le clavier (Clément, 31/12/2026, 16 h 12), comme OSC au démarrage (Cab Store, modules/etagere/eveil.js).
 //   const l = LETTRES(toile, satin, mac, bureau)   satin : <img> du nom ; mac() → { vitre: [quatre coins], x, y, l, h, en px ; leve : son capot, 0 fermé, 1 ouvert }
 //   l.la : la promesse tenue quand elle est prête ; l.naitre() : elle monte à l'écran, quand la feuille du chargeur cède
 //   l.peindre(entre, s)                    entre : 0, au repos ; 1, tout est dans le play. s : les secondes d'écriture, de 0 à l.FIN ; l.FIN : le menu est là
@@ -24,10 +24,10 @@ function LETTRES(toile, satin, mac, bureau) {
       float chute = doux((entre - clamp(length(p - e) / length(taille), 0., 1.) * .45 - hasard * .12 - qui.w * .2) / .4), vol = sin(chute * 3.1416);
       p = e + vire(p - e, chute * 1.6) * (1. - chute);
       /* Elle écrit le nom, les plus proches d'abord */
-      float k = doux(forme * 1.7 - clamp(length(p - nom) / length(taille), 0., 1.) * .5 - hasard * .2), tour = (1. - k) * k * 5. * (hasard - .3);
-      p = nom + vire(p - nom, tour) * (1. - k) + k * vec2(cos(nom.y * .06 + t * 1.7), sin(nom.x * .045 - t * 2.1)) * trait * .13;
+      vec2 ici = vitre(nom); float k = doux(forme * 1.7 - clamp(length(p - ici) / length(taille), 0., 1.) * .5 - hasard * .2), tour = (1. - k) * k * 5. * (hasard - .3);
+      p = ici + vire(p - ici, tour) * (1. - k) + k * vec2(cos(ici.y * .06 + t * 1.7), sin(ici.x * .045 - t * 2.1)) * trait * .13;
       /* La lumière passe ; derrière elle, les lettres sont devenues le satin */
-      float d = (nom.x - boite.x + (nom.y - boite.y) * .45) / boite.z - eclat, feu = exp(-d * d * 190.) * k; p.y -= feu * trait * 1.1;
+      float d = (nom.x - boite.x + (nom.y - boite.y) * .29) / boite.z - eclat, feu = exp(-d * d * 190.) * k; p.y -= feu * trait * 1.1;
       /* Elles filent vers nous : le menu est derrière */
       float va = doux(part * 1.35 - hasard * .35); vec2 m = taille * .5; p = m + (p - m) * (1. + va * va * (2.2 + hasard * 3.4)); p.y += sin(p.x / L * 6. + t * 3.) * va * H * .05;
       gl_Position = vec4(p.x / L * 2. - 1., 1. - p.y / H * 2., 0., 1.);
@@ -40,7 +40,7 @@ function LETTRES(toile, satin, mac, bureau) {
     }`, ['taille', 'boite', 'coin', 'doigt', 't', 'ne', 'entre', 'forme', 'eclat', 'satin', 'part', 'ppp', 'corps', 'grain', 'trait', 'leve', 'tasse', 'gonfle', 'coeur'], [['place', 2], ['uv', 2], ['nom', 2], ['sort', 4], ['qui', 4], ['encre', 3], ['encreNom', 3]]);
   if (!l) return null;
   const { g, u } = l, doigt = CabDoigt(() => toile.getBoundingClientRect()), borner = k => Math.min(1, Math.max(0, k)), doux = k => { const b = borner(k); return b * b * (3 - 2 * b); }, part = (s, a, b) => borner((s - a) / (b - a)), tirer = k => (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296;
-  let arrivee; const la = new Promise(ok => { arrivee = ok; }); let L = 0, H = 0, debut = 0, pret = false, vue = false, boucle = 0, entre = 0, s = 0, avant = 0, tour = 0;
+  let arrivee; const la = new Promise(ok => { arrivee = ok; }); let nom = null, L = 0, H = 0, debut = 0, pret = false, vue = false, boucle = 0, entre = 0, s = 0, avant = 0, tour = 0;
   const lire = async n => { const i = new Image(); i.src = `images/lettres/${n}.webp`; await i.decode(); return i; }, images = Promise.all([...['gauche', 'droite', 'haut', 'mer'].map(lire), satin.decode()]);
   const carte = (w, h, poser) => { const m = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }); m.imageSmoothingQuality = 'high'; poser(m); return m.getImageData(0, 0, w, h).data; };
   // Une case de peinture sur papier blanc : sa distance au blanc dit la matière ; sa couleur se ravive pour le noir
@@ -72,21 +72,21 @@ function LETTRES(toile, satin, mac, bureau) {
     /* --- Le play et les yeux : peu de places, la première venue s'y voit, les autres se fondent en elle --- */
     const cp = debout ? 4 : 5, vases = bureau.places(m.l * 1.22, cp).map(([x, y]) => ({ x, y, pris: false })); ranger(lettres, vases, (e, o) => { e.ecran = o; e.resteE = o.pris ? 0 : 1; o.pris = true; });
     /* --- Le nom --- */
-    const w = Math.min(L * (debout ? .82 : .5), 800), h = w * satin.naturalHeight / satin.naturalWidth, x0 = (L - w) / 2, y0 = (H - h) / 2, tl = Math.max(2.7, w / 140), th = tl * 1.36, nc = Math.floor(w / tl), nl = Math.floor(h / th), px = carte(nc, nl, p => p.drawImage(satin, 0, 0, nc, nl)), places = [];
-    satin.style.cssText = `left:${x0}px;top:${y0}px;width:${w}px`;
-    for (let k = 0; k < nc * nl; k++) if (px[k * 4 + 3] >= 110) { const c = [0, 1, 2].map(i => px[k * 4 + i] / 255), clair = c[0] * .3 + c[1] * .59 + c[2] * .11, vif = Math.min(1.35, 1 / Math.max(...c, .01)); places.push({ x: x0 + (k % nc + .5) * tl, y: y0 + (Math.floor(k / nc) + .5) * th, encre: c.map((v, i) => Math.max([.3, .1, .58][i], v * vif)), pleine: Math.min(1, .2 + clair ** .7 * .95) }); }
+    const large = m.l * 1.22, w = large * .74, h = w * satin.naturalHeight / satin.naturalWidth, x0 = .13, l1 = .74, h1 = h / (large / 1.54), y0 = (1 - h1) / 2, tl = Math.max(debout ? 1.9 : 2.5, w / 140), th = tl * 1.36, nc = Math.floor(w / tl), nl = Math.floor(h / th), px = carte(nc, nl, p => p.drawImage(satin, 0, 0, nc, nl)), places = [];
+    satin.style.width = `${w}px`; nom = { x: x0, y: y0, l: l1, h: h1, w, haut: h, trait: th * 1.3 / large };
+    for (let k = 0; k < nc * nl; k++) if (px[k * 4 + 3] >= 110) { const c = [0, 1, 2].map(i => px[k * 4 + i] / 255), clair = c[0] * .3 + c[1] * .59 + c[2] * .11, vif = Math.min(1.35, 1 / Math.max(...c, .01)); places.push({ x: x0 + (k % nc + .5) / nc * l1, y: y0 + (Math.floor(k / nc) + .5) / nl * h1, encre: c.map((v, i) => Math.max([.3, .1, .58][i], v * vif)), pleine: Math.min(1, .2 + clair ** .7 * .95) }); }
     const surs = [...lettres]; for (let k = 0; surs.length < places.length * 1.04; k += 7) { const j = { ...surs[k % surs.length], hasard: tirer(k + 99991) }; surs.push(j); lettres.push(j); }
     ranger(surs.map(e => ({ x: e.ecran.x, y: e.ecran.y, e })), places, ({ e }, o) => { e.nom = o; e.resteN = o.pris ? 0 : 1; o.pris = true; });
-    const milieu = { x: L / 2, y: H / 2, encre: [.4, .2, .8], pleine: 0 };
+    const milieu = { x: .5, y: .5, encre: [.4, .2, .8], pleine: 0 };
     l.charger(lettres.flatMap(e => { const o = e.nom ?? milieu; return [e.x, e.y, e.ecran.x, e.ecran.y, o.x, o.y, e.plein, e.hasard, 0, o.pleine, e.dedans, e.resteE, e.nom ? e.resteN : 0, !e.dedans && e.y > H / 2 ? 1 : 0, ...e.encre, ...o.encre]; }));
-    g.uniform2f(u.taille, L, H); g.uniform4f(u.boite, x0, y0, w, h); g.uniform1f(u.ppp, ppp); g.uniform1f(u.corps, ch * 1.36); g.uniform1f(u.grain, gh * 1.36); g.uniform1f(u.trait, th * 1.3); g.uniform1f(u.tasse, cp * 2.5); g.uniform2f(u.coeur, ...bureau.coeur);
+    g.uniform2f(u.taille, L, H); g.uniform4f(u.boite, x0, y0, l1, h1); g.uniform1f(u.ppp, ppp); g.uniform1f(u.corps, ch * 1.36); g.uniform1f(u.grain, gh * 1.36); g.uniform1f(u.tasse, cp * 2.5); g.uniform2f(u.coeur, ...bureau.coeur);
     pret = true; arrivee(); dessiner(performance.now()); reveiller();
   }
   function dessiner(t) {
     if (!pret) return; const age = debut ? (t - debut) / 1000 : 0, eclat = -.3 + 1.8 * part(s, T.eclat, T.eclat + T.passe), defait = doux(part(s, T.defait, T.part + .1)), ou = n => `${((eclat - n) * 100).toFixed(1)}%`;
-    doigt.suivre(); g.uniform3f(u.doigt, doigt.x, doigt.y, entre > .5 ? 0 : doigt.k); const m = mac(); g.uniform2fv(u.coin, m.vitre.flat()); g.uniform1f(u.leve, m.leve);
+    doigt.suivre(); g.uniform3f(u.doigt, doigt.x, doigt.y, entre > .5 ? 0 : doigt.k); const m = mac(); g.uniform2fv(u.coin, m.vitre.flat()); g.uniform1f(u.leve, m.leve); const [A, B, C, D] = m.vitre, sur = (x, y) => [0, 1].map(i => (A[i] * (1 - x) + B[i] * x) * (1 - y) + (D[i] * (1 - x) + C[i] * x) * y); g.uniform1f(u.trait, nom.trait * Math.hypot(B[0] - A[0], B[1] - A[1]));   // le nom vit sur la vitre : il penche et grandit avec elle
     for (const [n, v] of Object.entries({ t: calme ? 2.4 : age, ne: calme ? 1 : part(age, 0, 1.5), entre, gonfle: bureau.gonfle(entre), forme: s / T.forme, eclat, satin: defait, part: part(s, T.part, T.fin) })) g.uniform1f(u[n], v);
-    l.dessiner(); satin.style.maskImage = `linear-gradient(105deg,#000 ${ou(.1)},transparent ${ou(0)})`; satin.style.opacity = s ? 1 - defait : 0; satin.style.scale = 1 + .02 * Math.sin(Math.PI * part(s, T.eclat, T.defait));
+    l.dessiner(); satin.style.maskImage = `linear-gradient(105deg,#000 ${ou(.1)},transparent ${ou(0)})`; satin.style.opacity = s ? 1 - defait : 0; if (s) satin.style.transform = bureau.plan([sur(nom.x, nom.y), sur(nom.x + nom.l, nom.y), sur(nom.x + nom.l, nom.y + nom.h), sur(nom.x, nom.y + nom.h)], nom.w, nom.haut);
   }
   const battre = t => { boucle = 0; if (entre > 0 || t - avant > 31) { avant = t; dessiner(t); } reveiller(); };   // au repos, trente images par seconde ; en mouvement, toutes
   function reveiller() { if (!boucle && vue && !calme && !document.hidden && s < T.fin && pret) boucle = requestAnimationFrame(battre); }

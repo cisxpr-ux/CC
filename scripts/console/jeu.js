@@ -6,7 +6,7 @@ const JEU_CONSOLE = (e, gagner) => {
   // Entrée, dans la console : la main passe au jeu ; Échap la rend. Sinon les flèches restent à la console
   entree.onfocus = () => cadre?.contentWindow?.focus();
   function charger() {
-    clearTimeout(attente); if (cadre) return; cadre = Object.assign(document.createElement('iframe'), { title: 'La planète et son cube, un jeu', src: 'jeu/' });
+    clearTimeout(attente); if (cadre) return; cadre = Object.assign(document.createElement('iframe'), { title: 'Rubix’Z', src: 'jeu/' });
     cadre.onload = () => {
       const d = cadre.contentDocument; d.addEventListener('wheel', ev => ev.preventDefault(), { passive: false }); d.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); e.closest('[tabindex="0"], .osc')?.focus({ preventScroll: true }); } });
       if (jeu()) { jeu().touche = gagner; jeu().vivre(vu); } cadre.classList.add('est-la');

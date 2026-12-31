@@ -109,5 +109,5 @@ const PIECES = (() => {
     if (calme) { seul = -1; x.forEach(r => { r.x = 1; }); but = 1; }
     return { montrer() { mesurer(); poser(); if (!n) { avant = performance.now(); n = requestAnimationFrame(battre); } }, cacher() { cancelAnimationFrame(n); n = 0; } };
   };
-  return { matiere, boissons, burger, accord: { ton: () => TONS[palette], suivre: f => suivreP.add(f) } };
+  return { matiere, boissons, burger, accord: { ton: () => TONS[palette], couleurs: () => PALETTES[palette], suivre: f => suivreP.add(f) } };
 })();

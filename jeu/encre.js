@@ -7,6 +7,7 @@
  *   maille(p, c, index)       un volume lissé, ses points partagés
  *   matiere(options)          { grain, trait, clair, double, vent, blocs, franc } : la force du pinceau, celle des veines de la roche, un peu de jour en plus, les deux côtés ; vent : l'herbe ploie, et s'écarte du cube ;
  *                             blocs : des matrices, une par morceau (attribut « bloc »), pour bouger plusieurs pièces en un seul dessin ; franc : ne s'efface jamais, même devant le cube
+ *                             faces : l'attribut « face » dit où l'on est sur la face d'un petit cube (cube.js) : la couleur, puis son liseré noir
  *   matiere.commun            ce que toutes partagent : la distance où le papier reprend le dessus, le temps, la place du cube ; cabCode : jusqu'à quel angle du jardin la planète s'écrit en caractères (0 : nulle part)
  *   matiere.commun.cabRonge  de 0 à 1 : la part de la carte que les lettres ont mangée (partie.js)
  *   planche                   64 caractères, rangés du moins au plus d'encre, seize par rang
@@ -80,7 +81,7 @@ window.CabEncre = (() => {
 		return Object.assign(new THREE.CanvasTexture(c), { flipY: false });
 	})();
 	/* La lumière reçue décide de l'eau du pinceau : le clair laisse le papier, l'ombre boit l'encre, et entre les deux le poil sec accroche. Le lointain retourne au papier. */
-	function matiere({ grain = .35, trait = 0, clair = 0, double = false, vent = false, blocs = null, franc = false } = {}) {
+	function matiere({ grain = .35, trait = 0, clair = 0, double = false, vent = false, blocs = null, franc = false, faces = false } = {}) {
 		const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, side: double ? THREE.DoubleSide : 0 });
 		m.onBeforeCompile = (s) => {
 			if (blocs) {
@@ -88,6 +89,13 @@ window.CabEncre = (() => {
 				s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float bloc; uniform mat4 cabBlocs[${blocs.length}];`)
 					.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = mat3(cabBlocs[int(bloc + .5)]) * objectNormal;')
 					.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = (cabBlocs[int(bloc + .5)] * vec4(transformed, 1.)).xyz;');
+			}
+			/* Une face de petit cube : sa couleur va jusqu'à un liseré noir, aux coins ronds, net à toute distance. */
+			if (faces) {
+				s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 face; varying vec3 vFace;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFace = face;');
+				s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFace;').replace('#include <color_fragment>', `#include <color_fragment>
+					vec2 coinF = abs(vFace.xy) - .9 + .3; float bordF = length(max(coinF, 0.)) + min(max(coinF.x, coinF.y), 0.) - .3, finF = max(fwidth(bordF), 1e-4);
+					diffuseColor.rgb = mix(vec3(.0116, .0097, .0086), diffuseColor.rgb, vFace.z * smoothstep(finF, -finF, bordF));`);
 			}
 			/* Le pied du brin ne bouge pas ; sa pointe suit le vent, et le cube qui passe la couche. */
 			if (vent) s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float cabTemps; uniform vec3 cabCube;').replace('#include <project_vertex>', `
@@ -133,7 +141,7 @@ window.CabEncre = (() => {
 				#include <opaque_fragment>`).replace('void main() {', `uniform float cabPres, cabLoin, cabVoir, cabCode, cabRonge, cabTemps; uniform vec2 cabCase; uniform vec3 cabPapier, cabCube, cabJardin; uniform sampler2D cabLettres;\nvoid main() {`);
 			Object.assign(s.uniforms, matiere.commun);
 		};
-		m.customProgramCacheKey = () => `encre-${grain}-${trait}-${clair}-${vent}-${blocs?.length ?? 0}-${franc}`;
+		m.customProgramCacheKey = () => `encre-${grain}-${trait}-${clair}-${vent}-${blocs?.length ?? 0}-${franc}-${faces}`;
 		return m;
 	}
 	matiere.commun = { cabPres: { value: 0 }, cabLoin: { value: 1 }, cabPapier: { value: new THREE.Color(PAPIER) }, cabTemps: { value: 0 }, cabVoir: { value: 0 }, cabCode: { value: 0 }, cabRonge: { value: 0 }, cabCase: { value: new THREE.Vector2(7, 11) }, cabJardin: { value: new THREE.Vector3(0, 0, 1) }, cabLettres: { value: planche }, cabCube: { value: new THREE.Vector3(0, 9, 0) } };

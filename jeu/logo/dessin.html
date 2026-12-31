@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Le logo de Rubix'Z, dessiné en 3D : trois lettres et un Z taillés à la main, un I et un X bâtis avec les petits cubes du jeu, une apostrophe qui tombe. Ouvrir cette page rend l'image nue ; logo/finir.py pose le trait noir et l'ourlet blanc, puis écrit ../logo.webp. -->
+<meta charset="utf-8"><style>body{margin:0;background:transparent}</style><canvas></canvas>
+<script type="importmap">{"imports":{"three":"../../lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const L = 2700, H = 900, V = THREE.Vector3, ROUGE = '#e2371f', OCRE = '#f7b52c', BLEU = '#2f63d6', VERT = '#2aa26c', ROSE = '#f0839f', IVOIRE = '#fbf4e4';
+const r = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(L, H); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true;
+const s = new THREE.Scene(), oeil = new THREE.PerspectiveCamera(15, L / H, 1, 400); oeil.position.set(0, -3.2, 41); oeil.lookAt(0, 0, 0);
+s.add(new THREE.HemisphereLight('#ffffff', '#7a6a88', 2.55)); const soleil = new THREE.DirectionalLight('#ffffff', 2.1); soleil.position.set(-9, 14, 16); s.add(soleil); const dessous = new THREE.DirectionalLight('#ffd9c8', .5); dessous.position.set(8, -10, 8); s.add(dessous);
+/* --- Un petit cube du jeu : la couleur va jusqu'au liseré, dans la face --- */
+const teinte = c => new THREE.MeshStandardMaterial({ color: c, roughness: .34, metalness: 0 }), NOIR = teinte('#191320');
+function cube(c, couleurs) {   // couleurs : +x -x +y -y +z -z
+  const g = new THREE.Group(), d = c / 2, R = c * .12, N = 12, p = [], n = [], f = [], col = [], ix = [], PAS = [-1, -.97, -.93, -.88, -.82, -.76, .76, .82, .88, .93, .97, 1], T = PAS.length - 1;
+  for (let axe = 0; axe < 3; axe++) for (const z of [1, -1]) { const k = new THREE.Color(couleurs[axe * 2 + (z < 0 ? 1 : 0)] ?? '#191320'), a = p.length / 3, u = (axe + 1) % 3, v = (axe + 2) % 3;
+    for (const x of PAS) for (const y of PAS) { const q = [0, 0, 0]; q[axe] = z * d; q[u] = x * d; q[v] = y * d; const o = q.map(t => Math.max(R - d, Math.min(d - R, t))), m = new V(...q.map((t, i) => t - o[i])).normalize().toArray(); p.push(...o.map((t, i) => t + m[i] * R)); n.push(...m); f.push(x, y); col.push(k.r, k.g, k.b); }
+    for (let i = 0; i < T; i++) for (let j = 0; j < T; j++) { const b = a + i * (T + 1) + j, l = b + T + 1; ix.push(...(z > 0 ? [b, l, l + 1, b, l + 1, b + 1] : [b, l + 1, l, b, b + 1, l + 1])); } }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); G.setAttribute('face', new THREE.Float32BufferAttribute(f, 2)); G.setIndex(ix);
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34 }); m.onBeforeCompile = x => { x.vertexShader = x.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 face; varying vec2 vF;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvF = face;'); x.fragmentShader = x.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vF;').replace('#include <color_fragment>', '#include <color_fragment>\nvec2 q = abs(vF) - .88 + .2; float b = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .2, w = max(fwidth(b), 1e-4); diffuseColor.rgb = mix(vec3(.0097, .0066, .0144), diffuseColor.rgb, smoothstep(w, -w, b));'); };
+  g.add(new THREE.Mesh(G, m)); return g;
+}
+/* --- Une lettre taillée : son contour en points (x, y, et l'arrondi de chaque coin), extrudé, aux bords ronds ; un éclat blanc posé dans la face --- */
+function tracer(pts, C = THREE.Shape) { const s = new C(), n = pts.length, P = pts.map(([x, y]) => new THREE.Vector2(x, y)); pts.forEach(([, , k = .16], i) => { const a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], u = a.clone().sub(b), v = c.clone().sub(b), t = Math.min(k, u.length() * .5, v.length() * .5), e = b.clone().add(u.setLength(t)), f = b.clone().add(v.setLength(t)); i ? s.lineTo(e.x, e.y) : s.moveTo(e.x, e.y); s.quadraticCurveTo(b.x, b.y, f.x, f.y); }); s.closePath(); return s; }
+const PROF = 1.15, B = .1;
+function lettre(couleur, bas, dehors, trous = [], eclats = []) {
+  const f = tracer(dehors); f.holes = trous.map(t => tracer(t, THREE.Path)); const g = new THREE.Group(), G = new THREE.ExtrudeGeometry(f, { depth: PROF - B, bevelEnabled: true, bevelThickness: B, bevelSize: B, bevelOffset: -B, bevelSegments: 5, curveSegments: 10 });
+  const a = new THREE.Color(couleur), b = new THREE.Color(bas), P = G.attributes.position, c = []; for (let i = 0; i < P.count; i++) { const k = a.clone().lerp(b, Math.min(1, Math.max(0, .62 - P.getY(i) / 4 * .9))); c.push(k.r, k.g, k.b); } G.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  g.add(new THREE.Mesh(G, [new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .4 }), new THREE.MeshStandardMaterial({ color: b.clone().multiplyScalar(.62), roughness: .6 })]));
+  const blanc = new THREE.MeshBasicMaterial({ color: '#ffffff' }); for (const [x, y, X, Y, e] of eclats) { const v = new THREE.Vector2(X - x, Y - y), l = v.length(), h = new THREE.Shape(); h.absarc(0, 0, e, Math.PI / 2, Math.PI * 1.5); h.lineTo(l, -e); h.absarc(l, 0, e, -Math.PI / 2, Math.PI / 2); const o = new THREE.Mesh(new THREE.ShapeGeometry(h, 12), blanc); o.position.set(x, y, PROF + .012); o.rotation.z = v.angle(); g.add(o); }
+  return g;
+}
+const poser = (o, x, y, z, rx, ry, rz, e = 1) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(e); s.add(o); return o; };
+/* Hauteur 4, du pied (0) à la tête (4) */
+const R = lettre(ROUGE, '#b3140f', [[0, 0], [0, 4.1], [2.05, 4.1, .9], [3.05, 3.45, .8], [2.95, 2.1, .7], [2.25, 1.72, .1], [3.35, 0], [1.98, 0], [1.24, 1.5, .1], [1.2, 0]], [[[1.06, 2.26, .06], [1.06, 3.2, .06], [1.98, 3.2, .3], [1.98, 2.26, .3]]], [[.36, 3.72, 1.55, 3.72, .1], [2.0, 3.68, 2.02, 3.68, .1], [.34, .5, .34, .5, .1]]);
+const U = lettre(OCRE, '#ee7d16', [[0, 4.1], [1.2, 4.1], [1.2, 1.55, .28], [1.98, 1.55, .28], [1.98, 4.1], [3.18, 4.1], [3.18, .85, 1.1], [2.35, 0, .9], [.8, 0, .9], [0, .85, 1.1]], [], [[.34, 3.7, .34, 2.5, .1], [.34, 2.08, .34, 2.06, .1], [2.32, 3.7, 2.32, 3.2, .1]]);
+const Bt = lettre(BLEU, '#1c2f9c', [[0, 0], [0, 4.1], [2.1, 4.1, .8], [3.0, 3.55, .7], [2.85, 2.35, .4], [2.6, 2.12, .12], [3.2, 1.72, .5], [3.2, .55, .9], [2.2, 0, .8]], [[[1.04, 2.46, .06], [1.04, 3.26, .06], [1.9, 3.26, .28], [1.9, 2.46, .28]], [[1.04, .84, .06], [1.04, 1.72, .06], [2.08, 1.72, .3], [2.08, .84, .3]]], [[.36, 3.72, 1.6, 3.72, .1], [2.04, 3.66, 2.06, 3.66, .1], [.34, .5, .34, .5, .1]]);
+const Z = lettre(ROSE, '#e0286b', [[.1, 4.1], [3.45, 4.1], [3.6, 3.1, .2], [1.75, 1.18, .08], [3.75, 1.18], [3.55, 0], [0, 0], [-.12, .98, .2], [1.72, 2.92, .08], [.1, 2.92]], [], [[.46, 3.74, 2.3, 3.74, .1], [2.72, 3.74, 2.74, 3.74, .1], [.3, .42, .3, .42, .1]]);
+poser(R, -11.5, -2.35, 0, -.05, .2, .06, 1.14); poser(U, -7.38, -2.02, .3, -.04, .1, -.035); poser(Bt, -3.42, -2.12, .1, -.05, .03, .035, 1.03);
+/* Le I : trois petits cubes l'un sur l'autre, celui du milieu en train de tourner */
+const c = 1.42, tour = [[VERT, '#1c1a24', '#1c1a24', ROSE, VERT], [ROUGE, IVOIRE, '#1c1a24', '#1c1a24', IVOIRE], [OCRE, BLEU, '#1c1a24', '#1c1a24', OCRE]], I = new THREE.Group();
+[[0, [ROSE, VERT, ROUGE, null, VERT, VERT], .06], [1, [BLEU, ROUGE, OCRE, null, IVOIRE, IVOIRE], .5], [2, [ROUGE, ROSE, IVOIRE, null, OCRE, OCRE], -.12]].forEach(([k, t, a]) => { const o = cube(c * .985, t); o.position.y = (k + .5) * c; o.rotation.y = a; I.add(o); });
+poser(I, 1.25, -2.2, .2, .08, -.2, -.03);
+/* Le X : une croix en biais, cinq petits cubes, bras de deux couleurs */
+const X = new THREE.Group(), k = 1.2; [[-1, 1, ROUGE], [1, 1, VERT], [0, 0, IVOIRE], [-1, -1, BLEU], [1, -1, OCRE]].forEach(([x, y, t]) => { const o = cube(k * 1.2, [t, t, t, t, t, t]); o.position.set(x * k * .93, y * k * 1.06, x || y ? 0 : .5); o.rotation.set(-.08, .06, -x * y * .14); X.add(o); });
+poser(X, 4.75, -.2, 0, .06, -.1, 0, 1.06);
+/* L'apostrophe : un petit cube qui tombe */
+poser(cube(.98, [ROSE, VERT, OCRE, BLEU, VERT, ROUGE]), 7.86, 2.42, .8, .5, -.62, -.3);
+poser(Z, 8.08, -2.5, 0, -.05, -.18, -.05, .97);
+r.render(s, oeil); document.title = 'fait';
+</script>

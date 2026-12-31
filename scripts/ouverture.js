@@ -1,6 +1,6 @@
 // L'ouverture. 1 : le Mac au centre, la matière en lettres dans les quatre angles, un play dans l'écran, et les yeux de SEA qui en descendent (bureau.js). 2 : on clique sur le play : la matière le remplit, lui et les yeux.
-// 3 : elle écrit CIS devant le Mac, une lumière en fait du satin. 4 : il file vers nous, on entre dans l'écran, et la console est déjà dedans (console.js). EXIT, ou Échap, rejoue le tout à l'envers.
-// La page et la console ne se mêlent pas (Clément, 31/12/2026, 4 h 41) : défiler passe devant le Mac et va à la suite ; seul le play fait entrer. Dedans, la page est verrouillée ; on n'en sort que par EXIT, Échap, ou le bouton final.
+// 3 : elle écrit CIS dans l'écran du Mac, une lumière en fait du satin. 4 : il file vers nous, on entre dans l'écran, et la console est déjà dedans (console.js). EXIT, ou Échap, rejoue le tout à l'envers.
+// La page et la console ne se mêlent pas (Clément, 31/12/2026, 4 h 41) : seul le play fait entrer, et on entre une fois avant de défiler plus bas (16 h 12). Dedans, la page est verrouillée ; on n'en sort que par EXIT, Échap, ou le bouton final.
 import * as module from 'three';
 const THREE = window.THREE = { ...module }, $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NUIT = '#08070d', OUVERT = 104, ALLER = 4.6, RETOUR = 1.4;   // les secondes pour entrer, et pour ressortir
@@ -9,7 +9,7 @@ const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (v, a, b
 const souris = { x: 0, y: 0, vx: 0, vy: 0 }; addEventListener('pointermove', e => { souris.vx = e.clientX / innerWidth - .5; souris.vy = e.clientY / innerHeight - .5; }, { passive: true });
 const L0 = innerWidth, H0 = innerHeight, lieu = { leve: 0, x: L0 / 2, y: H0 / 2, l: Math.min(L0 * .5, 700), h: H0 * .62, vitre: [[L0 * .3, H0 * .2], [L0 * .7, H0 * .2], [L0 * .7, H0 * .62], [L0 * .3, H0 * .62]] };
 const apporter = src => new Promise((ok, non) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = non; document.head.append(s); });
-const bureau = BUREAU($('.bureau'), () => { but = 1; ensuite = null; page.classList.add('en-console'); suivre(); });
+const bureau = BUREAU($('.bureau'), () => { but = 1; ensuite = null; page.classList.add('en-console'); verrouiller(false); try { sessionStorage.setItem('cis-mac', 'vu'); } catch { /* stockage fermé */ } suivre(); });
 let lettres = null, menu = null, mac = null, eveiller = null;
 
 async function monter() {
@@ -64,4 +64,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && but) { e.preventDef
 const suivre = () => { demande ||= requestAnimationFrame(boucle); };
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) suivre(); else if (haut() > .5) { page.classList.remove('avant-entree'); dispatchEvent(new Event('entree')); } }).observe(section);
 menu = CONSOLE(poste, sortir); poste.inert = true; monter().catch(e => console.warn('Ouverture', e)).then(() => { lettres = LETTRES($('.ouverture__lettres'), $('.ouverture__satin'), () => lieu, bureau); suivre(); return lettres?.la; }).finally(CHARGEUR.pret);
-CHARGEUR.ouvert.then(() => { eveiller?.(); lettres?.naitre(); });   // la faille découvre le Mac : son capot s'ouvre, la matière monte
+// L'ordre (Clément, 31/12/2026, 16 h 12) : la faille est ouverte, puis le Mac arrive et se lève, puis les lettres poussent dans les quatre angles. Rien d'autre à l'écran
+CHARGEUR.ouvert.then(async () => {
+  toile.style.opacity = 1; if (!calme) await toile.animate([{ opacity: 0, translate: '0 9%', scale: .9 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
+  eveiller?.(); while (mac && !calme && lieu.leve < .94) await new Promise(requestAnimationFrame); lettres?.naitre();
+});
+// On entre dans le Mac avant d'aller plus bas : la page ne défile pas, et rien de la suite ne se touche, tant que le play n'a pas servi une fois dans cet onglet
+const suiteDeLaPage = [...document.querySelectorAll('main > :not(.ouverture)')], verrouiller = oui => { page.classList.toggle('devant-mac', oui); for (const e of suiteDeLaPage) e.inert = oui; };
+let entre = false; try { entre = sessionStorage.getItem('cis-mac') === 'vu'; } catch { /* stockage fermé : il entrera à chaque fois */ }
+if (!entre) { history.scrollRestoration = 'manual'; verrouiller(true); const rester = () => { if (page.classList.contains('devant-mac')) scrollTo({ top: 0, behavior: 'instant' }); }; rester(); addEventListener('scroll', rester, { passive: true }); }   // une adresse en #sites attend aussi

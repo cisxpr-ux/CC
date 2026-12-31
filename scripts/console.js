@@ -28,10 +28,13 @@ function CONSOLE(poste, sortir) {
   const heure = () => { const t = new Date(); return t.getHours() + t.getMinutes() / 60; }, dater = () => { $('time').textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }; dater(); setInterval(dater, 20000);
   // Ce qu'il dit au client, en grand, dans la police du thème : deux lignes, réglées sur la place libre à gauche de l'écran
   let dite = '';
-  const regler = () => { if (!phrase.childElementCount) return; phrase.style.fontSize = '100px'; const l = Math.max(...[...phrase.children].map(e => e.offsetWidth)), h = phrase.offsetHeight; phrase.style.fontSize = ''; const place = phrase.parentNode.querySelector('.osc__place'), k = Math.min(place.offsetWidth / l, place.offsetHeight / h); phrase.style.fontSize = `${Math.floor(k * 98)}px`; };
+  // « Je dessine tout » : comme le nom de l'enseigne, un ourlet blanc, un trait noir, et une lettre, une couleur de la palette choisie dans « Les couleurs ». En SVG : ses angles restent ronds
+  const MELE = [5, 2, 3, 0, 4, 1], enseigne = t => `<svg class="enseigne" role="img" aria-label="${t}">${['ourlet', 'trait', 'encre'].map(n => `<text class="${n}">${[...t].map((l, i) => `<tspan style="--i:${i}">${l}</tspan>`).join('')}</text>`).join('')}</svg>`;
+  const peindre = () => phrase.querySelectorAll('.encre tspan').forEach((u, i) => { const c = PIECES.accord.couleurs(); u.style.fill = c[MELE[i % c.length]]; }); PIECES.accord.suivre(peindre);
+  const regler = () => { if (!phrase.childElementCount) return; phrase.style.fontSize = '100px'; const svg = phrase.querySelector('.enseigne'); if (svg) svg.style.width = `${svg.querySelector('.encre').getComputedTextLength() / 100 + .34}em`; const l = Math.max(...[...phrase.children].map(e => e.offsetWidth)), h = phrase.offsetHeight; phrase.style.fontSize = ''; const place = phrase.parentNode.querySelector('.osc__place'), k = Math.min(place.offsetWidth / l, place.offsetHeight / h); phrase.style.fontSize = `${Math.floor(k * 98)}px`; };
   function parler(cat) {
-    if (dite === cat.id) return; dite = cat.id; phrase.dataset.police = cat.id; phrase.innerHTML = `<span>${cat.dit.split(' ').map(m => `<b>${m}</b>`).join(' ')}</span>`; regler();
-    if (!calme) phrase.querySelectorAll('b').forEach((b, i) => b.animate([{ opacity: 0, translate: '0 .7em', rotate: '7deg', scale: .8 }, { opacity: 1, translate: '0 -.07em', rotate: '-1.5deg', scale: 1.03, offset: .65 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 520, delay: 60 + i * 65, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
+    if (dite === cat.id) return; dite = cat.id; phrase.dataset.police = cat.id; phrase.innerHTML = cat.id === 'design' ? `<span>${enseigne(cat.dit)}</span>` : `<span>${cat.dit.split(' ').map(m => `<b>${m}</b>`).join(' ')}</span>`; peindre(); regler();
+    if (!calme) phrase.querySelectorAll('b, .enseigne').forEach((b, i) => b.animate([{ opacity: 0, translate: '0 .7em', rotate: '7deg', scale: .8 }, { opacity: 1, translate: '0 -.07em', rotate: '-1.5deg', scale: 1.03, offset: .65 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: 1 }], { duration: 520, delay: 60 + i * 65, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }));
   }
   document.fonts.addEventListener('loadingdone', regler);
   function suivre(dx = 0, dy = 0) {

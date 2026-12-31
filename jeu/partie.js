@@ -6,13 +6,15 @@
  * Conduire : rester appuyé, il vient vers le doigt ou la souris ; un appui bref, il saute ; la croix ; ou les flèches, ZQSD, Espace, quand la main est ici. Sans personne, il joue seul.
  */
 window.JEU = (() => {
-  const $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, corps = document.body, V = THREE.Vector3, { libre, eau, autour, chemin, appui } = CabRelief, { moule, matiere, planche } = CabEncre, commun = matiere.commun;
-  const R = MONDE.jeu, CARTE = MONDES.indexOf(MONDE), ENTIER = 26, TEINTES = ['#e2371f', '#f0ae2c', '#2f63d6', '#2fa06c', MONDE.nuit ? '#a562f2' : '#f6eedd', '#f08fa8'], borner = v => Math.min(1, Math.max(0, v));
-  const score = $('.score'), taille = $('.taille'), temps = $('.temps'), croix = $('.croix'), mot = $('.mot'), bas = $('.bas'), titre = $('.bas strong'), dit = $('.bas p'), jouer = $('.jouer'), cartes = $('.cartes');
+  const $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, corps = document.body, V = THREE.Vector3, { libre, eau, autour, chemin, appui } = CabRelief, { moule, maille, matiere, planche } = CabEncre, commun = matiere.commun;
+  const R = MONDE.jeu, CARTE = MONDES.indexOf(MONDE), ENTIER = 26, TEINTES = CabTeintes, borner = v => Math.min(1, Math.max(0, v));
+  const score = $('.score'), taille = $('.taille'), temps = $('.temps'), secondes = $('.temps b'), croix = $('.croix'), mot = $('.mot'), bas = $('.bas'), titre = $('.titre'), dit = $('.dit'), jouer = $('.jouer'), cartes = $('.cartes');
   let s = null, scene = null, vu = false, image = 0, avant = 0, lentes = 0, etat = 'naissance', points = 0, montre = -1, reste = R.temps, suite = 0, dernier = -9, horloge = 0, lettres = '', ronge = 0, finie = 0, secousse = 0;
   /* Ce qu'on garde : la dernière carte ouverte, le record de chacune. */
   const garde = { ouverte: 0, records: [] }; try { Object.assign(garde, JSON.parse(localStorage.getItem('cis-cube') ?? '{}')); } catch { /* navigation privée */ } const garder = () => { try { localStorage.setItem('cis-cube', JSON.stringify(garde)); } catch { /* navigation privée */ } };
   const jeu = { touche: null, vivre, get etat() { return etat; }, get points() { return points; }, get reste() { return reste; }, get ronge() { return ronge; }, get s() { return s; }, get petits() { return petits; }, get roches() { return roches; } };
+  /* Un mot, une couleur du cube par lettre ; le lecteur d'écran, lui, lit le mot. */
+  const MOTS = ['#e2371f', '#f5b32a', '#3f78ee', '#2aa26c', '#f0839f', '#fffdf6'], lettrer = (e, texte) => { let n = 0; e.setAttribute('aria-label', texte); e.innerHTML = `${texte}`.split(' ').map(m => `<b>${[...m].map(l => `<u data-l="${l}" style="--l:${MOTS[n++ % 6]}">${l}</u>`).join('')}</b>`).join(''); }; lettrer(dit, dit.textContent);
   const passer = e => { etat = e; corps.dataset.etat = e; };
 
   /* --- Les carrés : de petits cubes, le dessin du grand. Dessinés après les lettres : elles ne les cachent jamais. --- */
@@ -20,7 +22,10 @@ window.JEU = (() => {
   function semer() {
     scene = s.marche.socle.parent; s.partie = s.marche.sansOnde = true; s.cube.seul(); s.cube.naitre(0);
     for (const o of [s.cube.peau, s.cube.noyau]) { o.material.transparent = true; o.material.needsUpdate = true; o.renderOrder = 6; }
-    essaims = TEINTES.map(t => { const m = moule().pave(.94, .94, .94, 0, 0, 0, '#1c1917'); for (const d of [[1.04, .76, .76], [.76, 1.04, .76], [.76, .76, 1.04]]) m.pave(...d, 0, 0, 0, t); const o = new THREE.InstancedMesh(m.fondre(), matiere({ grain: .05, clair: .5, franc: true }), R.vivants); o.material.transparent = true; o.renderOrder = 7; o.castShadow = true; o.frustumCulled = false; scene.add(o); return o; });
+    essaims = TEINTES.map(t => {   // le même petit cube que ceux du grand, peint sur ses six faces
+      const { p, n, c, f, index } = CabPetitCube(1, () => t), g = maille(p, c, index), Nombres = g.attributes.normal.constructor; g.attributes.normal.array.set(n); g.setAttribute('face', new Nombres(Float32Array.from(f), 3));
+      const o = new THREE.InstancedMesh(g, matiere({ grain: .03, clair: .5, franc: true, faces: true }), R.vivants); o.material.transparent = true; o.renderOrder = 7; o.castShadow = true; o.frustumCulled = false; scene.add(o); return o;
+    });
     voile = tendre(); s.camera.add(voile); if (R.roches) tailler(); petits.forEach(poser);
   }
   /* Autour de lui, plutôt devant, là où l'on peut aller ; de plus en plus loin à mesure qu'il grandit. */
@@ -86,8 +91,8 @@ window.JEU = (() => {
 
   /* --- À l'écran : où tombe un point du monde. --- */
   const point = new V(), ecran = v => { point.copy(v).project(s.camera); return [(point.x + 1) / 2 * innerWidth, (1 - point.y) / 2 * innerHeight]; };
-  const surgir = (texte, x, y) => { const g = document.createElement('p'); g.className = 'gain'; g.textContent = texte; g.style.left = `${x}px`; g.style.top = `${y}px`; corps.append(g); g.animate([{ scale: .3, translate: '-50% -50%' }, { scale: 1.15, translate: '-50% -130%', offset: .3 }, { scale: 1, translate: '-50% -170%', offset: .75 }, { scale: 0, translate: '-50% -210%' }], { duration: 800, easing: 'ease-out' }).finished.then(() => g.remove()); };
-  const crier = (texte, duree = 1300) => { mot.textContent = texte; mot.getAnimations().forEach(a => a.cancel()); mot.animate([{ opacity: 1, scale: .2, rotate: '-9deg' }, { opacity: 1, scale: 1.25, rotate: '3deg', offset: .2 }, { opacity: 1, scale: 1, rotate: '-2deg', offset: .34 }, { opacity: 1, scale: 1, rotate: '-2deg', offset: .82 }, { opacity: 1, scale: 0, rotate: '4deg' }], { duration: duree, easing: 'ease-out' }); };
+  const surgir = (texte, x, y) => { const g = document.createElement('p'); g.className = 'gain lettres'; lettrer(g, texte); g.style.left = `${x}px`; g.style.top = `${y}px`; corps.append(g); g.animate([{ scale: .3, translate: '-50% -50%' }, { scale: 1.15, translate: '-50% -130%', offset: .3 }, { scale: 1, translate: '-50% -170%', offset: .75 }, { scale: 0, translate: '-50% -210%' }], { duration: 800, easing: 'ease-out' }).finished.then(() => g.remove()); };
+  const crier = (texte, duree = 1300) => { lettrer(mot, texte); mot.getAnimations().forEach(a => a.cancel()); mot.animate([{ opacity: 1, scale: .2, rotate: '-9deg' }, { opacity: 1, scale: 1.25, rotate: '3deg', offset: .2 }, { opacity: 1, scale: 1, rotate: '-2deg', offset: .34 }, { opacity: 1, scale: 1, rotate: '-2deg', offset: .82 }, { opacity: 1, scale: 0, rotate: '4deg' }], { duration: duree, easing: 'ease-out' }); };
   const compter = () => { taille.textContent = `${s.cube.compte}/${ENTIER}`; };
 
   function prendre(o, i) {
@@ -104,12 +109,12 @@ window.JEU = (() => {
   function gagner() { passer('gagne'); finie = 0; lacher(); points += Math.ceil(reste) * 10; crier('Entier', 2600); s.marche.bondir({ haut: .44, temps: 2.6 }); s.cube.resoudre(); if (garde.ouverte <= CARTE && CARTE + 1 < MONDES.length) garde.ouverte = CARTE + 1; garder(); }
   function feter(dt) { const a = finie; finie += dt; s.regard.f.applyAxisAngle(s.regard.p, dt * .9); if (Math.floor(a / .28) !== Math.floor(finie / .28) && finie < 3) for (let i = 0; i < 3; i++) s.lieux.fete(autour(s.marche.p, .1 + Math.random() * .16, Math.random() * 6.3), 9, 1.5); if (finie > 3.6) finir(true); }
   function finir(oui) {
-    const avantR = garde.records[CARTE] ?? 0, neuf = points > avantR; if (neuf) { garde.records[CARTE] = points; garder(); } passer('fin'); lacher(); mot.getAnimations().forEach(a => a.cancel()); titre.textContent = oui ? points : `${s.cube.compte}/${ENTIER}`; dit.textContent = neuf && avantR ? 'Nouveau record' : oui ? `Record : ${garde.records[CARTE]}` : `${points} points`;
-    suivante = oui && CARTE + 1 < MONDES.length; jouer.textContent = suivante ? 'Carte suivante' : 'Rejouer'; etaler();
+    const avantR = garde.records[CARTE] ?? 0, neuf = points > avantR; if (neuf) { garde.records[CARTE] = points; garder(); } passer('fin'); lacher(); mot.getAnimations().forEach(a => a.cancel()); lettrer(titre, oui ? points : `${s.cube.compte}/${ENTIER}`); lettrer(dit, neuf && avantR ? 'Nouveau record' : oui ? 'Cube entier' : `Encore ${ENTIER - s.cube.compte}`);
+    suivante = oui && CARTE + 1 < MONDES.length; jouer.firstElementChild.textContent = suivante ? 'Monde suivant' : 'Rejouer'; etaler();
   }
   let suivante = false; const partir = (i, vite) => { corps.classList.add('s-en-va'); setTimeout(() => location.replace(`?m=${i}${vite ? '&jouer' : ''}`), 260); }, valider = () => (suivante ? partir(CARTE + 1, true) : commencer());
   const CADENAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>';
-  function etaler() { cartes.innerHTML = MONDES.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${i === CARTE}" ${i > garde.ouverte ? `disabled aria-label="${m.nom}, à ouvrir"` : ''}><img src="carte-${i}.webp" alt="" width="160" height="160" draggable="false">${i > garde.ouverte ? CADENAS : ''}<span>${m.nom}</span></button>`).join(''); }
+  function etaler() { cartes.innerHTML = MONDES.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${i === CARTE}" style="--m:${m.carte}" ${i > garde.ouverte ? `disabled aria-label="${m.nom}, à ouvrir"` : ''}><img src="carte-${i}.webp" alt="" width="160" height="160" draggable="false">${i > garde.ouverte ? CADENAS : ''}<span>${m.nom}</span></button>`).join(''); }
   cartes.onclick = e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== CARTE) partir(+b.dataset.i); }; jouer.onclick = valider; etaler();
 
   /* --- Conduire. --- */
@@ -143,7 +148,7 @@ window.JEU = (() => {
     if (s.ne && etat !== 'gagne') petits.forEach((o, i) => { if (o.la && o.t > .2 && o.p.distanceTo(s.marche.p) < (o.haut ? .15 : .066 + .026 * s.cube.T) && (!o.haut || s.marche.air > .06)) prendre(o, i); });
     if (etat === 'partie') {
       if (s.cube.compte >= ENTIER && s.cube.arrive) gagner(); else if ((reste -= dt) <= 0) finir(false); if (s.lieux.nom.length > lettres.length) { lettres = s.lieux.nom; points += 50; crier(`${lettres.at(-1)} +50`); }
-      const n = Math.max(0, Math.ceil(reste)), b = temps.lastElementChild; if (b.textContent !== `${n}`) { b.textContent = n; temps.classList.toggle('est-court', n <= 10); }
+      const n = Math.max(0, Math.ceil(reste)), b = secondes; if (b.textContent !== `${n}`) { b.textContent = n; temps.classList.toggle('est-court', n <= 10); }
     } else if (etat === 'gagne') feter(dt);
     if (montre < points) { montre = Math.min(points, montre + Math.max(1, Math.ceil((points - montre) * .14))); score.textContent = montre; }
     if (secousse > .01) { secousse *= Math.exp(-dt * 7); s.camera.position.addScaledVector(s.regard.p, Math.sin(horloge * 70) * .012 * secousse); }

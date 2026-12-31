@@ -1,6 +1,6 @@
 /*
  * Les mondes du jeu : la même planète et le même cube, trois pays. MONDE est celui qu'on joue, choisi par l'adresse (?m=0, 1, 2) ; il se lit avant tout le reste.
- *   nom · papier : la couleur du ciel et du lointain · nuit : les lettres y sont claires · front : la couleur du bord qui avance, en GLSL · pont : ses quatre rouges · astre, peindreAstre : le disque du ciel · ciel(p, l, H, h) : le fond, peint une fois
+ *   carte : la couleur de sa carte, à l'accueil · nom · papier : la couleur du ciel et du lointain · nuit : les lettres y sont claires · front : la couleur du bord qui avance, en GLSL · pont : ses quatre rouges · astre, peindreAstre : le disque du ciel · ciel(p, l, H, h) : le fond, peint une fois
  *   lampe, jour : les lumières de trois.js · brin, brins, grosBrin, monte : ce qui vole · ombre : ce qui reste d'une couleur à l'ombre · trait : la force du pinceau · pics : la hauteur des montagnes · planches, gele, marches, volcan : ce que relief.js bâtit
  *   teinte(roche, haut, bord) : la couleur du sol · sol, onde : ce que la terre et l'eau font de plus, en GLSL · planter(outils) : ce qui y pousse ; sans lui, le décor d'origine (decor.js)
  *   jeu : { temps, vivants, loin: [de, à], ronge, hauts, glisse, roches }   les secondes ; combien de carrés à la fois ; à quelle distance ; la part mangée par les lettres, à la fin ; la part qui flotte ; la glace emporte ; le ciel jette une pierre toutes les tant de secondes
@@ -30,11 +30,11 @@ window.MONDES = (() => {
 	}
 
 	/* --- L'encre : la planète d'origine. --- */
-	const ENCRE = { nom: 'Encre', papier: '#efe5d2', front: '.42, .16, .95', pont: ['#cf2a17', '#e23a22', '#8d1a10', '#bd2413'], astre: '#d5321b', lampe: ['#fffaf0', 2.35], jour: ['#ffffff', '#b9b0a2', 1], brin: '#d9341d', brins: 14, grosBrin: 1, oiseaux: true, ombre: '.2, .185, .18', trait: .5, pics: 1, planches: true,
+	const ENCRE = { nom: 'Encre', carte: '#f6eedd', papier: '#efe5d2', front: '.42, .16, .95', pont: ['#cf2a17', '#e23a22', '#8d1a10', '#bd2413'], astre: '#d5321b', lampe: ['#fffaf0', 2.35], jour: ['#ffffff', '#b9b0a2', 1], brin: '#d9341d', brins: 14, grosBrin: 1, oiseaux: true, ombre: '.2, .185, .18', trait: .5, pics: 1, planches: true,
 		jeu: { temps: 75, vivants: 10, loin: [.32, .9], ronge: .62, hauts: .16 } };
 
 	/* --- La glace : la nuit, une lune, des cristaux ; la rivière et l'étang sont pris, on y glisse. --- */
-	const GLACE = { nom: 'Glace', papier: '#1f3a63', nuit: true, front: '.35, 1., .85', pont: ENCRE.pont, astre: '#e9f4ff', lampe: ['#eaf4ff', 2.5], jour: ['#b8d4ff', '#4a5f96', 1.25], brin: '#ffffff', brins: 46, grosBrin: .5, oiseaux: false, ombre: '.26, .4, .66', trait: .12, pics: .8, gele: true,
+	const GLACE = { nom: 'Glace', carte: '#a9dcff', papier: '#1f3a63', nuit: true, front: '.35, 1., .85', pont: ENCRE.pont, astre: '#e9f4ff', lampe: ['#eaf4ff', 2.5], jour: ['#b8d4ff', '#4a5f96', 1.25], brin: '#ffffff', brins: 46, grosBrin: .5, oiseaux: false, ombre: '.26, .4, .66', trait: .12, pics: .8, gele: true,
 		jeu: { temps: 75, vivants: 8, loin: [.36, 1], ronge: .74, hauts: .22, glisse: 1 },
 		peindreAstre(p, l) { p.fillStyle = 'rgb(168 194 226 / .55)'; for (const [x, y, r] of [[.34, .36, .12], [.62, .3, .07], [.58, .6, .16], [.3, .66, .08], [.76, .52, .06]]) { p.beginPath(); p.arc(x * l, y * l, r * l, 0, 7); p.fill(); } },
 		ciel(p, l, H, h) {
@@ -82,7 +82,7 @@ window.MONDES = (() => {
 		} };
 
 	/* --- La lave : une terre noire qui se fend, un volcan, des orgues de basalte ; le ciel jette des pierres. --- */
-	const LAVE = { nom: 'Lave', papier: '#4a1a14', nuit: true, front: '1., .62, .1', pont: ['#5a4a48', '#6f5d58', '#2b2224', '#4c3e3e'], astre: '#ffb02e', lampe: ['#ffc09a', 2.5], jour: ['#ff9d78', '#3a1a20', 1.05], brin: '#ff8a1f', brins: 54, grosBrin: .34, monte: true, oiseaux: false, ombre: '.3, .15, .16', trait: .3, pics: .75, marches: true, volcan: true,
+	const LAVE = { nom: 'Lave', carte: '#ff8a3c', papier: '#4a1a14', nuit: true, front: '1., .62, .1', pont: ['#5a4a48', '#6f5d58', '#2b2224', '#4c3e3e'], astre: '#ffb02e', lampe: ['#ffc09a', 2.5], jour: ['#ff9d78', '#3a1a20', 1.05], brin: '#ff8a1f', brins: 54, grosBrin: .34, monte: true, oiseaux: false, ombre: '.3, .15, .16', trait: .3, pics: .75, marches: true, volcan: true,
 		jeu: { temps: 75, vivants: 7, loin: [.38, 1.05], ronge: .86, hauts: .26, roches: 2.6 },
 		peindreAstre(p, l) { for (const [y, e] of [[.52, .035], [.62, .05], [.73, .065], [.85, .08]]) p.clearRect(0, y * l, l, e * l); },
 		ciel(p, l, H, h) {

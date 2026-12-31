@@ -70,13 +70,16 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .chargeur__yeux{display:flex;align-items:center;justify-content:center;gap:var(--oeil)}
 .chargeur__oeil{width:var(--oeil);height:calc(var(--oeil)*.32);opacity:0}
 .avant-entree .barre{translate:0 -100%;visibility:hidden}
-.ouverture{position:relative;height:100vh;height:100svh;background:#08070d}
+.ouverture{position:relative;box-sizing:content-box;height:100vh;height:100svh;padding-bottom:calc(clamp(620px,62vw,1180px)*.08);background:#08070d}
+.devant-mac{overflow:hidden;overscroll-behavior:none}
+.devant-mac .ouverture{touch-action:none}
+.ouverture__scene{opacity:0}   /* le Mac arrive une fois la faille ouverte */
 .en-console{overflow:hidden;overscroll-behavior:none}
 .en-console .ouverture{z-index:30}   /* rien de la page ne passe devant la console */
 .ouverture__cadre{position:relative;height:100%;overflow:clip;background:#08070d}
 .ouverture__scene,.ouverture__lettres{position:absolute;inset:0;width:100%;height:100%}
 .ouverture__lettres{z-index:1;pointer-events:none}
-.ouverture__satin{position:absolute;z-index:2;height:auto;max-width:none;opacity:0;pointer-events:none}
+.ouverture__satin{position:absolute;z-index:2;left:0;top:0;height:auto;transform-origin:0 0;max-width:none;opacity:0;pointer-events:none}
 /* L'écran du Mac : une boîte de 1 000 points de large, posée sur la vitre par scripts/bureau.js */
 .bureau{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden}
 .bureau__play{position:absolute;color:#fff}
@@ -126,6 +129,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .osc__phrase{margin:0;width:max-content;font-size:40px;line-height:1.14;white-space:nowrap;pointer-events:none}
 .osc__phrase span{display:block;width:max-content}
 .osc__phrase b:last-child{color:var(--accent)}
+.enseigne{display:block;height:1.4em;overflow:visible;letter-spacing:.075em}
+.enseigne text{transform:translate(.17em,1.04em);stroke-linejoin:round;white-space:pre}
+.enseigne .ourlet{fill:#fff;stroke:#fff;stroke-width:.27em}
+.enseigne .trait{fill:#17101f;stroke:#17101f;stroke-width:.085em}
+.enseigne .encre{stroke:none}
+.enseigne tspan{transition:fill .4s calc(var(--i)*22ms)}
 .osc__phrase b{display:inline-block;font-weight:inherit;transform-origin:0 100%}
 [data-police=design]{font-family:"Bowlby One",Impact,sans-serif}
 [data-police=animation]{font-family:Pacifico,cursive;line-height:1.4}
@@ -141,8 +150,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 /* Dans l'écran, tout se mesure en em : quarante dans la largeur, vingt debout */
 .osc__data{position:relative;font-size:calc(100cqw/40);aspect-ratio:40/24;overflow:hidden;background:#17181d;color:#fff;line-height:1.2;white-space:nowrap;text-align:left;user-select:none;-webkit-user-select:none}
 .osc__data>div:not(.dmo__choix){position:absolute;inset:0}
-.osc__data canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.osc__data canvas:active{cursor:grabbing}
+.osc__data canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.osc__data canvas:active{cursor:grabbing}   /* la main, seulement quand on tire */
 .osc__data p{margin:0}
 .osc__data i{font-style:normal}
 .osc__data small{display:block;color:#a6abb6;font-size:1.25em;font-weight:500}
@@ -154,7 +163,9 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .dmo__choix button{display:grid;place-items:center;height:3.5em;padding:0 1.2em;border-radius:1em;background:#2c2f38;color:#fff;font-size:1.15em;font-weight:600;white-space:nowrap}
 .dmo__choix .est-pris{background:var(--accent);color:#17181b}
 /* Le menu d'un bloc, et sa goutte (console/ecrans.js, choix). Centré par ses marges, jamais par « translate » : dans un shell penché, Chrome n'y trouvait plus le doigt */
-.dmo__menu{inset:auto 0 1.4em;width:max-content;margin-inline:auto;gap:0;padding:.35em;border-radius:1.35em;background:#2c2f38}
+.dmo__menu{inset:auto 0 2em;width:max-content;margin-inline:auto;gap:0;padding:.35em .7em}
+/* Sa forme : la laque de l'enseigne, qui coule ; les bouts gardent leur dessin, seul le milieu s'étire */
+.dmo__menu::before{content:"";position:absolute;inset:-.45em -.55em -1.5em;border:0 solid transparent;border-image:url(images/boutons/menu.svg) 0 100 0 100 fill/0 5.4em stretch;pointer-events:none}
 .dmo__menu button,.dmo__menu .est-pris{position:relative;z-index:1;border-radius:1em;background:none}
 .dmo__menu button{transition:color .25s .08s}
 .dmo__eau{position:absolute;inset:0;filter:url(#goutte-menu)}
@@ -165,12 +176,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 /* Design */
 .dsg{display:grid;place-items:center;padding-bottom:5.4em;background:var(--fond);color:var(--encre);cursor:pointer;transition:background-color .35s,color .35s}
 .osc__data .dsg strong{font-weight:900;line-height:1.3;font-stretch:100%}
+.dsg__choix{gap:1.2em}
 .dsg__choix button{width:4em;padding:0;background:var(--encre);color:var(--fond);opacity:.62;font-size:1.3em;font-weight:900}
 .dsg__choix .est-pris{background:var(--encre);color:var(--fond);opacity:1;scale:1.14}
 /* Les palettes : la matière, et la roue de leurs piles de capsules (console/pieces.js) */
-.mat__roue{position:absolute;left:0;bottom:0;width:100%;height:9.4em;touch-action:none;cursor:grab}
+.mat__roue{position:absolute;left:0;bottom:0;width:100%;height:9.4em;touch-action:none}
 .mat__roue:active{cursor:grabbing}
 .mat__roue button{position:absolute;left:50%;bottom:1.5em;width:5.6em;height:6.6em;margin-left:-2.8em;transform-origin:50% 100%;cursor:inherit}
+.mat__roue:not(:active) button{cursor:pointer}
 .mat__roue i{position:absolute;inset:0 0 auto;height:2em;border-radius:1em;outline:.17em solid #101114;transform:translateY(calc(var(--n)*var(--o,.62)*1em))}
 /* Animation */
 /* Commande */
@@ -182,7 +195,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .arc__retour{position:absolute;left:.4em;top:.4em;display:grid;place-items:center;width:max(44px,3em);height:max(44px,3em)}
 .arc__retour[hidden]{display:none}
 .arc__retour svg{width:1.7em;stroke-width:2.6;stroke-linejoin:round}
-.rsp{touch-action:none;cursor:ew-resize;background:#1d2030}
+.rsp:active{cursor:grabbing}
+.rsp{touch-action:none;background:#1d2030}
 .rsp__machine{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
 .rsp__coque{position:absolute;inset:0;background:#08090b;outline:.14em solid #7d828e;outline-offset:-.02em}
 .rsp__ecran{position:relative;height:100%;overflow:hidden;background:#17181b}
@@ -229,7 +243,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .osc__themes .est-allumee{opacity:.85}
 .osc__themes [aria-pressed=true]{scale:1.24;opacity:1}
 .osc__lignes{position:relative;height:56px;font-size:14px}
-.osc__lignes .dmo__menu{position:relative;inset:auto;background:rgb(0 0 0/.42)}
+.osc__lignes .dmo__menu{position:relative;inset:auto}
 .osc__lignes .dmo__menu button{height:46px;padding:0 20px;font-size:16px;font-weight:700}
 .est-debout .osc__vue{left:0;right:0;top:218px;width:min(84cqw,620px);height:auto;bottom:92px;margin-inline:auto;perspective:1100px}
 .est-debout .osc__ecran{align-items:center}
@@ -239,6 +253,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .est-debout .osc__place{width:calc(100cqw - 48px);height:52px}
 .est-debout .osc__data{font-size:calc(100cqw/26);aspect-ratio:auto;height:max(270px,calc(100cqh - 390px))}
 .est-debout .dsg{font-size:.8em}
+.est-debout .osc__data .dmo__menu{font-size:.8em}
 .est-debout .mag__page{bottom:7em}
 .osc.est-debout .mag__page strong{font-size:1.45em}
 .est-debout .mag__page b{bottom:auto;top:4.6em}
@@ -257,7 +272,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .fenetre__barre{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:var(--barre);--marge:14px;padding:0 var(--marge);font-size:13px;color:#c9ccd3;background:#101114}
 .fenetre__barre i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
 .fenetre__barre i:nth-child(2){background:#febc2e}.fenetre__barre i:nth-child(3){background:#28c840}
-.fenetre__barre span{margin-left:10px;white-space:nowrap}
+.fenetre__barre{container-type:inline-size}
+.fenetre__barre>span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font-size:min(13px,2.7cqw);pointer-events:none}
 .site .fenetre{--barre:30px}
 .site .fenetre__barre i{width:9px;height:9px}
 /* La croix ourlée de Chez Nous : son trait, et un liseré à la couleur du site ; la cible fait 44 px une fois la fenêtre ouverte */
@@ -266,13 +282,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .fenetre__sortir svg path:first-child{stroke:var(--accent);stroke-width:9}
 .fenetre__sortir:active{scale:.8}
 .site .fenetre__barre{position:relative}
-/* Le bandeau de toutes ses maquettes. Au repos, sur le loader ; dedans, le site a le sien, ou la barre le porte */
-.fenetre__droits{position:absolute;z-index:1;inset:0 0 auto;display:grid;place-items:center;height:22px;background:#17130f;color:#a89c8c;font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .25s}
-@media(max-width:760px){.fenetre__vue .fenetre__droits{font-size:8.4px;letter-spacing:-.015em}}
-.est-dedans .fenetre__droits{opacity:0}
-.fenetre__barre .fenetre__droits{height:100%;margin:0;background:none;opacity:0}
-.est-dedans .fenetre__barre .fenetre__droits{opacity:1}
-@media(max-width:760px){.est-dedans .fenetre__barre:has(.fenetre__droits)>span{visibility:hidden}.fenetre__barre .fenetre__droits{padding:0 27px 0 56px;font-size:5.1px;letter-spacing:-.02em}}
 
 /* ---------- Les sites, sur le côté ---------- */
 .sites{position:relative;overflow-x:clip}
@@ -399,7 +408,7 @@ main{position:relative}
 .boule h2 [data-mode=boule][aria-pressed=true] svg{animation:orbite 9s linear infinite}
 @keyframes orbite{to{rotate:360deg}}
 .boule.est-objet h2{opacity:0}
-.sphere__toile{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.sphere__toile{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .est-mur .sphere__toile{touch-action:none}
 .sphere__toile.tient{cursor:grabbing}
 .sphere__fiche{position:absolute;top:calc(51% + var(--pris,180px)*.5 + 26px);inset-inline:var(--cote);text-align:center;pointer-events:none;opacity:0;translate:0 10px;transition:opacity .25s,translate .5s var(--glisse)}
@@ -673,7 +682,8 @@ main{position:relative}
 .osc__data .pce__splash{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 3%;pointer-events:none;color:#fff;font:400 6.1em/1 "Bowlby One",Impact,sans-serif}
 .pce__splash span{display:flex}
 .pce__splash b{font-weight:400;scale:0}
-.pce--burger{background:#17181b;cursor:grab;touch-action:none}
+.pce--burger{background:#17181b;touch-action:none}
+.pce--burger:active{cursor:grabbing}
 .pce__pile img{position:absolute;left:0;top:0;max-width:none;height:auto;transform-origin:0 0;pointer-events:none}
 
 /* ---------- Mes projets (scripts/vitrine.js) ---------- */
@@ -744,3 +754,4 @@ main{position:relative}
 .wokp__cadre{--w:86vw;--hv:min(104vw,58svh)}.wokp__entete,.wokp__page{width:150%;max-width:none}
 .garde__cadenas{width:46px;margin-top:0}.garde b{font-size:29px}.coeur{width:56px;margin-top:4px}
 }
+
