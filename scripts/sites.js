@@ -21,7 +21,7 @@
   document.addEventListener('securitypolicyviolation', e => { if (/frame|child/.test(e.effectiveDirective)) { interdit = true; } });
   zone.innerHTML = SITES.map((s, i) => `<article class="site site--${i % 2 ? 'gauche' : 'droite'}" id="site-${s.id}" data-etape="${s.nom}" data-cote="${i % 2 ? 'droite' : 'gauche'}" style="--fond:${s.fond};--accent:${s.accent};--sur:${s.sur};--police:'${s.police}';--facteur:${s.taille}">
     <i class="lisiere" data-m="${s.bord}" aria-hidden="true"></i>
-    <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p><button class="visite visite--${s.id}" type="button" aria-label="Visiter ${s.nom}">${BOUTONS[s.id]}</button></div>
+    <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p><button class="visite visite--${s.id}" type="button" aria-label="Visiter ${s.nom}">${BOUTONS[s.id]}</button><a class="fiche" href="projets/${s.id}/">Voir le projet</a></div>
     <div class="site__scene"><div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i><span>${s.nom}</span>${s.droits ? DROITS : ''}<button type="button" class="fenetre__sortir" aria-label="Sortir du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
       <div class="fenetre__vue" style="--pc:url(images/loaders/${s.id}-pc.webp);--tel:url(images/loaders/${s.id}-tel.webp)">${DROITS}</div><button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button></div></div></div>
   </article>`).join('') + '<div class="sites__voile"></div>';

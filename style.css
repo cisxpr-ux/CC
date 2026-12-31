@@ -276,6 +276,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:
 .site__dit .est-haut{text-transform:uppercase}
 .site__dit p{margin:16px 0 30px;white-space:nowrap}
 /* Son bouton à lui, repris de son site : même place, même hauteur, sa matière */
+/* Sa fiche : la direction artistique, les écrans, ce que Clément a fait (projets/) */
+.fiche{display:block;width:max-content;margin-top:34px;font-weight:700;text-decoration:underline wavy 2px var(--accent);text-underline-offset:7px}
 .visite{position:relative;display:grid;align-items:center;width:264px;height:98px;text-align:left}
 .visite--hashtag{grid-template-columns:auto 62px;grid-template-rows:62px;column-gap:20px;justify-content:start;align-content:start;font:400 26px/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase}
 .visite img{height:auto}
