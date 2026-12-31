@@ -2,7 +2,8 @@
 // goutte d'Orbit & Wall, et la bombe de peinture.
 // Elle se range quand on descend, revient en coulant quand on remonte. Images : images/enseigne/.
 {
-  const barre = document.querySelector('.barre'), nav = barre.querySelector('nav'), liens = [...nav.querySelectorAll('a')], toile = nav.querySelector('canvas'), bombe = barre.querySelector('.bombe'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Le menu ne garde que les sections qui sont dans la page
+  const barre = document.querySelector('.barre'), nav = barre.querySelector('nav'), liens = [...nav.querySelectorAll('a')].filter(a => document.querySelector(a.hash) || a.remove()), toile = nav.querySelector('canvas'), bombe = barre.querySelector('.bombe'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let avant = 0, tenue = 0, ici = null;
   const poser = b => { for (const a of liens) { a.toggleAttribute('aria-current', a === b); if (a !== b) a.style.translate = a.style.rotate = ''; } };
 
