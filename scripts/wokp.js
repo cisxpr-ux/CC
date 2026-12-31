@@ -2,7 +2,7 @@
 // à ses couleurs, et la matière s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
 // Derrière, on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
 // Tout suit le défilement, dans les deux sens. Leurs pochons, ceux de la boutique, et le glisser échangent les statues aussi ; chacun se cache derrière le sien, son corps à moitié dehors : Purple à gauche, Riese à droite (5 h 18) ; celui qui est là en sort davantage.
-// En bas de la page, le pied du vrai site sans un mot : la bande de chantier, le papier calque, et le tampon, au nom de Charles Clément (Clément, 31/12/2026, 4 h 36).
+// En bas de la page, le pied du vrai site sans un mot : la bande de chantier et le papier calque, sans tampon (Clément, 31/12/2026, 5 h 21).
 {
   const zone = document.querySelector('.wokp'), $ = q => zone.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, scene = $('.wokp__scene'), page = $('.wokp__page'), vue = $('.wokp__vue'), rang = $('.wokp__rang'), portes = zone.querySelectorAll('.wokp__porte'), toile = $('.wokp__lettres');
   const image = (id, src) => `images/figurines/${id}${src}.webp`, borner = v => Math.min(1, Math.max(0, v)), doux = t => t * t * (3 - 2 * t), m = { x: 0, y: 0, vx: 0, vy: 0 };
