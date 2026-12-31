@@ -1,6 +1,8 @@
-// Une seule scène de la carte graphique pour toute la fiche : elle dessine chaque vue à son tour, puis la recopie dans la toile de la page. Un téléphone n'en supporte que huit.
+// Une seule scène de la carte graphique pour toute la fiche : elle dessine chaque vue à son tour, puis la recopie
+// dans la toile de la page. Un téléphone n'en supporte que huit.
 //   const v = vue(toile, { scene, camera, eclairer(rendu), tailler(l, h), vivre(dt) → bouge encore ? })   v.reveiller()
-// Rien ne tourne hors de l'écran, ni quand tout est posé. Plus aucune vue proche : la carte est rendue, et reprise au retour ; la dernière image reste dans la page.
+// Rien ne tourne hors de l'écran, ni quand tout est posé. Plus aucune vue proche : la carte est rendue, et reprise au
+// retour ; la dernière image reste dans la page.
 import * as THREE from '../../lib/three.module.js';
 export { THREE };
 export const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), meler = (a, b, k) => a + (b - a) * k, doux = t => t * t * (3 - 2 * t);

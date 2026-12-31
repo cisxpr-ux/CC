@@ -1,4 +1,5 @@
-/* L'accueil d'une fiche (accueil.js). Le MacBook et les personnages partagent une case ; ce qui vole se place dans toute la section */
+/* L'accueil d'une fiche (accueil.js). Le MacBook et les personnages partagent une case ; ce qui vole se place dans
+   toute la section */
 .z--accueil{padding-top:104px;padding-bottom:clamp(120px,12vw,180px);text-align:center;overflow-x:clip}
 .z--accueil h1{width:max-content;margin-inline:auto}
 .etat{margin-top:clamp(12px,1.6vw,22px);font-weight:600;white-space:nowrap}

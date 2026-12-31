@@ -1,6 +1,9 @@
-// Les couleurs : cinq vrais iPhone 15, de dos, un par couleur de la palette. Ils arrivent en aluminium nu ; la peinture leur coule dessus, comme sur les murs de la boutique.
-// On en touche un : il s'avance, montre sa face, son écran se remplit de la couleur exacte, avec son nom et son code, déjà copié.
-// Le modèle : modules/console/ecrans/responsive/iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY 4.0, crédité dans le portfolio). Une seule géométrie pour les cinq.
+// Les couleurs : cinq vrais iPhone 15, de dos, un par couleur de la palette. Ils arrivent en aluminium nu ; la
+// peinture leur coule dessus, comme sur les murs de la boutique.
+// On en touche un : il s'avance, montre sa face, son écran se remplit de la couleur exacte, avec son nom et son code,
+// déjà copié.
+// Le modèle : modules/console/ecrans/responsive/iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY 4.0, crédité
+// dans le portfolio). Une seule géométrie pour les cinq.
 import { THREE, studio, modele, image, ressort, avancer } from './rendu.js';
 import { rangee } from './rangee.js';
 

@@ -1,5 +1,5 @@
 /*
- * La partie (Clément, 31/12/2026, 6 h 09) : on naît petit cube, tout seul ; chaque carré de couleur qu'on trouve se pose sur soi ; à vingt-six, on est le cube entier : il bondit et se résout.
+ * La partie : on naît petit cube, tout seul ; chaque carré de couleur qu'on trouve se pose sur soi ; à vingt-six, on est le cube entier : il bondit et se résout.
  *   JEU.vivre(oui)      on la voit, ou plus : rien ne tourne quand on ne la voit pas · JEU.touche : appelée dès qu'on joue
  * Un minuteur. Plus on a de points, plus les lettres rongent la carte, puis la vue ; les carrés restent devant elles, de plus en plus pâles. Deux carrés de suite en moins de trois secondes comptent double, puis triple, jusqu'à cinq ; celui qui flotte compte double : il faut sauter. À la fin, chaque seconde qui reste vaut dix.
  * Trois mondes (mondes.js), l'un après l'autre ; fini, il ouvre le suivant. La glace emporte, le ciel de lave jette des pierres : touché, on perd un carré. Changer de monde recharge la page : ?m=, et &jouer pour enchaîner.

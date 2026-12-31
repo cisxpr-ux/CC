@@ -1,8 +1,12 @@
-// « Les canettes » : celles de chacun des sites de Clément, à toucher dans la console ; leurs pages sont dans canettes/.
-//   CANETTES(e, gagner) → { montrer, cacher, preparer }   e : la boîte de l'écran ; rien ne tourne quand elle ne se voit pas
+// « Les canettes » : celles de chacun des sites de Clément, à toucher dans la console ; leurs pages sont dans
+// canettes/.
+//   CANETTES(e, gagner) → { montrer, cacher, preparer }   e : la boîte de l'écran ; rien ne tourne quand elle ne se
+//     voit pas
 const CANETTES = (() => {
-  // Les canettes de chaque site, telles qu'elles y sont : leur décor, leur ouverture, leur police, toutes leurs boissons (Clément, 31/12/2026, 16 h 15). Une page par site (canettes/, montées par canettes/monter.mjs),
-  // dessinée à la taille d'un vrai écran puis réduite d'un bloc ; une seule vit à la fois : en changer rend la carte graphique de l'autre, et rejoue son ouverture. Ses fichiers sont déjà là. Cachée, elle s'arrête.
+  // Les canettes de chaque site, telles qu'elles y sont : leur décor, leur ouverture, leur police, toutes leurs
+  // boissons. Une page par site (canettes/, montées par canettes/monter.mjs),
+  // dessinée à la taille d'un vrai écran puis réduite d'un bloc ; une seule vit à la fois : en changer rend la carte
+  // graphique de l'autre, et rejoue son ouverture. Ses fichiers sont déjà là. Cachée, elle s'arrête.
   const SITES_CANETTES = [['hashtag', '#Bangers'], ['gusto', 'Gusto Pizz’'], ['cheznous', 'Chez Nous'], ['obg', 'OBG']];
   const boissons = (e, gagner) => {
     e.innerHTML = `<div class="can"><div class="can__sites">${SITES_CANETTES.map(([id, nom]) => `<button type="button" data-n="${id}" aria-label="${nom}"><img src="canettes/logos/${id}.webp" width="160" height="160" alt="" draggable="false"></button>`).join('')}</div></div>`;

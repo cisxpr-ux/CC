@@ -1,4 +1,5 @@
-// La fin d'une fiche : le projet d'après, dans sa robe. Après le dernier, il n'y en a plus : un MacBook vide attend le site de celui qui regarde.
+// La fin d'une fiche : le projet d'après, dans sa robe. Après le dernier, il n'y en a plus : un MacBook vide attend
+// le site de celui qui regarde.
 import { p, suite, R, bord, borner, guetter, vu, auDefilement } from './socle.js';
 
 const apres = () => `<a class="fin" href="../${suite.id}/" style="--fond:${suite.fonds[0]};--encre:${suite.encres[0]};--police:${suite.police.replace(/"/g, '\'')}">${bord(p.bords[5], p.fonds[5])}<span>Le projet d’après</span><strong data-large=".82" class="${suite.haut ? 'est-haut' : ''}">${suite.nom}</strong><div class="fin__mac">${APPAREILS.mac(`<img src="${R}images/projets/${suite.id}/pc0.webp" width="1360" height="850" alt="" loading="lazy" draggable="false">`)}</div></a>`;

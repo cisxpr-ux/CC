@@ -1,9 +1,16 @@
-// Copie branchée ici de la pièce « sphere » de SEA (outils/sites/pieces/sphere) : ses objets et ses familles viennent de contenu/boule.js.
-// La boule d'objets. Ce n'est pas une boule : c'est un mur d'objets sans fin, enroulé sur lui-même. Un objet reste toujours face à nous, seule sa place se courbe ; une photo détourée suffit donc.
-//   Relevé du modèle (savoir/motion/boule-en-mur.md) : un objet tous les 18,5° en largeur et 14° en hauteur ; neuf rangées pour tout, cinq pour un filtre ; le bord pâlit.
-//   c, la courbure : 1, la boule ; 0, le mur à plat. Une case à n pas du centre est à pas × sin(n·angle·c) / (angle·c) : la même formule enroule et déroule, sans raccord.
-// Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle se ferme et se défait sur place en lettres de sa couleur).
-// Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur tous les écrans.
+// Copie branchée ici de la pièce « sphere » de SEA (outils/sites/pieces/sphere) : ses objets et ses familles viennent
+// de contenu/boule.js.
+// La boule d'objets. Ce n'est pas une boule : c'est un mur d'objets sans fin, enroulé sur lui-même. Un objet reste
+// toujours face à nous, seule sa place se courbe ; une photo détourée suffit donc.
+//   Relevé du modèle (savoir/motion/boule-en-mur.md) : un objet tous les 18,5° en largeur et 14° en hauteur ; neuf
+//     rangées pour tout, cinq pour un filtre ; le bord pâlit.
+//   c, la courbure : 1, la boule ; 0, le mur à plat. Une case à n pas du centre est à pas × sin(n·angle·c) /
+//     (angle·c) : la même formule enroule et déroule, sans raccord.
+// Les gestes : tourner (glisser), filtrer (les objets partent au loin, les nouveaux se posent), s'approcher (le mur
+// se déroule), prendre un objet (il vient, les autres pâlissent), le ranger (sa boîte s'ouvre, il tombe dedans, elle
+// se ferme et se défait sur place en lettres de sa couleur).
+// Chaque grandeur s'amortit vers sa cible selon le temps écoulé : tout geste peut être interrompu, et va pareil sur
+// tous les écrans.
 {
   document.querySelector('.boule [data-pour=choix]').innerHTML = Object.entries(FAMILLES).map(([cle, nom]) => `<button type="button" data-filtre="${cle}" aria-pressed="false" aria-label="${nom}"><span class="vignette"><img src="images/choix/${cle}.webp" alt="" width="360" height="260" draggable="false"><img src="images/choix/${cle}-pris.webp" alt="" width="360" height="260" draggable="false"></span></button>`).join('') + '<canvas class="goutte" aria-hidden="true"></canvas>';
   document.querySelector('.boule .cache').innerHTML = OBJETS.map((o, i) => `<li><button type="button" data-objet="${i}">${o.nom}</button></li>`).join('');
@@ -71,7 +78,8 @@
       if (p.x < -p.large || p.x > L.l + p.large || p.y < -p.large || p.y > L.h + p.large) continue;
       faites.push({ ...p, c: q, r, o: objetDe(q, r, l) });
     }
-    // Jamais de doublon : d'un même objet, seul le plus proche du milieu se voit ; l'autre pâlit avant de prendre sa place, loin sur le bord
+    // Jamais de doublon : d'un même objet, seul le plus proche du milieu se voit ; l'autre pâlit avant de prendre sa
+    // place, loin sur le bord
     const loin = p => Math.hypot((p.c - centre.x) * PAS.x, (p.r - centre.y) * PAS.y), pres = new Map(); for (const p of faites) { p.d = loin(p); const t = pres.get(p.o) ?? [9, 9]; if (p.d < t[0]) t.splice(0, 2, p.d, t[0]); else if (p.d < t[1]) t[1] = p.d; pres.set(p.o, t); }
     for (const p of faites) { const [un, deux] = pres.get(p.o); p.voir *= p.d === un ? doux(0, .3, deux - un) : 0; }
     return faites.filter(p => p.voir > 0).sort((a, b) => a.z - b.z);
@@ -82,7 +90,8 @@
     if (!L.l) return; decor ??= relief();
     g.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, L.l, L.h); g.drawImage(decor, 0, 0, L.l, L.h); g.imageSmoothingQuality = 'high';
     const recule = doux(0, 1, devant), petit = 1 - recule * .5, pale = 1 - recule * .62;
-    // souffle : jusqu'à 1, l'ancienne liste s'en va ; dès SUITE, la nouvelle se pose ; au repos, 2. Les deux se croisent : l'écran n'est jamais vide
+    // souffle : jusqu'à 1, la liste d'avant s'en va ; dès SUITE, celle d'après se pose ; au repos, 2. Les deux se
+    // croisent : l'écran n'est jamais vide
     const parties = souffle < 1 && ancienne ? cases(ancienne.liste, ancienne.rangs, doux(0, 1, souffle)) : [];
     vues = souffle > SUITE ? cases(liste, rangs, (1 - borner((souffle - SUITE) / (2 - SUITE))) ** 3 * .75) : []; parties.forEach(p => poser(photos[p.o], p.x, p.y, p.large, p.voir));
     const mots = L.h * .51 + L.pris / 2 + 60, lisible = p => 1 - recule * (1 - doux(0, 24, Math.max(Math.abs(p.y - mots) - 40 - p.large * petit / 2, Math.abs(p.x - L.l / 2) - 170 - p.large * petit / 2)));   // les cases sous le nom se vident, pour le laisser lire
@@ -92,9 +101,12 @@
     if (range < 0) poser(photos[pris.o], x, y + Math.sin(avant / 900) * 5 * devant * (CALME ? 0 : 1), large, 1); else mettreEnBoite(x, y, large);
   }
 
-  // --- La boîte, en secondes : elle monte, l'objet se soulève et tombe dedans, le couvercle tombe, elle est pleine et fermée, puis elle se défait sur place, en lettres de sa couleur ; un autre objet pareil revient ---
-  // Rien n'est jamais transparent : l'objet n'est plus dessiné avant que le couvercle arrive, et la boîte fermée se pose sur l'ouverte encore là (Clément, 31/12/2026, 4 h 25 : « on doit plus voir la figurine »)
-  // Le bord de devant du coffret, relevé sur sa photo (600 px) : l'objet ne se voit qu'au-dessus, il entre donc vraiment dedans
+  // --- La boîte, en secondes : elle monte, l'objet se soulève et tombe dedans, le couvercle tombe, elle est pleine
+  // et fermée, puis elle se défait sur place, en lettres de sa couleur ; un autre objet pareil revient ---
+  // Rien n'est jamais transparent : l'objet n'est plus dessiné avant que le couvercle arrive, et la boîte fermée se
+  // pose sur l'ouverte encore là
+  // Le bord de devant du coffret, relevé sur sa photo (600 px) : l'objet ne se voit qu'au-dessus, il entre donc
+  // vraiment dedans
   const BORD_BOITE = [[-300, -900], [900, -900], [900, 262], [545, 288], [180, 326], [57, 224], [-300, 200]], CHUTE = 1.2, POSE = 1.62, DEFAIT = 2.05, REVIENT = 3.05, DUREE = 3.6, SIGNES = [...'#@M8%BE3SCaos'];
   let grains = null;
   function semer(B) {   // la boîte en cases : la couleur de chacune, l'instant où elle part, d'en haut d'abord

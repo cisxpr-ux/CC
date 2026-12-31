@@ -1,5 +1,8 @@
-// Mes projets : quatre grandes pages posées l'une sur l'autre, chacune dans la robe de son projet, avec ses vrais écrans. On défile, la suivante recouvre celle d'avant par sa matière, et le MacBook change d'écran pendant qu'on s'arrête.
-// Tout le bloc ouvre la robe (projets/<id>/). Le contenu vient de contenu/projets/, les appareils d'appareils.js ; le dessin : la fin de style.css. Rien ne bouge hors de l'écran, tout passe par transform.
+// Mes projets : quatre grandes pages posées l'une sur l'autre, chacune dans la robe de son projet, avec ses vrais
+// écrans. On défile, la suivante recouvre celle d'avant par sa matière, et le MacBook change d'écran pendant qu'on
+// s'arrête.
+// Tout le bloc ouvre la robe (projets/<id>/). Le contenu vient de contenu/projets/, les appareils d'appareils.js ; le
+// dessin : vitrine.css. Rien ne bouge hors de l'écran, tout passe par transform.
 {
   const zone = document.querySelector('.vitrine'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = v => Math.min(1, Math.max(0, v)), doux = t => t * t * (3 - 2 * t);
   const image = (p, n, l, h) => `<img data-src="images/projets/${p.id}/${n}.webp" width="${l}" height="${h}" alt="" draggable="false">`;

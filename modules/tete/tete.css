@@ -1,5 +1,5 @@
-/* La tête du site */
-/* Une laque sombre coule du haut de l'écran ; l'autocollant, le menu et la bombe y sont posés (modules/tete/tete.js, images/enseigne/) */
+/* La tête : une laque sombre coule du haut de l'écran ; l'autocollant, le menu et la bombe y sont posés
+   (modules/tete/tete.js, images/enseigne/) */
 .barre{--laque:#130719;--plein:30px;--tuile:1240px;--haute:118px;position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;height:var(--haute);padding:0 var(--cote);pointer-events:none;transition:translate .5s var(--glisse),visibility 0s}
 .barre>:not(i){pointer-events:auto}
 .barre.est-rangee{translate:0 -108%;visibility:hidden;transition:translate .5s var(--glisse),visibility 0s .5s}

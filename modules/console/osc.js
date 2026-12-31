@@ -1,5 +1,5 @@
 /*
- * OSC, le système de l'écran : où l'on est, et ce que chaque geste y change. Rien d'affiché ici : croix.js, scene.js et etagere.js écoutent.
+ * OSC, le système de l'écran : où l'on est, et ce que chaque geste y change. Rien d'affiché ici : croix.js dessine, console.js écoute.
  *   const c = CabOsc(categories, { changer(quoi), partir(lien), regler(ligne, feuille) });
  *   categories : [{ id, nom, lignes: [{ id, nom, lien } ou { id, nom, feuilles: [{ objet } ou { choix }] }] }]
  * Quatre états, jamais un autre : « eveil » (il démarre) → « menu » (catégories et lignes) → « liste » (les lignes en travers, leurs feuilles en colonne) → « objet » (un appareil, seul).

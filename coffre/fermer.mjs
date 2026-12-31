@@ -4,7 +4,7 @@
 import { execFileSync as sh } from 'node:child_process'; import { readFileSync as lire, writeFileSync as ecrire, existsSync as la, mkdirSync, rmSync, readdirSync } from 'node:fs'; import { randomBytes, hkdfSync, createHmac, createCipheriv, createDecipheriv } from 'node:crypto'; import { join, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';
 const ICI = dirname(fileURLToPath(import.meta.url)), SITE = join(ICI, '..'), vers = process.argv[2]; if (!vers) throw new Error('Où ? node coffre/fermer.mjs <dossier>');
 const CLE = join(ICI, 'cle.txt'); if (!la(CLE)) ecrire(CLE, `${randomBytes(32).toString('base64url')}\n`); const lien = lire(CLE, 'utf8').trim(), brut = Buffer.from(lien, 'base64url'), tirer = info => Buffer.from(hkdfSync('sha256', brut, Buffer.alloc(32), info, 32)), contenu = tirer('contenu'), noms = tirer('noms');
-const fichiers = sh('git', ['-C', SITE, 'ls-files', '-z'], { maxBuffer: 1e8 }).toString().split('\0').filter(f => f && !/^(coffre\/|README|AGENTS|\.)|\.(py|mjs)$/.test(f) && f !== 'jeu/logo/dessin.html'), f = join(vers, 'f'); mkdirSync(f, { recursive: true });
+const fichiers = sh('git', ['-C', SITE, 'ls-files', '-z'], { maxBuffer: 1e8 }).toString().split('\0').filter(f => f && !/^(coffre\/|README|METHODE|AGENTS|\.)|\.(py|mjs)$/.test(f) && f !== 'jeu/logo/dessin.html'), f = join(vers, 'f'); mkdirSync(f, { recursive: true });
 const gardes = new Set(); let neufs = 0;
 for (const c of fichiers) {
   const nom = createHmac('sha256', noms).update(c).digest().subarray(0, 16).toString('hex'), ou = join(f, nom), clair = lire(join(SITE, c)); gardes.add(nom);

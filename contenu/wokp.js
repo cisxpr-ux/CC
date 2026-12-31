@@ -1,4 +1,4 @@
-// Les poupées WoKp en figurines de collection : même socle, même cadrage, chacune ses débris (images : ChatGPT, d'après les vraies poupées).
+// Les poupées WoKp en figurines de collection : même socle, même cadrage, chacune ses débris.
 // eclats : [image, gauche %, haut %, largeur en % de la hauteur, profondeur (1 : loin ; 3 : devant la fenêtre, floue)]
 const FIGURINES = [
   { id: 'purple', nom: 'Purple', fond: '#43157d', geant: '#5c25a3', taille: [1100, 1377], corps: [480, 261], eclats: [['bouton-rose', 25, 24, 13, 1.4], ['bobine', 72, 22, 14, 1.2], ['brique', 21, 58, 12, 1.1], ['bouton-turquoise', 78, 62, 11, 1.6], ['tissu', 66, 45, 10, .8], ['chaine', 33, 42, 9, .7], ['bobine', 1, 40, 26, 3], ['bouton-rose', 99, 70, 24, 2.7]] },

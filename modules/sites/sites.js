@@ -1,7 +1,11 @@
-// Les sites, chacun sur son côté, dans une fenêtre penchée. Elle montre le vrai loader du site, figé. On clique : la fenêtre s'agrandit, le loader part, et on est dans le vrai site.
-// La page de la fenêtre a la taille du navigateur : une fois ouverte, le site est à l'échelle 1, et la fenêtre tient toujours en entier. La croix la remet sur son loader.
-// Le bouton de chaque site est un vrai bouton de chez lui : la fourchette de Hashtag, la pelle de Gusto, la plaque émaillée de Chez Nous (SEA, outils/3DWEB/sites) ; il fait son geste, puis on entre.
-// Sous lui, de la même largeur, « Direction artistique » mène à la fiche (projets/<id>/), écrit sur un objet de chez lui aussi : un coup de pinceau, le rabat d'un carton à pizza, la devanture du kebab.
+// Les sites, chacun sur son côté, dans une fenêtre penchée. Elle montre le vrai loader du site, figé. On clique : la
+// fenêtre s'agrandit, le loader part, et on est dans le vrai site.
+// La page de la fenêtre a la taille du navigateur : une fois ouverte, le site est à l'échelle 1, et la fenêtre tient
+// toujours en entier. La croix la remet sur son loader.
+// Le bouton de chaque site est un vrai bouton de chez lui : la fourchette de Hashtag, la pelle de Gusto, la plaque
+// émaillée de Chez Nous (SEA, outils/3DWEB/sites) ; il fait son geste, puis on entre.
+// Sous lui, de la même largeur, « Direction artistique » mène à la fiche (projets/<id>/), écrit sur un objet de chez
+// lui aussi : un coup de pinceau, le rabat d'un carton à pizza, la devanture du kebab.
 {
   const zone = document.querySelector('.sites'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, BARRE = 30, BORD = 10;
   // Une adresse posée dans une variable se lit depuis la feuille qui s'en sert : elle part donc entière

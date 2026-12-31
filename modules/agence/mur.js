@@ -1,5 +1,6 @@
-// Le mur de « Comment ça se passe » : quatre dessins à la craie, un par ligne du ticket. Quand le ticket se tisse, le peintre les couvre de peinture, l'un après l'autre (Clément, 31/12/2026, 6 h 09).
-// Dessins : DESSINS, [milieu, couleur, traits], dans la scène de 680 sur 640. Images : images/mur/, une planche de ChatGPT, fiche Codex « cis-mur ».
+// Le mur de « Comment ça se passe » : quatre dessins à la craie, un par ligne du ticket. Quand le ticket se tisse, le
+// peintre les couvre de peinture, l'un après l'autre.
+// Dessins : DESSINS, [milieu, couleur, traits], dans la scène de 680 sur 640. Images : images/mur/.
 {
   const DESSINS = [
     [[124, 176], '#ff3f96', ['M-46 44C-84 34 -92 -56 -40 -66C-10 -72 30 -72 52 -62C94 -44 82 38 40 44C26 46 8 46 -4 45L-40 78Z', 'M-34 -10V-9', 'M2 -12V-11', 'M38 -10V-9']],

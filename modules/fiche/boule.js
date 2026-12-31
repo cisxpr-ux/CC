@@ -1,6 +1,8 @@
-// La boule d'objets : chaque objet y est une seule fois, reste face à nous, et seule sa place tourne. La géométrie est celle du site Hashtag (SEA, outils/3DWEB/sites/hashtag-bangers/site/src/modules/boule/moteur.js) : un ruban bombé, dont chaque tour prend un nombre d'objets et demi.
+// La boule d'objets : chaque objet y est une seule fois, reste face à nous, et seule sa place tourne. La géométrie
+// est celle du site Hashtag : un ruban bombé, dont chaque tour prend un nombre d'objets et demi.
 //   boule(aire, choisir) : aire contient un bouton par objet, son image dedans ; choisir(bouton) quand on en touche un
-// On la tire de côté, elle garde son élan ; elle penche un peu sous la souris ; laissée seule, elle tourne lentement. Le doigt qui monte ou descend fait défiler la page.
+// On la tire de côté, elle garde son élan ; elle penche un peu sous la souris ; laissée seule, elle tourne lentement.
+// Le doigt qui monte ou descend fait défiler la page.
 import { calme, borner, $$, guetter, vu } from './socle.js';
 
 const TOUR = Math.PI * 2, PENTE = .09, PERSPECTIVE = .36, PENCHE = .16, DEVANT = .55, ALLURE = .16, SEUIL = 6;   // SEUIL : en dessous, c'est un appui

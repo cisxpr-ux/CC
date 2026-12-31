@@ -1,6 +1,9 @@
-// Des objets en rang : on en touche un, il s'avance et pivote ; on le tire, il tourne sous le doigt ; touché encore, il rentre. Les iPhone et l'étagère s'en servent.
-//   rangee(zone, { objets, cadrer(l, h) → { champ, regard, places, devant(i), ecarter(i, ici) }, prise(i | null), ... }) → { v, prendre, onde }
-//   objets[i] : { tout, l, h, repos, pris, demi } ; repos et pris : ses angles [tour, pique] ; demi : il a un dos et une face, le doigt choisit
+// Des objets en rang : on en touche un, il s'avance et pivote ; on le tire, il tourne sous le doigt ; touché encore,
+// il rentre. Les iPhone et l'étagère s'en servent.
+//   rangee(zone, { objets, cadrer(l, h) → { champ, regard, places, devant(i), ecarter(i, ici) }, prise(i | null), ...
+//     }) → { v, prendre, onde }
+//   objets[i] : { tout, l, h, repos, pris, demi } ; repos et pris : ses angles [tour, pique] ; demi : il a un dos et
+//     une face, le doigt choisit
 // Le vrai bouton de chaque objet est posé dessus, à sa taille : le clavier et le lecteur d'écran y vont aussi.
 import { THREE, vue, ressort, avancer, borner } from './rendu.js';
 

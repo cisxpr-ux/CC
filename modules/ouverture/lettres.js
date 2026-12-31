@@ -1,8 +1,13 @@
-// La matière de l'ouverture : celle de Cab Store (peinture, rubans) et celle de Try (ses vagues), écrites en lettres dans les quatre angles et au milieu, dans l'écran du Mac.
-// Une seule matière, trois états : au repos ; venue remplir le play et les yeux de SEA (bureau.js), les angles du haut d'abord ; puis elle écrit CIS dans l'écran du Mac, jamais sur le clavier (Clément, 31/12/2026, 16 h 12), comme OSC au démarrage (Cab Store, modules/etagere/eveil.js).
-//   const l = LETTRES(toile, satin, mac, bureau)   satin : <img> du nom ; mac() → { vitre: [quatre coins] ; x, y, l, h : sa place, où aucune lettre des angles ne va ; large : son écran, en px ; leve : son capot, 0 fermé, 1 ouvert }
-//   l.la : la promesse tenue quand elle est prête ; l.naitre() : elle monte à l'écran, quand la feuille du chargeur cède
-//   l.peindre(entre, s)                    entre : 0, au repos ; 1, tout est dans le play. s : les secondes d'écriture, de 0 à l.FIN ; l.FIN : le menu est là
+// La matière de l'ouverture : celle de Cab Store (peinture, rubans) et celle de Try (ses vagues), écrites en lettres
+// dans les quatre angles et au milieu, dans l'écran du Mac.
+// Une seule matière, trois états : au repos ; venue remplir le play et les yeux de SEA (bureau.js), les angles du
+// haut d'abord ; puis elle écrit CIS dans l'écran du Mac, jamais sur le clavier.
+//   const l = LETTRES(toile, satin, mac, bureau)   satin : <img> du nom ; mac() → { vitre: [quatre coins] ; x, y, l,
+//     h : sa place, où aucune lettre des angles ne va ; large : son écran, en px ; leve : son capot, de 0 à 1 }
+//   l.la : la promesse tenue quand elle est prête ; l.naitre() : elle monte à l'écran, quand la feuille du chargeur
+//     cède
+//   l.peindre(entre, s)                    entre : 0, au repos ; 1, tout est dans le play. s : les secondes
+//     d'écriture, de 0 à l.FIN ; l.FIN : le menu est là
 // Planche de lettres et curseur : glyphes.js, copie de Cab Store.
 function LETTRES(toile, satin, mac, bureau) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, T = { forme: 1.25, eclat: 1.25, passe: .85, defait: 2.6, part: 2.75, fin: 3.6 };

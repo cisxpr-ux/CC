@@ -1,4 +1,5 @@
-/* Une fenêtre : une bordure de verre beige, arrondie comme elle, qu'on devine ; derrière, un second bord lui donne son épaisseur */
+/* Une fenêtre : une bordure de verre beige, arrondie comme elle, qu'on devine ; derrière, un second bord lui donne
+   son épaisseur */
 .fenetre{--barre:42px;--verre:255 240 214;position:relative;padding:10px;border-radius:29px;background:rgb(var(--verre)/.15);box-shadow:inset 0 0 0 1px rgb(var(--verre)/.26);transform-style:preserve-3d;transform:rotateY(calc(-17deg*var(--s,1) + var(--p,0)*10deg*var(--s,1))) rotateX(calc(5deg - var(--p,0)*9deg)) rotateZ(calc(1.4deg*var(--s,1)));transition:transform .7s var(--glisse)}
 .fenetre::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgb(var(--verre)/.2);transform:translateZ(-14px)}
 /* Le cadre à quatre poignées, comme dans un outil de dessin, à la couleur du site */
@@ -13,7 +14,8 @@
 .fenetre__barre{container-type:inline-size}
 .fenetre__barre>span{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font-size:min(13px,2.7cqw);pointer-events:none}
 @container(max-width:260px){.fenetre__barre>span{padding-left:46px;font-size:3.6cqw}}
-/* La croix ourlée de Chez Nous : son trait, et un liseré à la couleur du site ; la cible fait 44 px une fois la fenêtre ouverte */
+/* La croix ourlée de Chez Nous : son trait, et un liseré à la couleur du site ; la cible fait 44 px une fois la
+   fenêtre ouverte */
 .fenetre__sortir{--cible:max(30px,calc(44px/var(--vk,1)));position:absolute;right:calc(var(--marge) + 6.5px - var(--cible)/2);top:calc(50% - var(--cible)/2);display:grid;place-items:center;width:var(--cible);height:var(--cible);opacity:0;visibility:hidden;transition:scale .35s cubic-bezier(.3,1.7,.5,1)}
 .fenetre__sortir svg{width:13px;overflow:visible;fill:none;stroke-width:3.4;stroke-linecap:round;stroke:#101114}
 .fenetre__sortir svg path:first-child{stroke:var(--accent);stroke-width:9}

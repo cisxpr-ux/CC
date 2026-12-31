@@ -1,9 +1,12 @@
-// L'ouverture. 1 : le Mac au centre, la matière en lettres dans les quatre angles, un play dans l'écran, et les yeux de SEA qui en descendent (bureau.js). 2 : on clique sur le play : la matière le remplit, lui et les yeux.
-// 3 : elle écrit CIS dans l'écran du Mac, une lumière en fait du satin. 4 : il file vers nous, on entre dans l'écran, et la console est déjà dedans (console.js). EXIT, ou Échap, rejoue le tout à l'envers.
-// La page et la console ne se mêlent pas (Clément, 31/12/2026, 4 h 41) : seul le play fait entrer, et on entre une fois avant de défiler plus bas (16 h 12). Dedans, la page est verrouillée ; on n'en sort que par EXIT ou Échap.
+// L'ouverture. 1 : le Mac au centre, la matière en lettres dans les quatre angles, un play dans l'écran, et les yeux
+// de SEA qui en descendent (bureau.js). 2 : on clique sur le play : la matière le remplit, lui et les yeux.
+// 3 : elle écrit CIS dans l'écran du Mac, une lumière en fait du satin. 4 : il file vers nous, on entre dans l'écran,
+// et la console est déjà dedans (console.js). EXIT, ou Échap, rejoue le tout à l'envers.
+// La page et la console ne se mêlent pas : seul le play fait entrer, et on entre une fois avant de défiler plus bas.
+// Dedans, la page est verrouillée ; on n'en sort que par EXIT ou Échap.
 import * as module from 'three';
 const THREE = window.THREE = { ...module }, $ = q => document.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NUIT = '#08070d', OUVERT = 108, VUE = { haut: 38, cote: 27 }, ALLER = 4.6, RETOUR = 1.4;   // le capot ouvert ; d'où on regarde le Mac, en degrés : de haut, et de trois quarts (Clément, 31/12/2026 : « de la vue de dessus, mais en mode diagonale vers le haut ») ; les secondes pour entrer, et pour ressortir
+const NUIT = '#08070d', OUVERT = 108, VUE = { haut: 38, cote: 27 }, ALLER = 4.6, RETOUR = 1.4;   // le capot ouvert ; d'où on regarde le Mac, en degrés : de haut, et de trois quarts ; les secondes pour entrer, et pour ressortir
 const section = $('.ouverture'), cadre = $('.ouverture__cadre'), toile = $('.ouverture__scene'), poste = $('.osc'), page = document.documentElement;
 const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), part = (v, a, b) => borner((v - a) / (b - a)), doux = t => t * t * (3 - 2 * t), mi = (a, b, t) => a + (b - a) * t;
 const souris = { x: 0, y: 0, vx: 0, vy: 0 }; addEventListener('pointermove', e => { souris.vx = e.clientX / innerWidth - .5; souris.vy = e.clientY / innerHeight - .5; }, { passive: true });
@@ -25,7 +28,8 @@ async function monter() {
   const noir = new THREE.CanvasTexture(vide); noir.colorSpace = THREE.SRGBColorSpace; pc.verre.map = noir;                          // l'écran est noir : les lettres s'y posent par-dessus, au pixel près
   const oeil = new THREE.PerspectiveCamera(24, 1, 1, 60), centre = new THREE.Vector3(), normale = new THREE.Vector3(), q = new THREE.Quaternion(), a = new THREE.Vector3(), b = new THREE.Vector3(), regard = new THREE.Vector3(), coin = new THREE.Vector3();
   const pixel = () => { coin.project(oeil); return [(coin.x + 1) / 2 * cadre.clientWidth, (1 - coin.y) / 2 * cadre.clientHeight]; }, place = (x, y) => { coin.set(x, y, 0).applyMatrix4(pc.ecran.matrixWorld); return pixel(); }, L = ORDINATEUR.EL / 2, H = ORDINATEUR.EH / 2;
-  // D'où on le regarde : autour de lui, à la distance qui le montre en entier, socle et écran ouvert, au milieu de la page. cible et loin : mesurés à chaque taille ; dx, dy : la souris, en degrés
+  // D'où on le regarde : autour de lui, à la distance qui le montre en entier, socle et écran ouvert, au milieu de la
+  // page. cible et loin : mesurés à chaque taille ; dx, dy : la souris, en degrés
   const cible = new THREE.Vector3(0, .6, 0), haut = new THREE.Vector3(), droite = new THREE.Vector3(); let loin = 10;
   const tourner = (dx = 0, dy = 0) => { const h = (VUE.haut + dy) * Math.PI / 180, c = (VUE.cote + dx) * Math.PI / 180; return a.set(Math.sin(c) * Math.cos(h), Math.sin(h), Math.cos(c) * Math.cos(h)).multiplyScalar(loin).add(cible); };
   const tailler = () => {
@@ -73,12 +77,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && but) { e.preventDef
 const suivre = () => { demande ||= requestAnimationFrame(boucle); };
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) suivre(); else if (haut() > .5) { page.classList.remove('avant-entree'); dispatchEvent(new Event('entree')); } }).observe(section);
 menu = CONSOLE(poste, sortir); poste.inert = true; monter().catch(e => console.warn('Ouverture', e)).then(() => { lettres = LETTRES($('.ouverture__lettres'), $('.ouverture__satin'), () => lieu, bureau); suivre(); return lettres?.la; }).finally(CHARGEUR.pret);
-// L'ordre (Clément, 31/12/2026, 16 h 12) : la faille est ouverte, puis le Mac arrive et se lève, puis le play se pose, puis les lettres poussent dans les quatre angles. Rien d'autre à l'écran
+// L'ordre : la faille est ouverte, puis le Mac arrive et se lève, puis le play se pose, puis les lettres poussent
+// dans les quatre angles. Rien d'autre à l'écran
 CHARGEUR.ouvert.then(async () => {
   toile.style.opacity = 1; if (!calme) await toile.animate([{ opacity: 0, translate: '0 9%', scale: .9 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished;
   eveiller?.(); while (mac && !calme && lieu.leve < .995) await new Promise(requestAnimationFrame); await bureau.arriver(); lettres?.naitre();
 });
-// On entre dans le Mac avant d'aller plus bas : la page ne défile pas, et rien de la suite ne se touche, tant que le play n'a pas servi une fois dans cet onglet
+// On entre dans le Mac avant d'aller plus bas : la page ne défile pas, et rien de la suite ne se touche, tant que le
+// play n'a pas servi une fois dans cet onglet
 const suiteDeLaPage = [...document.querySelectorAll('main > :not(.ouverture)')], verrouiller = oui => { page.classList.toggle('devant-mac', oui); for (const e of suiteDeLaPage) e.inert = oui; };
 let entre = false; try { entre = sessionStorage.getItem('cis-mac') === 'vu'; } catch { /* stockage fermé : il entrera à chaque fois */ }
 if (!entre) { history.scrollRestoration = 'manual'; verrouiller(true); const rester = () => { if (page.classList.contains('devant-mac')) scrollTo({ top: 0, behavior: 'instant' }); }; rester(); addEventListener('scroll', rester, { passive: true }); }   // une adresse en #sites attend aussi

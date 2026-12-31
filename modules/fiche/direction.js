@@ -1,4 +1,6 @@
-// La direction artistique : couleurs, lettres, matières, pièces. Chaque projet a la sienne, dans son dossier : projets/<id>/direction.js pose DIRECTION = { couleurs(aide), matieres(aide), pieces(aide), vivre(section, aide) } ; ici, seulement l'ordre et les lettres, communes à tous.
+// La direction artistique : couleurs, lettres, matières, pièces. Chaque projet a la sienne, dans son dossier :
+// projets/<id>/direction.js pose DIRECTION = { couleurs(aide), matieres(aide), pieces(aide), vivre(section, aide) } ;
+// ici, seulement l'ordre et les lettres, communes à tous.
 import { p, R, src, img, calme, copier, zone } from './socle.js';
 const aide = { p, R, src, img, calme, copier };
 const lettres = () => `<ul class="lettres">${p.lettres.map(([f, m, r, k]) => `<li><p data-large="${k}" style="font-family:${f.replace(/"/g, '\'')},sans-serif">${m}</p><span><b>${f.replace(/"/g, '')}</b>${r}</span></li>`).join('')}</ul>`;

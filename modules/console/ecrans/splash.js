@@ -1,4 +1,5 @@
-// SPLASH, dans la police de Hashtag, derrière le burger qui s'ouvre : les lettres claquent de chaque côté, la sauce gicle du milieu, s'écrase sur la vitre et coule ; refermé, elle glisse et s'en va (Clément, 31/12/2026, 5 h 31).
+// SPLASH, dans la police de Hashtag, derrière le burger qui s'ouvre : les lettres claquent de chaque côté, la sauce
+// gicle du milieu, s'écrase sur la vitre et coule ; refermé, elle glisse et s'en va.
 //   const s = SPLASH(boite)   s.jaillir() ; s.partir() ; s.battre(dt) ; s.tailler(l, h)
 const SPLASH = boite => {
   const SAUCES = [['#e0261b', '#ff8d7a'], ['#ffb516', '#ffe9a3'], ['#fff1d2', '#ffffff'], ['#e0261b', '#ff8d7a'], ['#b5151a', '#ff7a6b']], TOUR = [-13, 6, -5, 7, -6, 12], calme = matchMedia('(prefers-reduced-motion: reduce)').matches;

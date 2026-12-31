@@ -1,5 +1,7 @@
+/* « On fait le tien ? » : le mur, les objets à toucher, l'affiche et son envoi */
 .parler:has(>.lisiere){padding-top:clamp(104px,11vw,168px)}   /* un titre ne touche jamais la matière */
-/* Le mur orange de la bombe : à gauche, des objets à toucher ; à droite, l'affiche qui s'écrit, et l'enveloppe qui l'emporte (modules/parler/parler.js, images/mur/) */
+/* Le mur orange de la bombe : à gauche, des objets à toucher ; à droite, l'affiche qui s'écrit, et l'enveloppe qui
+   l'emporte (modules/parler/parler.js, images/mur/) */
 .parler{--fond:var(--braise);position:relative;padding:clamp(40px,5vw,80px) var(--cote) 0;background:var(--fond) url(../../images/mur/jour.webp) 50% 0/max(1500px,100%) auto;color:var(--encre);overflow-x:clip}
 .parler form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,84px);align-items:start}
 .parler h2{font-size:clamp(44px,7.2vw,116px)}

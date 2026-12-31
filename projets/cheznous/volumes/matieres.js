@@ -1,9 +1,11 @@
-// Les matières : les six objets de « Plus qu'un restaurant, une famille », dans leurs vraies formes. On les prend en main, ils tournent ; on les touche, chacun refait son entrée du vrai site.
+// Les matières : les six objets de « Plus qu'un restaurant, une famille », dans leurs vraies formes. On les prend en
+// main, ils tournent ; on les touche, chacun refait son entrée du vrai site.
 import { THREE, tailler, enMain, borner, mix, doux, pose, rebond } from './atelier.js';
 const { sin, cos, exp, PI, min, max, abs } = Math, matiere = o => new THREE.MeshPhysicalMaterial(o), vaisselle = (fond, aile, bas) => s => -bas * (1 - doux((s - fond) / (aile - fond))) + .02 * doux((s - aile) / (1 - aile)), rangs = (n, a = 0) => Array.from({ length: n + 1 }, (_, k) => a + (1 - a) * k / n);
 const plaque = (forme, taille, face, tranche, dos) => new THREE.Mesh(tailler(forme, taille), [face, tranche, dos].map(matiere));
 
-// Chacun : `faire` rend son objet (1 = la moitié de sa largeur) ; `jouer(o, t)` : ce que le temps, en secondes, lui fait ; `duree` : après, il est posé
+// Chacun : `faire` rend son objet (1 = la moitié de sa largeur) ; `jouer(o, t)` : ce que le temps, en secondes, lui
+// fait ; `duree` : après, il est posé
 const OBJETS = {
   iznik: { duree: 1.9,
     faire: ([map], f) => { const o = plaque(f, { epais: .05, biseau: .022, creux: vaisselle(.58, .72, .13), anneaux: rangs(24) }, { map, roughness: .3, clearcoat: .5, clearcoatRoughness: .08 }, { color: '#efece4', roughness: .2, clearcoat: 1 }, { color: '#f1eee7', roughness: .25, clearcoat: 1 }), pied = new THREE.Mesh(new THREE.TorusGeometry(.5, .028, 12, 90), o.material[2]); pied.position.z = -.165; o.add(pied); return o; },

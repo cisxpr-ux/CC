@@ -29,7 +29,7 @@
 .wokp__rang{position:absolute;z-index:4;right:max(var(--cote),112px);top:50%;translate:0 -50%;display:grid;gap:30px}
 .wokp__rang button{position:relative;width:104px;rotate:-4deg;transition:transform .5s cubic-bezier(.2,1.5,.35,1)}
 .wokp__rang button+button{rotate:4deg}
-@media(min-width:1301px){.wokp__rang button:first-child{left:calc(112px - var(--cote))}}   /* Purple sort à gauche : son pochon va jusqu'à la marge du W, elle ne touche plus le shell (6 h 09) */
+@media(min-width:1301px){.wokp__rang button:first-child{left:calc(112px - var(--cote))}}   /* Purple sort à gauche : son pochon va jusqu'à la marge du W, elle ne touche plus le shell */
 .wokp__rang button>img{position:relative;display:block;width:100%;height:auto}
 .wokp__rang .wokp__corps{position:absolute;top:50%;max-width:none;translate:var(--cache) -50%;transition:translate .6s cubic-bezier(.2,1.4,.35,1)}
 .cache-purple .wokp__corps{right:0;width:112%;--cache:-22%}.cache-riese .wokp__corps{left:0;width:84%;--cache:52%}

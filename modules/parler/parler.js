@@ -1,4 +1,5 @@
-// « On fait le tien ? » : on touche son commerce et ses envies, de vrais objets en autocollants ; l'affiche collée au mur s'écrit sous les yeux ; à l'envoi elle se plie dans l'enveloppe, qui décolle, et le message est prêt (Clément, 31/12/2026, 6 h 09).
+// « On fait le tien ? » : on touche son commerce et ses envies, de vrais objets en autocollants ; l'affiche collée au
+// mur s'écrit sous les yeux ; à l'envoi elle se plie dans l'enveloppe, qui décolle, et le message est prêt.
 // Les choix : COMMERCES et ENVIES ; WHATSAPP rempli, le message part là, sinon par e-mail (contenu/parler.js).
 {
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)], zone = $('.parler'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;

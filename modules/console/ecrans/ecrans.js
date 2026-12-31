@@ -1,5 +1,8 @@
-// Les écrans de la console : une petite chose à toucher par thème, vivante, dans le shell de la page (.fenetre et .echelle, noyau/styles/fenetre.css), penché, à la couleur du thème. Jamais une maquette de client.
-//   const e = ECRANS(ligne, gagner, teinter)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on ne le voit pas ; e.rendre() : libérer la carte graphique, s'il est lourd ; gagner() : le visiteur y a touché, son thème s'allume ; teinter({ couleur, vif }) : l'écran change les rubans et le cadre
+// Les écrans de la console : une petite chose à toucher par thème, vivante, dans le shell de la page (.fenetre et
+// .echelle, noyau/styles/fenetre.css), penché, à la couleur du thème. Jamais une maquette de client.
+//   const e = ECRANS(ligne, gagner, teinter)   e.boite, à poser ; e.montrer() ; e.cacher() : rien ne tourne quand on
+//     ne le voit pas ; e.rendre() : libérer la carte graphique, s'il est lourd ; gagner() : le visiteur y a touché, son
+//     thème s'allume ; teinter({ couleur, vif }) : l'écran change les rubans et le cadre
 // Une mesure, l'em, suit la largeur du shell : couché à l'ordinateur, debout au téléphone.
 const ECRANS = (() => {
   const sticker = n => `images/stickers/${n}.webp`, image = s => `<img src="${s}" alt="" draggable="false">`, objet = n => image(`images/objets/${n}.webp`), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +14,7 @@ const ECRANS = (() => {
     const c = hote.querySelector('canvas'), g = c.getContext('2d'), z = { c, g, l: 1, h: 1, em: 12, tenu: false, neuf: true }; const mesurer = () => { const f = Math.min(devicePixelRatio, 2); z.l = c.clientWidth || 1; z.h = c.clientHeight || 1; z.em = parseFloat(getComputedStyle(c).fontSize); c.width = z.l * f; c.height = z.h * f; g.setTransform(f, 0, 0, f, 0, 0); g.imageSmoothingQuality = 'high'; z.neuf = true; };
     new ResizeObserver(mesurer).observe(c); const ou = (e, genre) => suivre(e.offsetX / z.l, e.offsetY / z.h, genre); c.addEventListener('pointerdown', e => { z.tenu = true; c.setPointerCapture(e.pointerId); ou(e, 'pose'); }); c.addEventListener('pointermove', e => { if (z.tenu || e.pointerType === 'mouse') ou(e, z.tenu ? 'tire' : 'passe'); }); for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { z.tenu = false; }); return z;
   };
-  // Un seul menu, d'un bloc ; une goutte y nage d'un mot à l'autre : la tête part, la queue suit, elles se refondent (Clément, 31/12/2026, 5 h 31)
+  // Un seul menu, d'un bloc ; une goutte y nage d'un mot à l'autre : la tête part, la queue suit, elles se refondent
   const choix = (mots, n = 0) => `<div class="dmo__choix dmo__menu"><span class="dmo__eau" aria-hidden="true"><i></i><i></i></span>${mots.map((m, i) => `<button type="button" data-n="${i}"${i === n ? ' class="est-pris"' : ''}>${m}</button>`).join('')}</div>`;
   const mouiller = (m, net) => { const b = m.querySelector('.est-pris'); m.classList.toggle('est-vide', !b); if (!b?.offsetWidth) return; m.classList.toggle('est-net', !!net); for (const [n, v] of [['x', b.offsetLeft], ['y', b.offsetTop], ['l', b.offsetWidth], ['h', b.offsetHeight]]) m.style.setProperty(`--${n}`, `${v}px`); if (net) { void m.offsetWidth; m.classList.remove('est-net'); } };
   const nager = new ResizeObserver(l => l.forEach(({ target }) => mouiller(target, true)));
@@ -49,7 +52,8 @@ const ECRANS = (() => {
   };
 
   const DEMOS = { police, couleur: PALETTE.matiere, ressort, burger: BURGER, boissons: CANETTES, jeu: JEU_CONSOLE, panier: PANIER, paiement: CAISSE, carnet: ARCHITECTURE, maison: (e, gagner) => RESPONSIVE(e, gagner, choix, prendre), parole: (e, gagner) => CERVEAU(e, gagner, choix, prendre), magie };
-  // Ceux qui prennent la carte graphique : montés quand on les regarde, démontés quand on les quitte (console.js en garde quelques-uns)
+  // Ceux qui prennent la carte graphique : montés quand on les regarde, démontés quand on les quitte (console.js en
+  // garde quelques-uns)
   const LOURDS = new Set(['couleur', 'boissons', 'jeu', 'panier', 'paiement', 'carnet', 'maison']);
   const monter = (ligne, gagner, teinter) => {
     const boite = document.createElement('div'); boite.className = 'osc__ecran'; boite.innerHTML = `<div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i>${SIGNE}</div><div class="osc__data" data-demo="${ligne.id}"></div></div></div>`;

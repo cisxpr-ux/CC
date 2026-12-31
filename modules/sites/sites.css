@@ -62,7 +62,8 @@
 .sites__voile.est-la{opacity:.94;visibility:visible;transition-delay:0s}
 .dedans{overflow:hidden}
 .dedans .barre{visibility:hidden}
-/* Au téléphone : l'écran d'abord, au milieu ; dessous, tout tient sur les deux marges : le nom et ce que c'est, le bouton et la fiche. Rien de petit au centre (Clément, 31/12/2026, 6 h 17) */
+/* Au téléphone : l'écran d'abord, au milieu ; dessous, tout tient sur les deux marges : le nom et ce que c'est, le
+   bouton et la fiche. Rien de petit au centre */
 @media(max-width:760px){.site,.site--gauche{grid-template-columns:minmax(0,1fr);gap:46px;align-content:center;min-height:100svh;padding-block:104px 130px}.site .site__dit,.site--gauche .site__dit{order:1}.site__scene,.site--gauche .site__scene{width:min(74%,29svh);justify-self:center}.fenetre__vue{background-image:var(--tel)}
 .site__dit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 8px}.site__dit h2{font-size:calc(clamp(28px,8.4vw,38px)*var(--facteur));white-space:nowrap}.site__dit p{margin:0;align-self:end;padding-bottom:3px;font-size:16px}.site__dit :is(.visite,.site__fiche){zoom:.62}.site__fiche{margin:0}}
 @media(max-width:380px){.site__dit :is(.visite,.site__fiche){zoom:.57}}

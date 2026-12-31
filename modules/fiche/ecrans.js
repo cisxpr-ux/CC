@@ -1,4 +1,5 @@
-// Les écrans : un MacBook par section du site, l'un sous l'autre. Le site y est vivant (vivant.js) : une seule page, chargée une fois, qui va au MacBook qu'on regarde et se cale sur sa section.
+// Les écrans : un MacBook par section du site, l'un sous l'autre. Le site y est vivant (vivant.js) : une seule page,
+// chargée une fois, qui va au MacBook qu'on regarde et se cale sur sa section.
 import { p, img, zone, $$ } from './socle.js';
 import { vivant, arbitrer } from './vivant.js';
 

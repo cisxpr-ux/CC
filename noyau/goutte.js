@@ -1,8 +1,12 @@
-// La goutte d'eau du choix (Orbit & Wall). Une vraie masse d'eau : elle file vers sa nouvelle place en s'allongeant, une part reste collée derrière, le col s'étire, casse, et la rattrape ;
-// en arrivant elle ondule, et quelques gouttes sautent, retombent et se refondent en elle. Tout est calculé : des ellipses fondues l'une dans l'autre, leur épaisseur donne la lumière.
+// La goutte d'eau du choix (Orbit & Wall). Une vraie masse d'eau : elle file vers sa nouvelle place en s'allongeant,
+// une part reste collée derrière, le col s'étire, casse, et la rattrape ;
+// en arrivant elle ondule, et quelques gouttes sautent, retombent et se refondent en elle. Tout est calculé : des
+// ellipses fondues l'une dans l'autre, leur épaisseur donne la lumière.
 //   const o = GOUTTE(toile, bouger)   bouger(y, a) : de combien flotte ce qui est posé dessus, en px et en degrés
-//   o.tailler(l, h, grosseur, large) ; large : combien de fois plus large que haute, 1,16 sans rien dire ; o.aller(x, y, net)   en px dans la toile ; net : sans mouvement. Elle dort dès qu'elle est calme.
-//   Une seule carte graphique pour toutes les gouttes de la page : un téléphone n'en tient que huit à la fois, les plus anciennes s'éteignent (Clément, 31/12/2026, 17 h 01)
+//   o.tailler(l, h, grosseur, large) ; large : combien de fois plus large que haute, 1,16 sans rien dire ; o.aller(x,
+//     y, net)   en px dans la toile ; net : sans mouvement. Elle dort dès qu'elle est calme.
+//   Une seule carte graphique pour toutes les gouttes de la page : un téléphone n'en tient que huit à la fois, les
+//     plus anciennes s'éteignent
 const EAU = { N: 9, la: null, allumer() {
   const N = EAU.N, feuille = document.createElement('canvas'), gl = feuille.getContext('webgl', { premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
   const prog = gl.createProgram(); for (const [genre, texte] of [[gl.VERTEX_SHADER, 'attribute vec2 g; void main() { gl_Position = vec4(g, 0., 1.); }'], [gl.FRAGMENT_SHADER, `#extension GL_OES_standard_derivatives : enable

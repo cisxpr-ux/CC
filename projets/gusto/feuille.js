@@ -1,4 +1,5 @@
-// La feuille : la seule carte graphique de la fiche. Chaque scène y peint son image, puis la recopie dans sa propre toile ; un téléphone ne garde que huit scènes 3D, celle-ci n'en prend qu'une.
+// La feuille : la seule carte graphique de la fiche. Chaque scène y peint son image, puis la recopie dans sa propre
+// toile ; un téléphone ne garde que huit scènes 3D, celle-ci n'en prend qu'une.
 //   outil(nom, faire)            le programme et les textures d'une scène, refaits si la carte a été rendue
 //   tirer(toile, zones)          recopie la feuille dans la toile
 //   rendre()                     rend la carte quand toute la direction est hors de l'écran

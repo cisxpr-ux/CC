@@ -1,4 +1,6 @@
-// Les pièces : une pizza faite de huit parts, huit pizzas de leur carte. On la fait tourner au doigt ou on touche une part : elle sort, et sa pièce monte derrière elle. On touche la pièce : elle fait son geste, le même que sur le site.
+// Les pièces : une pizza faite de huit parts, huit pizzas de leur carte. On la fait tourner au doigt ou on touche une
+// part : elle sort, et sa pièce monte derrière elle. On touche la pièce : elle fait son geste, le même que sur le
+// site.
 // La roue suit un ressort et ne tourne que quand on la mène ; tout le reste est en transformations.
 const RESSORT = 'cubic-bezier(.3,1.5,.5,1)', GLISSE = 'cubic-bezier(.22,1,.36,1)', u = n => `calc(var(--u)*${n})`;
 

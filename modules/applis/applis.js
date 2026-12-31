@@ -1,4 +1,5 @@
-// Mes applications : des clips dans des fenêtres, contenu/applis.js. Celui qui est gardé montre un cadenas et un cœur, qui écrit à Charles.
+// Mes applications : des clips dans des fenêtres, contenu/applis.js. Celui qui est gardé montre un cadenas et un
+// cœur, qui écrit à Charles.
 {
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,5 +1,4 @@
 /* « Les lettres » et « Les couleurs » : l'affiche, la matière et la roue des palettes */
-/* Design */
 .dsg{display:grid;place-items:center;padding-bottom:5.4em;background:var(--fond);color:var(--encre);transition:background-color .35s,color .35s}
 .osc__data .dsg strong{font-weight:900;line-height:1.3;font-stretch:100%}
 .dsg__choix{gap:1.2em}

@@ -1,11 +1,14 @@
-// Le socle d'une fiche : le projet affiché, ses images, les mots réglés à leur place, la page qui défile. Chaque section (accueil.js, idee.js, direction.js, ecrans.js, tels.js, fait.js, fin.js) en exporte deux choses : son html et, s'il y a des gestes, `vivre`.
+// Le socle d'une fiche : le projet affiché, ses images, les mots réglés à leur place, la page qui défile. Chaque
+// section (accueil.js, idee.js, direction.js, ecrans.js, tels.js, fait.js, fin.js) en exporte deux choses : son html
+// et, s'il y a des gestes, `vivre`.
 export const p = PROJETS.find(x => x.id === document.body.dataset.projet) ?? PROJETS[0], suite = PROJETS[PROJETS.indexOf(p) + 1];   // le dernier n'a pas de suite : la page finit sur fin.js
 export const R = '../../', calme = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = (q, d = document) => [...d.querySelectorAll(q)], borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const src = n => `${R}images/projets/${p.id}/${n.includes('.') ? n : `${n}.webp`}`, img = (n, plus = '') => `<img src="${src(n)}" alt="" draggable="false" ${plus}>`;
 export async function copier(code) { try { await navigator.clipboard.writeText(code); return true; } catch { return false; } }   // presse-papiers fermé : le code reste lisible
 
 /* ---------- Une section, et la matière posée sur son bord du haut ---------- */
-// arete : la part de l'image au-dessus de la ligne, puis sa taille si elle est plus grande que les autres. La matière couvre toujours la ligne entière : aucun jour, et rien ne la coupe (aucune section ne rogne en hauteur)
+// arete : la part de l'image au-dessus de la ligne, puis sa taille si elle est plus grande que les autres. La matière
+// couvre toujours la ligne entière : aucun jour, et rien ne la coupe (aucune section ne rogne en hauteur)
 const VAGUE = 'M0 0h1440v34c-130 44-250 50-392 20S770 6 610 32 330 92 190 72 50 40 0 52z';
 export const bord = (matiere, fond) => { const [arete, taille] = [p.arete[matiere] ?? .5].flat(); return matiere === 'v' ? `<svg class="bord bord--vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="${fond}" d="${VAGUE}"/></svg>` : `<i class="bord" style="background-image:url(${src(matiere)});--arete:${arete};--taille:${taille ?? 1}" aria-hidden="true"></i>`; };
 export const zone = (i, nom, dedans) => `<section class="z z--${nom}" style="--fond:${p.fonds[i]};--encre:${p.encres[i]}">${i ? bord(p.bords[i - 1], p.fonds[i - 1]) : ''}${p.mur && [0, 2, 4].includes(i) ? '<i class="mur" aria-hidden="true"></i>' : ''}${dedans}</section>`;

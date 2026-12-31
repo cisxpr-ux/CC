@@ -1,5 +1,7 @@
-// L'étagère : les vrais objets de la boutique, posés sur leur planche de chêne. On en prend un, il s'avance et fait un tour ; on le tourne au doigt.
-// Les modèles sont ceux de Cab Store (modules/etagere/modeles, CC BY 4.0, auteurs crédités dans le portfolio) : on corrige là-bas.
+// L'étagère : les vrais objets de la boutique, posés sur leur planche de chêne. On en prend un, il s'avance et fait
+// un tour ; on le tourne au doigt.
+// Les modèles sont ceux de Cab Store (modules/etagere/modeles, CC BY 4.0, auteurs crédités dans le portfolio) : on
+// corrige là-bas.
 import { THREE, studio, modele, image } from './rendu.js';
 import { rangee } from './rangee.js';
 

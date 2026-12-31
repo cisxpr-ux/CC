@@ -1,10 +1,15 @@
-// « Les couleurs » : la matière des palettes (PALETTES, contenu/console.js), et la roue où on en choisit une ; « Les lettres » et la phrase de la console la portent aussi.
-//   PALETTE.matiere(e, gagner, teinter) → { montrer, cacher, preparer }   e : la boîte de l'écran ; rien ne tourne quand elle ne se voit pas
+// « Les couleurs » : la matière des palettes (PALETTES, contenu/console.js), et la roue où on en choisit une ; « Les
+// lettres » et la phrase de la console la portent aussi.
+//   PALETTE.matiere(e, gagner, teinter) → { montrer, cacher, preparer }   e : la boîte de l'écran ; rien ne tourne
+//     quand elle ne se voit pas
 //   PALETTE.accord : ton() et couleurs(), ceux de la palette choisie ; suivre(f), appelée quand elle change
 const PALETTE = (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // La matière : six nappes de satin épais, une par couleur de la palette, l'une sur l'autre comme les capsules des images. Le doigt les soulève et y laisse des ondes ; une palette choisie déferle depuis le point touché, puis teinte la console.
-  //   En bas, la roue : une pile de six capsules par palette ; on la fait tourner, on en touche une. Sans personne, elle avance seule. teinter({ couleur, vif }) : les rubans du fond, le cadre
+  // La matière : six nappes de satin épais, une par couleur de la palette, l'une sur l'autre comme les capsules des
+  // images. Le doigt les soulève et y laisse des ondes ; une palette choisie déferle depuis le point touché, puis
+  // teinte la console.
+  //   En bas, la roue : une pile de six capsules par palette ; on la fait tourner, on en touche une. Sans personne,
+  //     elle avance seule. teinter({ couleur, vif }) : les rubans du fond, le cadre
   const lire = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), clair = c => { const [r, v, b] = lire(c); return r * .3 + v * .59 + b * .11; }, franc = c => { const v = lire(c); return Math.max(...v) - Math.min(...v); };
   const TONS = PALETTES.map(p => ({ couleur: p.filter(c => clair(c) < .52).sort((a, b) => franc(b) - franc(a))[0], vif: p.filter(c => clair(c) > .55).sort((a, b) => franc(b) - franc(a))[0], nuit: [...p].sort((a, b) => clair(a) - clair(b))[0] }));
   const NAPPES = `precision highp float; varying vec2 u; uniform vec2 taille, doigt; uniform float t, px, leve; uniform vec3 c0[6], c1[6], c2[6], c3[6]; uniform vec4 mer[3], onde[6];

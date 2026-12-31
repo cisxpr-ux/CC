@@ -1,6 +1,10 @@
-// La console, dans l'écran du Mac (console.js) : ce que Clément sait faire, un thème par case, sans jamais montrer une maquette ni nommer un client ; il parle au visiteur (31/12/2026, 4 h 19). Les réalisations sont dans la page.
-// dit : sa phrase, sous le thème, toujours sur une ligne (5 h 35) ; photos : images/stickers/<id>.webp ; couleur : les rubans du fond ; vif : le cadre de l'écran ; barre : ce qu'il y a à y toucher ; la chose elle-même : console/ecrans.js, par l'id de la ligne
-// Les palettes de l'écran « Les couleurs », de haut en bas : envoyées par Clément (31/12/2026, 5 h 29), relevées aux pixels ; leurs images : SEA, plan/design/inspirations/palettes-13
+// La console, dans l'écran du Mac (console.js) : ce que Clément sait faire, un thème par case, sans jamais montrer
+// une maquette ni nommer un client ; il parle au visiteur. Les réalisations sont dans la page.
+// dit : sa phrase, sous le thème, toujours sur une ligne ; photos : images/stickers/<id>.webp ; couleur : les rubans
+// du fond ; vif : le cadre de l'écran ; barre : ce qu'il y a à y toucher ; la chose elle-même :
+// modules/console/ecrans/ecrans.js, par l'id de la ligne
+// Les palettes de l'écran « Les couleurs », de haut en bas : envoyées par Clément, relevées aux pixels ; leurs
+// images : SEA, plan/design/inspirations/palettes-13
 const PALETTES = [
   ['#0e0b20', '#271a4c', '#5d398a', '#9280cc', '#c5bce6', '#424063'],   // Améthyste
   ['#1c1412', '#342017', '#734021', '#ad8058', '#d6bca3', '#4a453f'],   // Noisette

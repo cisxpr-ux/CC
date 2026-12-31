@@ -1,4 +1,5 @@
-/* Les écrans (ecrans.js) : chacun remplit la hauteur, le titre au-dessus de son MacBook, le plus grand possible sans rien couper */
+/* Les écrans (ecrans.js) : chacun remplit la hauteur, le titre au-dessus de son MacBook, le plus grand possible sans
+   rien couper */
 .z--ecrans{padding-block:clamp(120px,13vw,200px)}
 .rang{display:grid;gap:clamp(70px,16svh,150px)}
 .ecran{display:grid;align-content:center;justify-items:center;min-height:100svh;text-align:center}

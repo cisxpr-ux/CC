@@ -1,4 +1,5 @@
-// La fiche de Hashtag Bangers (projets/hashtag/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire : contenu/projets/ordre.js
+// La fiche de Hashtag Bangers (projets/hashtag/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut
+// dire : contenu/projets/ordre.js
 const FICHE_HASHTAG = {
   id: 'hashtag', nom: 'Hashtag Bangers', site: 'https://cisxpr-ux.github.io/Site-Hashtag/', police: '"Bowlby One"', haut: true,
   secteur: 'Burgers, Roubaix', role: 'Design, 3D et code', avec: 'JavaScript, Three.js', etat: 'Maquette, à mon initiative',

@@ -1,4 +1,5 @@
-// Les objets de la boule et leurs familles (modules/boule/). Un objet de plus : une ligne ici, son image dans images/objets/.
+// Les objets de la boule et leurs familles (modules/boule/). Un objet de plus : une ligne ici, son image dans
+// images/objets/.
 const objet = (image, nom, phrase, famille) => ({ nom, phrase, famille, image: image.includes('/') ? image : `images/objets/${image}.webp` });
 // Jamais deux fois la même chose : un seul burger, une seule pizza, une marque par canette
 const OBJETS = [

@@ -1,5 +1,7 @@
-// L'éventail de l'accueil de Cab Store (modules/eventail) : une ronde de verre dont quatre cartes s'ouvrent, le métal y descend ; on en touche une, elle s'avance et dit sa phrase.
-// Les places, les vitesses et la matière sont celles du site ; ici, la roue partage la scène de la fiche (rendu.js). Une forme à changer se change là-bas d'abord.
+// L'éventail de l'accueil de Cab Store (modules/eventail) : une ronde de verre dont quatre cartes s'ouvrent, le métal
+// y descend ; on en touche une, elle s'avance et dit sa phrase.
+// Les places, les vitesses et la matière sont celles du site ; ici, la roue partage la scène de la fiche (rendu.js).
+// Une forme à changer se change là-bas d'abord.
 import { THREE as T, vue, borner, doux, meler } from './rendu.js';
 import { lumiere, photo, matiere } from './matiere.js';
 

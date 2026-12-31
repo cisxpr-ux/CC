@@ -1,6 +1,9 @@
-// Le responsive : un vrai MacBook, un vrai iPad, un vrai iPhone, et le même site de Clément (Chez Nous) qui se range autrement dans chacun. Aucun mot : la pomme, et les appareils (Clément, 31/12/2026, 16 h 24).
-//   RESPONSIVE(e, gagner) → { preparer, montrer, cacher }   toucher un appareil l'amène devant ; tirer celui de devant le fait tourner, il revient de face. Sans personne, la ronde avance seule.
-// Les modèles : le Mac, scripts/ordinateur/ ; l'iPhone 15, modules/console/ecrans/responsive/iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY 4.0) ; l'iPad, modules/console/ecrans/responsive/ipad.js. Leurs écrans : responsive/*.webp, pris sur le site à 1440, 834 et 393 points de large.
+// Le responsive : un vrai MacBook, un vrai iPad, un vrai iPhone, et le même site de Clément (Chez Nous) qui se range
+// autrement dans chacun. Aucun mot : la pomme, et les appareils.
+//   RESPONSIVE(e, gagner) → { preparer, montrer, cacher }   toucher un appareil l'amène devant ; tirer celui de
+//     devant le fait tourner, il revient de face. Sans personne, la ronde avance seule.
+// Les modèles : le Mac, noyau/ordinateur/ ; l'iPhone 15, iphone-15.glb, celui de Cab Store (fiedleradam358, CC BY
+// 4.0) ; l'iPad, ipad.js. Leurs écrans : images/responsive/, pris sur le site à 1440, 834 et 393 points de large.
 const RESPONSIVE = (e, gagner) => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), meler = (a, b, k) => a + (b - a) * k, doux = t => t * t * (3 - 2 * t), TOUR = Math.PI * 2, NOMS = ['MacBook', 'iPad', 'iPhone'], ALU = '#c3c6cd', LOIN = 34;
   e.innerHTML = `<div class="trio"><canvas></canvas><img class="trio__pomme" src="images/apple.svg" alt="" draggable="false">${NOMS.map((n, i) => `<button type="button" class="cache" data-n="${i}">${n}</button>`).join('')}</div>`;
@@ -28,7 +31,8 @@ const RESPONSIVE = (e, gagner) => {
     trio = [{ tout: mac, l: 3.3, h: 2.62, verre: pc.verre }, { ...pad }, { tout: tel, l: t.x * k, h: t.y * k }]; for (const o of trio) { o.x = o.y = 0; monde.add(o.tout); }
     tailler(); disposer(); await rendu.compileAsync(monde, oeil); rendu.render(monde, oeil); toile.style.opacity = 1;
   }
-  // Où chacun se tient : la place de devant, et celles de derrière. Couché : derrière, c'est de part et d'autre ; debout : c'est au-dessus. En dixièmes de la hauteur
+  // Où chacun se tient : la place de devant, et celles de derrière. Couché : derrière, c'est de part et d'autre ;
+  // debout : c'est au-dessus. En dixièmes de la hauteur
   function tailler() {
     const L = toile.clientWidth, H = toile.clientHeight; if (!rendu || !L || !H) return; rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.setSize(L, H, false); oeil.aspect = L / H; oeil.updateProjectionMatrix(); const W = 10 * L / H, debout = L / H < 1.25;
     const bas = -5 + (H - signe.offsetTop) / H * 10 + .4, yd = 3.35, hd = 2.5, haut = yd - hd / 2 - .45;   // au-dessus de la pomme, au-dessous des deux autres

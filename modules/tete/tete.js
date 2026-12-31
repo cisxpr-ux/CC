@@ -1,5 +1,6 @@
-// La tête du site : la laque qui coule du haut de l'écran, l'autocollant « Charles Clément », le menu où nage la goutte d'Orbit & Wall, et la bombe de peinture (Clément, 31/12/2026, 5 h 35 : « une vraie identité », « du lourd »).
-// Elle se range quand on descend, revient en coulant quand on remonte. Images : images/enseigne/, une planche de ChatGPT.
+// La tête du site : la laque qui coule du haut de l'écran, l'autocollant « Charles Clément », le menu où nage la
+// goutte d'Orbit & Wall, et la bombe de peinture.
+// Elle se range quand on descend, revient en coulant quand on remonte. Images : images/enseigne/.
 {
   const barre = document.querySelector('.barre'), nav = barre.querySelector('nav'), liens = [...nav.querySelectorAll('a')], toile = nav.querySelector('canvas'), bombe = barre.querySelector('.bombe'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let avant = 0, tenue = 0, ici = null;

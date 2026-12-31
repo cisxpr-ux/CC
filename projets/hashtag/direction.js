@@ -1,11 +1,14 @@
-// La direction artistique de Hashtag Bangers, en trois scènes à toucher : le mur qu'on peint à la bombe, les matières (cheddar, tenders, papier), la rue et sa bande. Appelée par modules/fiche/fiche.js ; le dessin : direction.css.
-// Tout vient de son atelier (SEA, outils/3DWEB/sites/hashtag-bangers) : la rue, les poses, les autocollants, le cheddar, le papier. Du 2D seulement, et rien ne tourne hors de l'écran.
+// La direction artistique de Hashtag Bangers, en trois scènes à toucher : le mur qu'on peint à la bombe, les matières
+// (cheddar, tenders, papier), la rue et sa bande. Appelée par modules/fiche/fiche.js ; le dessin : direction.css.
+// Tout vient de son vrai site : la rue, les poses, les autocollants, le
+// cheddar, le papier. Du 2D seulement, et rien ne tourne hors de l'écran.
 const DIRECTION = (() => {
   const borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = t => t * t * (3 - 2 * t), hasard = (a, z) => a + Math.random() * (z - a), $$ = (q, d) => [...d.querySelectorAll(q)];
   const charger = url => { const i = new Image(); i.src = url; return i.decode().then(() => i); }, finesse = () => Math.min(devicePixelRatio || 1, 1.5);
   const tailler = (toile, l, h) => { const f = finesse(); toile.width = Math.round(l * f); toile.height = Math.round(h * f); const g = toile.getContext('2d'); g.setTransform(f, 0, 0, f, 0, 0); return g; };
 
-  // Une boucle dort tant qu'on ne la réveille pas ; elle s'arrête quand sa scène quitte l'écran, ou quand « battre » rend faux.
+  // Une boucle dort tant qu'on ne la réveille pas ; elle s'arrête quand sa scène quitte l'écran, ou quand « battre »
+  // rend faux.
   function boucle(scene, battre, voir = () => {}) {
     let la = false, n = 0, avant = 0;
     const tour = t => { const dt = Math.min(.04, (t - avant) / 1000); avant = t; n = la && battre(dt, t) ? requestAnimationFrame(tour) : 0; };
@@ -14,7 +17,8 @@ const DIRECTION = (() => {
     return reveiller;
   }
 
-  // Un geste horizontal, au doigt comme à la souris : la page défile toujours à la verticale. Sans bouger, c'est une touche ; au clavier aussi.
+  // Un geste horizontal, au doigt comme à la souris : la page défile toujours à la verticale. Sans bouger, c'est une
+  // touche ; au clavier aussi.
   function tirer(e, { prendre = () => {}, bouger = () => {}, lacher = () => {}, toucher = () => {} }) {
     let de = null, tire = false;
     e.addEventListener('pointerdown', v => { if (v.button) return; de = [v.clientX, v.clientY]; tire = false; });
@@ -29,7 +33,8 @@ const DIRECTION = (() => {
   /* ---------- Les couleurs : un mur, cinq passages de bombe. On touche, elle repasse ; on tire, elle suit le doigt, puis finit le trait ---------- */
   const couleurs = ({ p, src }) => `<div class="tags"><ul>${p.palette.map(([c, n, e], i) => `<li style="--e:${e}"><button type="button" data-i="${i}" aria-label="Copier ${n}, ${c}"><canvas></canvas><span><b>${n}</b><small>${c}</small></span></button></li>`).join('')}</ul><i class="tags__bombe" aria-hidden="true">${p.palette.map((_, i) => `<img src="${src(`bombe${i}`)}" alt="" draggable="false">`).join('')}</i></div>`;
 
-  // Le jet : un cœur couvert et des bords en grains, comme une vraie bombe. Trois tampons par couleur, pour qu'aucun ne se reconnaisse ; la pression change le long du trait.
+  // Le jet : un cœur couvert et des bords en grains, comme une vraie bombe. Trois tampons par couleur, pour qu'aucun
+  // ne se reconnaisse ; la pression change le long du trait.
   function tampons(couleur, r) {
     return [0, 1, 2].map(() => {
       const t = document.createElement('canvas'), R = r * 1.75, g = tailler(t, R * 2, R * 2); g.fillStyle = couleur; g.beginPath(); g.arc(R, R, r * .6, 0, 7); g.fill();
@@ -201,7 +206,8 @@ const DIRECTION = (() => {
       nappe = derouler(bande, C); feuilles = [derouler(feuille, F), derouler(feuille, F, .43)]; gc = tailler(cheddar.firstChild, L, C * 2); gp = tailler(papier.firstChild, L, F * 3.2);
       // le bord du papier est relevé dans son image : les tenders s'y posent vraiment
       profil = relever();
-      // ce que cache le papier, peint d'avance ; MURAL : [tag, place dans la moitié gauche (moins) ou droite, hauteur du milieu, taille, angle], POCHE au téléphone
+      // ce que cache le papier, peint d'avance ; MURAL : [tag, place dans la moitié gauche (moins) ou droite, hauteur
+      // du milieu, taille, angle], POCHE au téléphone
       dessous = document.createElement('canvas'); const d = tailler(dessous, L, F * 3.2), B = F * 1.02, lb = B * burger.width / burger.height, S = (L - lb) / 2, m = F * (MONTE + .54); d.fillStyle = '#120a0e'; d.fillRect(0, 0, L, F * 3.2); for (const [i, x, y, h, t] of S > 160 ? MURAL : POCHE) { const im = tags[i], k = Math.min(h * F / im.height, S * .8 / im.width); d.save(); d.translate(x < 0 ? S * -x : L - S * (1 - x), m + y * F); d.rotate(t); d.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); d.restore(); } d.drawImage(burger, L / 2 - lb / 2, m - B / 2, lb, B);
       semer(); X = but = dechire ? 1.6 : envie; fondre(); dechirer(); if (calme) { for (let i = 0; i < 900; i++) pousser(1 / 120); } placer(); remuer();
     }
@@ -210,7 +216,8 @@ const DIRECTION = (() => {
   }
 
   /* ---------- Les pièces : leur rue. La bande vit sa vie, on la touche et elle réagit ; les autocollants se décollent ; la fourchette crie ---------- */
-  // Tout est en parts de l'image de la rue, comme sur leur site (modules/voyage/facade.js). GENS : [qui, x et y de son repère, hauteur, miroir] ; le repère : ses coudes ou ses pieds. L'ordre dit qui passe devant.
+  // Tout est en parts de l'image de la rue, comme sur leur site. GENS : [qui, x et y de
+  // son repère, hauteur, miroir] ; le repère : ses coudes ou ses pieds. L'ordre dit qui passe devant.
   const POSES = { croque: [5, 409 / 507, .4988, .9014], frites: [7, 434 / 501, .5461, .8942], assis: [4, 533 / 663, .4953, .9879], boit: [4, 371 / 447, .5067, .9038], guette: [4, 462 / 619, .4978, .8546], adosse: [6, 522 / 673, .408, .9881], livreur: [6, 611 / 675, .5221, .9881], livraison: [8, 780 / 640, .241, .9828] };
   const RUES = {
     ordi: { image: 'rue', rapport: 2688 / 1512, burger: [.4985, .77, .172], gens: [['frites', .2145, .332, .168, true], ['guette', .781, .332, .132], ['croque', .374, .769, .222], ['boit', .623, .769, .215], ['adosse', .732, .93, .29], ['assis', .29, .955, .232]], colles: [['des-bangers.svg', 'Des bangers', .5, .235, .27, -2], ['indecis.svg', 'L’indécis', .5, .828, .2, 1.5]] },

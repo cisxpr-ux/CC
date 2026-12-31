@@ -1,7 +1,9 @@
-// SEA mène la visite. Son curseur, celui du Mac de Clément, à sa vraie taille (32 points, la flèche en fait 15), suit la route et tourne avec elle ; sa traînée sort de derrière lui :
-// un serpent de lettres à ses couleurs, une à une, qui ne se touchent jamais et ne touchent pas le curseur (Clément, 31/12/2026, 4 h 36).
-// Son nom n'est écrit nulle part : « nous, on sait que c'est SEA ».
-// La route est faite de lignes droites aux coins ronds, par les marges et les creux entre deux sections : elle ne passe jamais sur un texte.
+// SEA mène la visite. Son curseur, celui du Mac de Clément, à sa vraie taille (32 points, la flèche en fait 15), suit
+// la route et tourne avec elle ; sa traînée sort de derrière lui :
+// un serpent de lettres à ses couleurs, une à une, qui ne se touchent jamais et ne touchent pas le curseur.
+// Son nom n'est écrit nulle part.
+// La route est faite de lignes droites aux coins ronds, par les marges et les creux entre deux sections : elle ne
+// passe jamais sur un texte.
 {
   const main = document.querySelector('main'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, PAS = 5, N = 13;
   const boite = document.createElement('div'); boite.className = 'trace'; boite.setAttribute('aria-hidden', 'true');
@@ -23,8 +25,10 @@
   }
   const en = s => { const k = Math.max(0, Math.min(X.length - 1.001, s / PAS)), i = k | 0, f = k - i; return [X[i] + (X[i + 1] - X[i]) * f, Y[i] + (Y[i + 1] - Y[i]) * f]; }, cap = s => { const a = en(s - 6), b = en(s + 6); return Math.atan2(b[1] - a[1], b[0] - a[0]); };
   const cible = () => { const y = scrollY - main.offsetTop + innerHeight * .6; let a = 0, b = Y.length - 1; if (b < 1 || y >= Y[b]) return long - 1; while (a < b) { const m = (a + b + 1) >> 1; if (Y[m] <= y) a = m; else b = m - 1; } return a * PAS; };
-  // Le serpent : les lettres se suivent une à une sur la route, à distance l'une de l'autre et du curseur ; elles ondulent de plus en plus vers la queue. Jamais deux qui se touchent.
-  // Il est toujours derrière la flèche : quand elle fait demi-tour, il rentre en elle d'un côté et ressort de l'autre (Clément, 31/12/2026, 5 h 34). queue : [ce qui est sorti vers le haut, vers le bas]
+  // Le serpent : les lettres se suivent une à une sur la route, à distance l'une de l'autre et du curseur ; elles
+  // ondulent de plus en plus vers la queue. Jamais deux qui se touchent.
+  // Il est toujours derrière la flèche : quand elle fait demi-tour, il rentre en elle d'un côté et ressort de
+  // l'autre. queue : [ce qui est sorti vers le haut, vers le bas]
   function dessiner(t, x, y) {
     const etroit = L < 760, n = etroit ? 8 : N, pas = (etroit ? 15 : 19) * (1 + .35 * elan), large = etroit ? 5 : 9, haut = Math.max(0, Math.round(y - H * .62)); if (haut !== haut0) { haut0 = haut; toile.style.transform = `translateY(${haut}px)`; }
     g.setTransform(ppp, 0, 0, ppp, 0, -haut * ppp); g.clearRect(0, haut, L, H); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -34,7 +38,8 @@
     }
     g.globalAlpha = 1;
   }
-  // Dans une section qui reste en place pendant qu'on défile (l'agence, WoKp), SEA aussi : figée à l'écran, seules ses lettres vivent ; elle repart d'où elle était dès que la page bouge (Clément, 31/12/2026, 5 h 37)
+  // Dans une section qui reste en place pendant qu'on défile (l'agence, WoKp), SEA aussi : figée à l'écran, seules
+  // ses lettres vivent ; elle repart d'où elle était dès que la page bouge
   const tenues = document.querySelectorAll('.metiers, .wokp, .vitrine, .vol'); let fige = -1, defile0 = scrollY;
   const tenue = () => [...tenues].find(e => { const b = e.getBoundingClientRect(); return b.top <= 0 && b.bottom >= innerHeight; });
   const liberer = () => { if (fige < 0) return; ou = Math.max(0, Math.min(long - 1, ou + scrollY - fige)); fige = -1; boite.style.position = boite.style.top = ''; };

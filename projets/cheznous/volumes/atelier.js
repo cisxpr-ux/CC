@@ -1,11 +1,14 @@
-// L'atelier : une seule carte graphique pour toute la fiche. Il dessine une vue après l'autre dans sa toile cachée, puis pose l'image dans la toile de la vue ; rien ne tourne quand on ne voit rien.
-//   const a = ouvrir(dossier des images)   a.vue(toile, { scene, battre(t, dt, l, h) })   a.image(nom)   a.fermer() : la carte graphique est rendue, la dernière image reste
+// L'atelier : une seule carte graphique pour toute la fiche. Il dessine une vue après l'autre dans sa toile cachée,
+// puis pose l'image dans la toile de la vue ; rien ne tourne quand on ne voit rien.
+//   const a = ouvrir(dossier des images)   a.vue(toile, { scene, battre(t, dt, l, h) })   a.image(nom)   a.fermer() :
+//     la carte graphique est rendue, la dernière image reste
 // L'unité d'une scène est le pixel : au plan z = 0, un objet a exactement sa taille dans la page.
 import * as THREE from '../../../lib/three.module.js';
 export { THREE };
 export const LOIN = 1500, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, doux = v => (v = borner(v), v * v * (3 - 2 * v)), pose = v => 1 - (1 - borner(v)) ** 3, rebond = v => v <= 0 ? 0 : v >= 1 ? 1 : 1 - 2 ** (-9 * v) * Math.cos(v * 13);
 
-// Le studio, celui des sauces et des enseignes : une grande boîte à lumière en haut à gauche, une fenêtre étroite à droite, un sol chaud
+// Le studio, celui des sauces et des enseignes : une grande boîte à lumière en haut à gauche, une fenêtre étroite à
+// droite, un sol chaud
 function studio(rendu) {
   const s = new THREE.Scene(), mur = (c, f, l, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(f), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   s.background = new THREE.Color('#5f5a55'); mur('#fff8ee', 9, 7, 5, -6, 6, 5); mur('#ffffff', 7, 1.2, 9, 7, 1, 5); mur('#ffffff', 1.5, 14, 14, 0, 0, 13); mur('#ff9a4a', 1.4, 18, 8, 0, -9, 2);
@@ -34,7 +37,8 @@ export function ouvrir(dossier) {
 }
 
 /* ---------- Tailler ---------- */
-// Une plaque, une assiette : son bord relevé, une épaisseur, un bord arrondi, et `creux(s)`, la hauteur de la face selon la part du rayon. Trois matières : la face, la tranche, le dos. (Même taille que sur le vrai site, noyau/relief.js.)
+// Une plaque, une assiette : son bord relevé, une épaisseur, un bord arrondi, et `creux(s)`, la hauteur de la face
+// selon la part du rayon. Trois matières : la face, la tranche, le dos. (Même taille que sur le vrai site.)
 export function tailler({ bord, haut }, { epais = .05, biseau = .02, creux = () => 0, anneaux = [0, .5, 1] }) {
   const n = bord.length, P = [], U = [], F = [], g = new THREE.BufferGeometry(), dehors = bord.map((_, k) => { const [a, b] = bord[(k + n - 2) % n], [c, d] = bord[(k + 2) % n], l = Math.hypot(c - a, d - b) || 1; return [(b - d) / l, (c - a) / l]; });
   const sens = bord.reduce((s, [x, y], k) => s + x * bord[(k + 1) % n][1] - bord[(k + 1) % n][0] * y, 0) > 0 ? 1 : -1, dans = bord.map(([x, y], k) => [x + dehors[k][0] * sens * biseau, y + dehors[k][1] * sens * biseau]);
@@ -53,7 +57,8 @@ export function decouper({ bord: { tour, trous }, haut }, epais = .12) {
 }
 
 /* ---------- Prendre en main ---------- */
-// Le doigt ou la souris fait tourner l'objet ; lâché, il garde son élan puis revient de face. Un simple toucher (ou Entrée) : `toucher`. La page défile toujours par-dessus (touch-action: pan-y).
+// Le doigt ou la souris fait tourner l'objet ; lâché, il garde son élan puis revient de face. Un simple toucher (ou
+// Entrée) : `toucher`. La page défile toujours par-dessus (touch-action: pan-y).
 export function enMain(zone, { tourner, lacher, toucher }) {
   let x = 0, y = 0, v = 0, chemin = 0, tenu = false, quand = 0;
   const fin = () => { if (!tenu) return; tenu = false; zone.classList.remove('est-tenu'); lacher(performance.now() - quand > 90 ? 0 : v); };

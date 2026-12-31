@@ -1,4 +1,5 @@
-/* Le plein écran : quatre coins ourlés comme la croix ; dehors ils s'écartent, dedans ils se retournent vers le milieu (noyau/plein.js) */
+/* Le plein écran : quatre coins ourlés comme la croix ; dehors ils s'écartent, dedans ils se retournent vers le
+   milieu (noyau/plein.js) */
 .plein{display:none;place-items:center;width:44px;height:44px}
 .peut-plein .plein{display:grid}
 .plein svg{width:25px;overflow:visible;stroke:#101114;stroke-width:2.7;stroke-linejoin:round}

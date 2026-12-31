@@ -1,4 +1,5 @@
-/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : modules/fiche/fiche.css. Ni ombre, ni couleur au survol ; la main seulement en tirant */
+/* La direction artistique de cab, seulement elle. Le commun aux quatre fiches : modules/fiche/fiche.css. Ni ombre, ni
+   couleur au survol ; la main seulement en tirant */
 .z--direction :is(.telephones,.mur-peint,.eventail,.etagere){position:relative;margin-inline:calc(var(--cote)*-1)}
 .z--direction canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .z--direction :is(.telephones,.mur-peint,.depliant,.pendus,.etagere){touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -35,7 +36,8 @@
 .eventail.est-3d .est-la :is(span,em){clip-path:inset(-20% -6% -30% -6%);opacity:1;transition:clip-path .7s var(--glisse) .12s,opacity .2s .12s}
 .eventail.est-3d .est-la em{transition:clip-path .9s var(--glisse) .38s,opacity .2s .38s}
 
-/* Le dépliant des rayons (depliant.js) : --l, la largeur d'une image ouverte ; le reste de la rangée se partage les pliées */
+/* Le dépliant des rayons (depliant.js) : --l, la largeur d'une image ouverte ; le reste de la rangée se partage les
+   pliées */
 .depliant{--l:min(34vw,560px);position:relative;height:calc(var(--l)*1.314);margin-top:clamp(50px,6vw,100px)}
 .depliant ul{display:flex;height:100%}.depliant li{position:relative;flex:1}.depliant button{display:block;width:100%;height:100%}.depliant button img{width:100%;height:100%;object-fit:cover}
 .depliant.est-3d ul{display:block}.depliant.est-3d li{position:absolute;left:0;top:0;width:0;height:100%}.depliant.est-3d button img{display:none}

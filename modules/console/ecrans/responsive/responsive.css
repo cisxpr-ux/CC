@@ -1,4 +1,4 @@
-/* Le responsive (console/responsive.js) : les trois appareils, et la pomme pour seul signe */
+/* Le responsive (responsive.js) : les trois appareils, et la pomme pour seul signe */
 .trio{background:#1d2030}
 .trio canvas{opacity:0;transition:opacity .35s}
 .trio__pomme{position:absolute;left:50%;bottom:1.5em;width:1.7em;height:2em;margin-left:-.85em;filter:invert(1)}

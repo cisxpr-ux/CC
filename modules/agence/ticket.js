@@ -1,5 +1,7 @@
-// Comment ça se passe. Une matière de lettres flotte ; on touche le bouton, elle tisse le ticket de haut en bas, lettre par lettre à ses vraies couleurs, et le vrai ticket apparaît derrière son bord.
-// Une fois sorti, il reste : remonter ou redescendre n'y change rien (Clément, 31/12/2026, 5 h 27). Les textes : ETAPES, dans contenu/agence.js. Planche de lettres : glyphes.js.
+// Comment ça se passe. Une matière de lettres flotte ; on touche le bouton, elle tisse le ticket de haut en bas,
+// lettre par lettre à ses vraies couleurs, et le vrai ticket apparaît derrière son bord.
+// Une fois sorti, il reste : remonter ou redescendre n'y change rien. Les textes : ETAPES, dans contenu/agence.js.
+// Planche de lettres : glyphes.js.
 {
   const $ = (q, d = document) => d.querySelector(q), $$ = (q, d = document) => [...d.querySelectorAll(q)], calme = matchMedia('(prefers-reduced-motion: reduce)').matches, alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   const zone = $('.deroule'), ticket = $('.ticket'), toile = $('.ticket__lettres'), bouton = $('.deroule__bouton'), DUREE = 3.1;

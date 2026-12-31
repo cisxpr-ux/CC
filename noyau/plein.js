@@ -1,4 +1,5 @@
-// Le plein écran (Clément, 31/12/2026, 17 h 23) : un bouton en haut à droite, devant le Mac, dans la console et dans la tête. Tous ceux qui portent data-plein font la même chose et montrent le même état.
+// Le plein écran : un bouton en haut à droite, devant le Mac, dans la console et dans la tête. Tous ceux qui portent
+// data-plein font la même chose et montrent le même état.
 // Un navigateur qui ne sait pas le faire (Safari sur iPhone) ne montre pas le bouton.
 {
   const page = document.documentElement, demander = page.requestFullscreen ?? page.webkitRequestFullscreen, quitter = document.exitFullscreen ?? document.webkitExitFullscreen, permis = document.fullscreenEnabled ?? document.webkitFullscreenEnabled, dedans = () => document.fullscreenElement ?? document.webkitFullscreenElement;

@@ -6,7 +6,7 @@
  *   c.poser(n, travers, colonne, sens)   travers et colonne : { cle, rang, cases: [{ nom, mot, icone (svg), photo, teinte, pris, entre (elle contient quelque chose : un chevron le dit) }] } ; une autre cle : elle arrive du côté du sens
  *   c.montrer(n)                         la croix qu'on voit ; -1 : aucune
  *   c.glisser(axe, px) ; c.lacher()      « x » ou « y », sous le doigt ; rend le rang au croisement. c.elan(axe) : le rang où son élan le mène
- *   c.caler(y)                           la colonne suit le défilement du doigt, au rang près (etagere.js)
+ *   c.caler(y)                           la colonne suit le défilement du doigt, au rang près
  *   c.vivre(dt)                          faux au repos ; c.calme = true : tout est posé d'emblée
  *   c.toucher(px, py)                    la case à cet endroit : { axe, rang }, ou rien
  */
@@ -31,7 +31,7 @@ window.CabCroix = (hote) => {
 			const b = Object.assign(creer('button', 'osc__case'), { type: 'button', tabIndex: -1 }), dessin = creer('span', 'osc__dessin'), nom = creer('span', 'osc__mot');
 			b.dataset.axe = axe; b.dataset.rang = k;
 			if (c.photo) dessin.append(Object.assign(new Image(), { src: c.photo, alt: '', decoding: 'async' })); else dessin.innerHTML = c.icone ?? '';
-			/* Une réponse des réglages est une capsule : celle qui est prise porte le quart de bulle (modules/repere). */
+			/* Une réponse des réglages est une capsule : celle qui est prise porte le quart de bulle. */
 			if (c.pris !== undefined) {
 				const capsule = creer('span', 'osc__capsule');
 				if (c.teinte) capsule.style.setProperty('--teinte-point', c.teinte);

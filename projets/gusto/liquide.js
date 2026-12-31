@@ -1,5 +1,7 @@
-// Les couleurs : on touche un ingrédient, il se soulève, une goutte de sa couleur enfle dessous, court sur la pizza, se détache et s'étale sur la planche ; son nom et son code s'écrivent dans la flaque.
-// La suivante tombe dans la flaque d'avant et la recouvre. Une seule matière : une goutte étirée, des éclats et une flaque fondus ensemble ; leur épaisseur donne la lumière. Tout dort dès que c'est calme.
+// Les couleurs : on touche un ingrédient, il se soulève, une goutte de sa couleur enfle dessous, court sur la pizza,
+// se détache et s'étale sur la planche ; son nom et son code s'écrivent dans la flaque.
+// La suivante tombe dans la flaque d'avant et la recouvre. Une seule matière : une goutte étirée, des éclats et une
+// flaque fondus ensemble ; leur épaisseur donne la lumière. Tout dort dès que c'est calme.
 import { ppp, outil, programme, tirer } from './feuille.js';
 
 const ECLATS = 7, FUITE = .36;   // FUITE : la planche est vue de trois quarts, un rond y devient cette ellipse

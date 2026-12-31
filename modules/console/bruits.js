@@ -1,5 +1,5 @@
 /*
- * Les bruits du menu : fabriqués par nous, note par note, dans l'esprit des vieilles consoles de salon (Clément, 26/12/2026, 22 h 18). Aucun son d'une marque.
+ * Les bruits du menu : fabriqués par nous, note par note, dans l'esprit des vieilles consoles de salon. Aucun son d'une marque.
  *   const b = CabBruits();   b.jouer('rayon' | 'appareil' | 'entrer' | 'sortir' | 'butee' | 'choisir' | 'allumer' | 'signe')   rien tant que le visiteur n'a rien touché : le navigateur l'interdit
  *   b.coupe                  vrai : muet ; retenu d'une visite à l'autre
  */

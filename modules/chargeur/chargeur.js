@@ -1,8 +1,13 @@
-// Le chargeur : la première chose qu'on voit. Les yeux de SEA : deux petits traits couchés, faits de lettres blanches, jamais des yeux d'humain (Clément, 31/12/2026, 3 h 56). Ils clignent, l'un regarde
-// à gauche, l'autre à droite, et recommencent tant que le Mac n'est pas prêt. Puis leurs lettres se rangent en un trait debout, et c'est une faille, celle de la mémoire genèse (SEA, modules/vue/genese/faille.js) :
-// elle se fend, et le fond se consume autour d'elle en lettres de sa propre couleur, jusqu'aux bords de l'écran. Elle découvre le noir ; tout ouverte, le Mac arrive, puis la matière dans les quatre angles (ouverture.js).
-//   CHARGEUR.pret()    le Mac et sa matière sont là (ouverture.js)      CHARGEUR.ouvert    la promesse tenue quand la faille est tout ouverte
-// Les yeux bougent par transformations seules : ils restent fluides pendant que la 3D se prépare. La faille ne s'ouvre qu'une fois tout prêt.
+// Le chargeur : la première chose qu'on voit. Les yeux de SEA : deux petits traits couchés, faits de lettres
+// blanches, jamais des yeux d'humain. Ils clignent, l'un regarde
+// à gauche, l'autre à droite, et recommencent tant que le Mac n'est pas prêt. Puis leurs lettres se rangent en un
+// trait debout, et c'est une faille :
+// elle se fend, et le fond se consume autour d'elle en lettres de sa propre couleur, jusqu'aux bords de l'écran. Elle
+// découvre le noir ; tout ouverte, le Mac arrive, puis la matière dans les quatre angles (ouverture.js).
+//   CHARGEUR.pret()    le Mac et sa matière sont là (ouverture.js)      CHARGEUR.ouvert    la promesse tenue quand la
+//     faille est tout ouverte
+// Les yeux bougent par transformations seules : ils restent fluides pendant que la 3D se prépare. La faille ne
+// s'ouvre qu'une fois tout prêt.
 window.CHARGEUR = (() => {
   const boite = document.querySelector('.chargeur'), yeux = [...boite.querySelectorAll('.chargeur__oeil')], trait = boite.querySelector('.chargeur__trait'), fond = boite.querySelector('.chargeur__fond'), page = document.documentElement;
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, PATIENCE = 12000, SE_RANGER = .62, FEND = .42, OUVRE = 1.95;   // secondes : les lettres se rangent, la faille se trace, le fond se consume

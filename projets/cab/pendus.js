@@ -1,5 +1,7 @@
-// Le clou de la porte : la pancarte et le câble pendent pour de vrai, un poids au bout d'un fil. On les pousse, on les tire, ils se balancent.
-// Toucher la pancarte la retourne (Ouvert, Absent, Fermé) ; toucher le câble lui fait faire le tour de son clou ; toucher OSC réveille l'étagère.
+// Le clou de la porte : la pancarte et le câble pendent pour de vrai, un poids au bout d'un fil. On les pousse, on
+// les tire, ils se balancent.
+// Toucher la pancarte la retourne (Ouvert, Absent, Fermé) ; toucher le câble lui fait faire le tour de son clou ;
+// toucher OSC réveille l'étagère.
 import { avancer, ressort, borner } from './rendu.js';
 
 export function pendre(zone, { src, calme }, reveiller) {

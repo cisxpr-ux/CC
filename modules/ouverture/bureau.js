@@ -1,9 +1,12 @@
-// Ce que montre l'écran du Mac au repos : le play de Hashtag, et les yeux de SEA rentrés dans l'îlot. Le curseur sur le play, ils descendent au-dessus de lui : une petite tête, et un clin d'œil, le droit, en lettres
-// (Clément, 31/12/2026, 4 h 17). Au clic, la matière vient le remplir, lui et les yeux (lettres.js) : les places de ses lettres viennent d'ici.
+// Ce que montre l'écran du Mac au repos : le play de Hashtag, et les yeux de SEA rentrés dans l'îlot. Le curseur sur
+// le play, ils descendent au-dessus de lui : une petite tête, et un clin d'œil, le droit, en lettres.
+// Au clic, la matière vient le remplir, lui et les yeux (lettres.js) : les places de ses lettres viennent d'ici.
 //   const b = BUREAU(boite, lancer)    boite : .bureau ; lancer : appelé au clic
-//   b.places(l, pas) → [[x, y]…]       l : la largeur de l'écran en px ; x, y de 0 à 1 dans l'écran ; b.coeur : le milieu du play, d'où il gonfle
+//   b.places(l, pas) → [[x, y]…]       l : la largeur de l'écran en px ; x, y de 0 à 1 dans l'écran ; b.coeur : le
+//     milieu du play, d'où il gonfle
 //   b.arriver()    le play se pose, une fois le capot levé ; tenue quand il est là
-//   b.vivre(dt, vitre, { leve, plein })   à chaque image ; vitre : les quatre coins à l'écran ; leve : le capot, de 0 à 1 ; plein : la matière est arrivée, de 0 à 1
+//   b.vivre(dt, vitre, { leve, plein })   à chaque image ; vitre : les quatre coins à l'écran ; leve : le capot, de 0
+//     à 1 ; plein : la matière est arrivée, de 0 à 1
 function BUREAU(boite, lancer) {
   const L = 1000, H = L / 1.54, play = boite.querySelector('.bureau__play'), dessin = play.firstElementChild, echo = play.querySelector('.echo'), toile = boite.querySelector('.bureau__yeux'), g = toile.getContext('2d');
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = matchMedia('(hover: none)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -17,7 +20,7 @@ function BUREAU(boite, lancer) {
   const viser = v => { dessus = v; if (v && !tete.but) posee = 0; }; play.addEventListener('pointerenter', () => viser(true)); play.addEventListener('pointerleave', () => viser(document.activeElement === play && play.matches(':focus-visible'))); play.addEventListener('focus', () => { if (play.matches(':focus-visible')) viser(true); }); play.addEventListener('blur', () => viser(false));
   play.addEventListener('click', () => { battre(); lancer(); });
   const battre = () => { if (!calme) echo.animate([{ opacity: .5, scale: '1' }, { opacity: 0, scale: '2.1' }], { duration: 900, easing: 'ease-out' }); };
-  // Il attend l'écran grand ouvert et immobile, grandit sur place, d'un trait, puis son écho part (Clément, 31/12/2026, 17 h 01 : « il n'arrive pas bien »)
+  // Il attend l'écran grand ouvert et immobile, grandit sur place, d'un trait, puis son écho part
   let pose = false; const arriver = async () => { pose = true; if (calme) return; await dessin.animate([{ scale: '0', opacity: 0, easing: 'cubic-bezier(.2,.9,.25,1)' }, { scale: '1.07', opacity: 1, offset: .68, easing: 'ease-in-out' }, { scale: '1', opacity: 1 }], { duration: 620, fill: 'backwards' }).finished; battre(); };
 
   function peindre() {

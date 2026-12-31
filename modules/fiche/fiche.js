@@ -1,4 +1,6 @@
-// Une fiche de projet : les sections, dans l'ordre de la page. Chacune vit dans son fichier, modules/fiche/<section>.js et .css ; le contenu : contenu/projets/<id>.js ; la direction artistique propre au projet : projets/<id>/direction.js.
+// Une fiche de projet : les sections, dans l'ordre de la page. Chacune vit dans son fichier,
+// modules/fiche/<section>.js et .css ; le contenu : contenu/projets/<id>.js ; la direction artistique propre au
+// projet : projets/<id>/direction.js.
 // Rien ne bouge hors de l'écran, tout passe par transform.
 import { garder } from '../../noyau/detecteur/detecteur.js';
 import { p, suite, R, regler } from './socle.js';
@@ -10,7 +12,8 @@ import * as tels from './tels.js';
 import * as fait from './fait.js';
 import * as fin from './fin.js';
 
-// Les polices d'abord : les mots se règlent sur leur vraie largeur, la page ne saute pas quand elles arrivent. Réseau lent : on ouvre après une seconde et demie, et on règle à leur arrivée
+// Les polices d'abord : les mots se règlent sur leur vraie largeur, la page ne saute pas quand elles arrivent. Réseau
+// lent : on ouvre après une seconde et demie, et on règle à leur arrivée
 const polices = [...new Set([p.police, suite?.police ?? p.police, ...p.lettres.map(l => l[0]), 'Anybody', 'Gabarito'])].map(f => document.fonts.load(`40px ${f}`).catch(() => {}));
 await Promise.race([Promise.all(polices), new Promise(ok => setTimeout(ok, 1500))]);
 

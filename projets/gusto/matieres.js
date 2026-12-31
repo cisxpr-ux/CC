@@ -1,5 +1,7 @@
-// Les matières : cinq vraies matières du site, prises au doigt. La pâte s'étire et revient, la sauce se creuse et se referme, le fromage file et rentre lentement, la nappe ondule, la farine s'écarte et laisse voir le chêne.
-// Chacune est une photo posée sur un champ de 64 cases : de combien elle est tirée (x, y), sa hauteur, ce qu'il en reste. Le doigt pousse le champ, la carte graphique (feuille.js) le lit. Une matière calme dort.
+// Les matières : cinq vraies matières du site, prises au doigt. La pâte s'étire et revient, la sauce se creuse et se
+// referme, le fromage file et rentre lentement, la nappe ondule, la farine s'écarte et laisse voir le chêne.
+// Chacune est une photo posée sur un champ de 64 cases : de combien elle est tirée (x, y), sa hauteur, ce qu'il en
+// reste. Le doigt pousse le champ, la carte graphique (feuille.js) le lit. Une matière calme dort.
 import { ppp, outil, programme, texture, tirer } from './feuille.js';
 
 const N = 64, M = N * N, TAILLE = .8;   // TAILLE : la part de la toile que prend l'objet ; le reste laisse la place d'étirer

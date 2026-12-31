@@ -1,4 +1,5 @@
-/* La direction artistique de Hashtag, seulement elle : le mur peint, les matières, la rue. Le commun aux quatre fiches : modules/fiche/fiche.css ; les gestes : direction.js */
+/* La direction artistique de Hashtag, seulement elle : le mur peint, les matières, la rue. Le commun aux quatre
+   fiches : modules/fiche/fiche.css ; les gestes : direction.js */
 
 /* La main ne vient que pendant un glisser ; ce qui se tire laisse la page défiler */
 .tags button,.matiere button,.rue button,.appel{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

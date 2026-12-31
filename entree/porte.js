@@ -1,4 +1,4 @@
-// La porte : six origamis en vrais plis, un seul ouvre, la grue violette (Clément, 31/12/2026, 16 h 11 : « il y en a un seul sur lequel il faut cliquer », « il va se déplier et il va ouvrir la page »).
+// La porte : six origamis en vrais plis, un seul ouvre, la grue violette.
 // Ce fichier tient seul : les boutons, et l'ouverture. scene.js y ajoute la 3D ; sans elle, les mêmes origamis sont dessinés à plat et la grue ouvre quand même.
 //   PORTE.liste → [{ nom, cle, modele, pose, bouton }]     pose : comment on le regarde une fois plié, [x, y, z] en degrés
 //   PORTE.jouer(n)     pris par scene.js : le clic sur le n-ième ; PORTE.ouvrir() : le site

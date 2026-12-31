@@ -1,6 +1,9 @@
-// Les outils de SEA, les vrais : ceux qui ont servi dans la semaine, relevés dans ses dépôts et sur le Mac (Clément, 31/12/2026, 16 h 25 : « faut pas mentir sur ce qu'on fait avec l'IA »). SEA au milieu, en lettres ; chaque outil lui est relié par un fil de lettres qui coule.
-// On touche un outil : elle le regarde, son fil s'allume, son nom et ce qu'il fait se lisent dessous. On touche SEA : un de ses nombres, comptés par cerveau/releve.mjs. Les données : cerveau/outils.json.
-//   CERVEAU(e, gagner) → { montrer, cacher, preparer }   Deux mises en place : large, deux colonnes de chaque côté ; debout, des rangées dessus et dessous. Les fils passent entre les noms, jamais dessus.
+// Les outils de SEA, les vrais : ceux qui ont servi dans la semaine, relevés dans ses dépôts et sur le Mac. SEA au
+// milieu, en lettres ; chaque outil lui est relié par un fil de lettres qui coule.
+// On touche un outil : elle le regarde, son fil s'allume, son nom et ce qu'il fait se lisent dessous. On touche SEA :
+// un de ses nombres, comptés par cerveau/releve.mjs. Les données : cerveau/outils.json.
+//   CERVEAU(e, gagner) → { montrer, cacher, preparer }   Deux mises en place : large, deux colonnes de chaque côté ;
+//     debout, des rangées dessus et dessous. Les fils passent entre les noms, jamais dessus.
 const CERVEAU = (e, gagner) => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, SIGNES = '01<>/{}#+=*SEA', PLEIN = '.:-=+*#%@', BOUT = '@M8%BE#', alea = k => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   e.innerHTML = '<div class="uti"><canvas></canvas><button class="uti__sea" type="button" aria-label="SEA, ses nombres"></button><p class="uti__dit" aria-live="polite"><b></b><small></small></p></div>';

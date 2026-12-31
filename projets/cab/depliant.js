@@ -1,5 +1,7 @@
-// Le dépliant des rayons : une seule feuille pliée en accordéon, une vraie charnière au milieu de chaque image. Un rayon s'ouvre, les autres se replient ; la largeur totale ne change jamais.
-//   tete : où l'on en est, de 0 au dernier rayon, un nombre à virgule ; le doigt le tire, un toucher l'envoie, un ressort l'arrête
+// Le dépliant des rayons : une seule feuille pliée en accordéon, une vraie charnière au milieu de chaque image. Un
+// rayon s'ouvre, les autres se replient ; la largeur totale ne change jamais.
+//   tete : où l'on en est, de 0 au dernier rayon, un nombre à virgule ; le doigt le tire, un toucher l'envoie, un
+//     ressort l'arrête
 import { THREE, vue, image, avancer, ressort, borner } from './rendu.js';
 
 export async function deplier(zone, { calme }) {

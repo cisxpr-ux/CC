@@ -1,5 +1,7 @@
-// Les matières : un mur peint de la boutique, grand comme la page. La peinture suivante attend en haut ; on passe le doigt, elle coule là où l'on passe, puis gagne tout le mur.
-// Le front de la peinture se calcule ici, colonne par colonne ; la matière (épaisseur, brillance, couleur fraîche) se dessine sur la carte graphique.
+// Les matières : un mur peint de la boutique, grand comme la page. La peinture suivante attend en haut ; on passe le
+// doigt, elle coule là où l'on passe, puis gagne tout le mur.
+// Le front de la peinture se calcule ici, colonne par colonne ; la matière (épaisseur, brillance, couleur fraîche) se
+// dessine sur la carte graphique.
 import { THREE, vue, image, borner } from './rendu.js';
 
 const FRAICHES = ['#b3154f', '#159a86', '#d24a12', '#1fa03a', '#2243dc'], DUREE = 1.7;   // la couleur encore fraîche de chaque mur, et le temps d'une coulée

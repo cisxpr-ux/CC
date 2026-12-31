@@ -1,5 +1,4 @@
 /* La boule et le mur d'objets, leur choix en autocollants */
-/* La boule d'objets (outils/sites/pieces/sphere de SEA) */
 .boule{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--nuit)}
 .boule h2{position:absolute;z-index:1;top:clamp(52px,8svh,90px);inset-inline:0;text-align:center;pointer-events:none;transition:opacity .3s}
 .boule h2{display:flex;justify-content:center;align-items:center;gap:.24em;font-size:clamp(34px,6.6vw,104px);font-stretch:118%;letter-spacing:-.045em}
@@ -8,7 +7,7 @@
 .boule h2 button{display:flex;align-items:baseline;gap:.07em;line-height:1;font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#5a5e67;pointer-events:auto;transition:color .35s,scale .3s cubic-bezier(.2,.9,.3,1.6)}
 .boule h2 button:active{scale:.95}
 .boule h2 button[aria-pressed=true]{color:#fff}
-/* Le O d'Orbit est la boule, le A de Wall est le mur : à la hauteur des capitales, posés sur leur ligne (Clément, 31/12/2026, 5 h 21) */
+/* Le O d'Orbit est la boule, le A de Wall est le mur : à la hauteur des capitales, posés sur leur ligne */
 .boule h2 svg{flex:none;width:1cap;height:1cap;overflow:visible;fill:currentColor;stroke:none;transition:color .35s}
 .boule h2 [aria-pressed=true] svg{color:var(--braise)}
 .boule h2 [data-mode=boule][aria-pressed=true] svg{animation:orbite 9s linear infinite}

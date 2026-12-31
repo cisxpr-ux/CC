@@ -1,4 +1,4 @@
-/* La section de canettes d'un site, seule, dans l'écran de la console : une seule scène du haut au bas (Clément, 31/12/2026, 16 h 15). Chaque site garde sa police, ses couleurs et son décor ; ici, seulement les places :
+/* La section de canettes d'un site, seule, dans l'écran de la console : une seule scène du haut au bas. Chaque site garde sa police, ses couleurs et son décor ; ici, seulement les places :
    son titre en haut, la canette, son nom au centre entre les flèches, et sur la dernière ligne les projets à gauche (posés par la console) et celui-ci à droite. --bande : la hauteur de cette ligne, donnée par la console. */
 html,body{height:100%;margin:0;overflow:clip;scrollbar-gutter:auto;overscroll-behavior:none;background:none}
 body{padding:0;opacity:1;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}

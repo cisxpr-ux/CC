@@ -1,4 +1,6 @@
-/* Les fiches de projet (projets/<id>/, modules/fiche/fiche.js) : le socle, commun à toutes les sections. Chaque section a sa feuille à côté de son script, dans modules/fiche/ ; ce qui change d'un projet à l'autre arrive en variables : --fond et --encre par section, --titre la police, --accent. Ni ombre, ni lueur, ni couleur au survol. */
+/* Les fiches de projet (projets/<id>/, modules/fiche/fiche.js) : le socle, commun à toutes les sections. Chaque
+   section a sa feuille à côté de son script, dans modules/fiche/ ; ce qui change d'un projet à l'autre arrive en
+   variables : --fond et --encre par section, --titre la police, --accent. Ni ombre, ni lueur, ni couleur au survol. */
 html{background:#17181b;scrollbar-width:thin}
 ul{margin:0;padding:0;list-style:none}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -13,7 +15,8 @@ h3{font:850 clamp(22px,2vw,30px)/1.1 Anybody,Impact,sans-serif;font-stretch:86%;
 [data-projet=cab] .retour{padding:0 18px 0 14px;border-radius:15px;background:#17181b}
 .z{position:relative;padding:clamp(110px,12vw,190px) var(--cote);background:var(--fond);color:var(--encre)}
 .z>*:not(.bord,.mur,.peint,.plateau,dialog){position:relative}
-/* Entre deux sections, une vraie matière du projet, jamais un trait droit. --arete : la part de l'image au-dessus de la ligne ; les images se répètent un nombre entier de fois, jamais coupées */
+/* Entre deux sections, une vraie matière du projet, jamais un trait droit. --arete : la part de l'image au-dessus de
+   la ligne ; les images se répètent un nombre entier de fois, jamais coupées */
 .bord{position:absolute;z-index:2;left:0;right:0;top:0;height:calc(clamp(84px,10.4vw,170px)*var(--taille,1));translate:0 calc(var(--arete,.5)*-100%);background:0 0/auto 100% round no-repeat;pointer-events:none}
 .bord--vague{width:100%;height:clamp(40px,6vw,96px);translate:0 -1px;stroke:none}
 .mur{position:absolute;inset:0;background:var(--encre);opacity:.1;-webkit-mask:url(../../images/projets/cheznous/mur.svg) 0 0/760px;mask:url(../../images/projets/cheznous/mur.svg) 0 0/760px;pointer-events:none}

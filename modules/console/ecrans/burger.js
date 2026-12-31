@@ -2,7 +2,8 @@
 //   BURGER(e, gagner) → { montrer, cacher }   e : la boîte de l'écran ; rien ne tourne quand elle ne se voit pas
 const BURGER = (() => {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Le burger : COUCHES, [gauche, haut, large, haute] une fois ouvert ; FERME, leur haut une fois monté ; RANG, laquelle passe devant. On tire vers le haut ou on touche : il s'ouvre, chaque étage avec son ressort.
+  // Le burger : COUCHES, [gauche, haut, large, haute] une fois ouvert ; FERME, leur haut une fois monté ; RANG,
+  // laquelle passe devant. On tire vers le haut ou on touche : il s'ouvre, chaque étage avec son ressort.
   const COUCHES = [[286, 0, 1160, 478], [242, 492, 1236, 327], [363, 833, 1004, 292], [306, 1139, 1121, 355], [251, 1508, 1233, 342], [292, 1864, 1148, 353], [292, 2231, 1148, 367], [240, 2611, 1252, 333], [246, 2958, 1241, 327], [291, 3299, 1150, 372]], FERME = [0, 296, 418, 493, 534, 632, 760, 812, 945, 974], RANG = [40, 41, 42, 34, 32, 30, 28, 26, 24, 22], LARGE = 1728;
   const burger = (e, gagner) => {
     e.innerHTML = `<div class="pce pce--burger"><div class="pce__pile">${COUCHES.map((_, i) => `<img src="images/burger/${i}.webp" alt="" draggable="false" style="z-index:${RANG[i]}">`).join('')}</div></div>`;

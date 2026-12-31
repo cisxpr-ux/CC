@@ -1,4 +1,6 @@
-// Les pièces : la broche de Chez Nous tourne dans la nuit de Cappadoce, ses objets tournent autour d'elle sur quatre étages, deux par étage, face à face : ils ne se touchent jamais. On la fait tourner au doigt ; chaque objet touché fait son numéro ; la broche touchée se laisse trancher.
+// Les pièces : la broche de Chez Nous tourne dans la nuit de Cappadoce, ses objets tournent autour d'elle sur quatre
+// étages, deux par étage, face à face : ils ne se touchent jamais. On la fait tourner au doigt ; chaque objet touché
+// fait son numéro ; la broche touchée se laisse trancher.
 import { THREE, tailler, decouper, enMain, borner, mix, doux, pose } from './atelier.js';
 const { sin, cos, exp, PI, max, min, abs } = Math, TOUR = 2 * PI, matiere = o => new THREE.MeshPhysicalMaterial(o), cloche = v => sin(PI * borner(v));
 

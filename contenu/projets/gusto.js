@@ -1,4 +1,5 @@
-// La fiche de Gusto Pizz’ (projets/gusto/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire : contenu/projets/ordre.js
+// La fiche de Gusto Pizz’ (projets/gusto/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire :
+// contenu/projets/ordre.js
 const FICHE_GUSTO = {
   id: 'gusto', nom: 'Gusto Pizz’', site: 'https://cisxpr-ux.github.io/Site-Gusto/', police: 'Caprasimo',
   secteur: 'Pizzeria, Roubaix', role: 'Design, 3D et code', avec: 'JavaScript, Three.js', etat: 'Maquette, à mon initiative',

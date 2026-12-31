@@ -1,4 +1,4 @@
-/* Le menu dans l'écran : les règles d'OSC (Cab Store, modules/etagere/etagere.css) */
+/* Le menu dans l'écran du Mac : la croix, l'écran penché, la phrase, la sortie */
 .osc{transform-origin:0 0;--grand:clamp(18px,3.5cqh,27px);--courant-ici:clamp(13px,2.1cqh,16px);--air:clamp(16px,2.6cqw,40px);--clair:rgb(255 255 255/.76);position:absolute;inset:0;container-type:size;overflow:clip;background:#000;color:#fff;cursor:default;touch-action:none;visibility:hidden}
 .osc:focus-visible{outline:none}
 .osc.est-debout{--grand:clamp(15px,4.4cqw,20px);--courant-ici:13px}
@@ -31,7 +31,8 @@
 .osc__vue{--loin:1400px;position:absolute;right:6.5cqw;top:26cqh;width:min(43cqw,88cqh);height:60cqh;pointer-events:none}
 .osc__ecran:not(.est-la){visibility:hidden}
 .osc__ecran{position:absolute;inset:0;display:grid;align-items:center;perspective:var(--loin)}
-/* À plat dans sa perspective : sinon Chrome vise à côté de la page posée dedans, et ni la molette ni le clic ne l'atteignent */
+/* À plat dans sa perspective : sinon Chrome vise à côté de la page posée dedans, et ni la molette ni le clic ne
+   l'atteignent */
 .osc__ecran .fenetre{transform-style:flat;--barre:34px;--s:1.1;pointer-events:auto}
 .osc__ecran .fenetre__corps{container-type:inline-size}
 .osc__ecran .fenetre__barre{white-space:nowrap}
@@ -58,7 +59,8 @@
 .osc__exit svg{width:17px;overflow:visible;fill:none;stroke:#101114;stroke-width:3.4;stroke-linecap:round}
 .osc__exit svg path:first-child{stroke:#fff;stroke-width:9}
 .osc__exit:active svg{scale:.8}
-/* Au téléphone et à la tablette debout : les thèmes en rangée, les lignes en menu à goutte, et l'écran sur toute la largeur (console.js, barre) */
+/* Au téléphone et à la tablette debout : les thèmes en rangée, les lignes en menu à goutte, et l'écran sur toute la
+   largeur (console.js, barre) */
 .osc__barre{display:none}
 .est-debout .osc__croisees{display:none}
 .est-debout .osc__barre{position:absolute;left:0;right:0;top:72px;display:grid;justify-items:center;gap:12px}

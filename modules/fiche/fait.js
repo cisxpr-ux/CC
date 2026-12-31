@@ -1,4 +1,6 @@
-// « Ce que j'ai fait » : une boule d'objets, les dessins et les vrais objets du projet mêlés. On en touche un : une feuille s'ouvre dans la direction artistique du projet, avec ce qui a été fait, en trois lignes, et une vraie image du site.
+// « Ce que j'ai fait » : une boule d'objets, les dessins et les vrais objets du projet mêlés. On en touche un : une
+// feuille s'ouvre dans la direction artistique du projet, avec ce qui a été fait, en trois lignes, et une vraie image
+// du site.
 import { p, R, zone, borner } from './socle.js';
 import { boule } from './boule.js';
 

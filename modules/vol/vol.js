@@ -1,5 +1,7 @@
-// Le vol : avant « On fait le tien ? », le facteur s'envole à travers des nuages de lettres ; on défile, il monte de la nuit du mur jusqu'à l'orange de la bombe (Clément, 31/12/2026, 13 h 02).
-// Les phrases : ETAPES_VOL, dans contenu/vol.js ; le facteur passe toujours du côté opposé à la phrase. Une seule toile WebGL : le ciel, les nuages derrière, lui, les nuages devant.
+// Le vol : avant « On fait le tien ? », le facteur s'envole à travers des nuages de lettres ; on défile, il monte de
+// la nuit du mur jusqu'à l'orange de la bombe.
+// Les phrases : ETAPES_VOL, dans contenu/vol.js ; le facteur passe toujours du côté opposé à la phrase. Une seule
+// toile WebGL : le ciel, les nuages derrière, lui, les nuages devant.
 {
   let toile = document.querySelector('.vol canvas');
   const zone = document.querySelector('.vol'), mots = zone.querySelector('.vol__mots'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = v => { v = borner(v); return v * v * (3 - 2 * v); };

@@ -1,4 +1,4 @@
-/* Ses outils (console/cerveau.js) : SEA et ce qui travaille pour elle */
+/* Ses outils (cerveau.js) : SEA et ce qui travaille pour elle */
 .osc__data .uti{background:#071b1d}
 .uti__nom{position:absolute;display:grid;place-items:center;height:44px;padding:0 .7em;color:#fff;font:700 1.3em/1.2 Gabarito,system-ui,sans-serif;white-space:nowrap;transition:color .25s}
 .uti.est-debout .uti__nom{font-size:1.15em}

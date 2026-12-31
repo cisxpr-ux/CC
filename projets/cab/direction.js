@@ -1,7 +1,11 @@
-// La direction artistique de Cab Store : du calme, et de la peinture. Appelé par modules/fiche/fiche.js, dessin dans direction.css.
-//   couleurs : cinq vrais iPhone 15, un par couleur (telephones.js)   matières : le mur peint, la peinture suivante coule où l'on passe (mur.js)
-//   pièces : l'éventail de l'accueil (roue.js), le dépliant des rayons (depliant.js), le clou de la porte (pendus.js) et l'étagère (etagere.js)
-// Tout ce qui est en 3D partage une seule scène de la carte graphique (rendu.js). Sans WebGL, chaque pièce garde sa version à plat.
+// La direction artistique de Cab Store : du calme, et de la peinture. Appelé par modules/fiche/fiche.js, dessin dans
+// direction.css.
+//   couleurs : cinq vrais iPhone 15, un par couleur (telephones.js)   matières : le mur peint, la peinture suivante
+//     coule où l'on passe (mur.js)
+//   pièces : l'éventail de l'accueil (roue.js), le dépliant des rayons (depliant.js), le clou de la porte (pendus.js)
+//     et l'étagère (etagere.js)
+// Tout ce qui est en 3D partage une seule scène de la carte graphique (rendu.js). Sans WebGL, chaque pièce garde sa
+// version à plat.
 const DIRECTION = (() => {
   const PORTES = [['acheter', 'Acheter', 'Trop cher ?', 'Pas ici.', '#5d6442'], ['vendre', 'Vendre', 'Vos tiroirs ?', 'De l’or.', '#d9b25a'], ['reparer', 'Réparer', 'Cassé ?', 'Pas pour longtemps.', '#b4b8bd'], ['venir', 'Venir au magasin', 'Un doute ?', 'Poussez la porte.', '#33353b']];
   const RAYONS = ['Smartphones', 'Ordinateurs', 'Tablettes', 'Consoles', 'Montres', 'Audio', 'Accessoires'];

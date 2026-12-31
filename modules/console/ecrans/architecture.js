@@ -1,6 +1,10 @@
-// L'architecture : on montre sa puissance, jamais le projet (Clément, 31/12/2026, 16 h 24). Le cerveau de SEA, en lettres et flou, sous un cadenas. On le touche : tout le cerveau se rassemble en elle, elle ouvre les yeux, te regarde, et te parle. On retouche : elle redevient le cerveau.
+// L'architecture : on montre sa puissance, jamais le projet. Le cerveau de SEA, en lettres et flou, sous un cadenas.
+// On le touche : tout le cerveau se rassemble en elle, elle ouvre les yeux, te regarde, et te parle. On retouche :
+// elle redevient le cerveau.
 //   ARCHITECTURE(e, gagner) → { montrer, cacher, preparer }   e : la boîte de l'écran
-// images/architecture/cerveau.webp : sa vue aux anneaux (page /neurones de SEA), prise sans un mot, réduite à 124 points et floutée avant d'entrer ici : il n'y a rien d'autre à y lire. Les lettres : glyphes.js. Elle : la bulle de Cab Store (modules/compagnon), plus grande.
+// images/architecture/cerveau.webp : sa vue aux anneaux (page /neurones de SEA), prise sans un mot, réduite à 124
+// points et floutée avant d'entrer ici : il n'y a rien d'autre à y lire. Les lettres : glyphes.js. Elle : la bulle de
+// Cab Store (modules/compagnon), plus grande.
 const ARCHITECTURE = (() => {
   const DIT = 'Ça, on en parle ensemble.', APPEL = 'Sur demande', calme = matchMedia('(prefers-reduced-motion: reduce)').matches, T = { ouvre: .45, naitre: 2.1, yeux: 2.2, dire: 2.7 }, RETOUR = 1.5;   // en secondes, depuis le clic
   const COULEURS = [[.5, .22, .95], [.2, .78, .95], [.98, .8, .16], [1, .42, .5], [.66, .36, 1]], borner = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = v => { v = borner(v); return v * v * (3 - 2 * v); }, tirer = k => (Math.imul(k ^ 0x9e3779b9, 0x85ebca6b) >>> 0) / 4294967296;

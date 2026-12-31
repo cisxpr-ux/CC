@@ -1,4 +1,5 @@
-// La fiche de Cab Store (projets/cab/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire : contenu/projets/ordre.js
+// La fiche de Cab Store (projets/cab/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire :
+// contenu/projets/ordre.js
 const FICHE_CAB = {
   id: 'cab', nom: 'Cab Store', site: 'https://cisxpr-ux.github.io/Site-CabStore/', police: 'Pacifico',
   secteur: 'Téléphones, Wambrechies', role: 'Design, thème et 3D', avec: 'WordPress, WooCommerce', etat: 'En chantier : prix et stocks fictifs',

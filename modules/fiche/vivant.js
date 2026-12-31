@@ -1,8 +1,14 @@
-// Le vrai site, vivant, posé sur l'écran d'un appareil : il se touche comme en ligne. Tous les sites de Clément sont à la même adresse que cette page, on peut donc lire leur document : attendre qu'ils soient peints, caler la section, retirer leur bandeau.
-//   endroit : { ou: la section, plus: où s'arrêter dans une scène qui se joue en défilant, large: la largeur de la page, quand la section en demande plus que l'appareil }
-//   vivant(zone, { large, cache }) → { poser(boite, endroit), cacher(), retirer() }   une couche posée sur `zone`, qui va d'un écran à l'autre sans recharger le site
-//   arbitrer({ boite(), cadre(), poser(), retirer() })                     chaque appareil se présente ; seuls les plus proches du regard vivent : un au téléphone, deux à l'ordinateur
-// La capture de l'écran reste dessous : elle s'affiche seule tant que le vrai n'est pas prêt, ou si le site est ailleurs.
+// Le vrai site, vivant, posé sur l'écran d'un appareil : il se touche comme en ligne. Tous les sites de Clément sont
+// à la même adresse que cette page, on peut donc lire leur document : attendre qu'ils soient peints, caler la
+// section, retirer leur bandeau.
+//   endroit : { ou: la section, plus: où s'arrêter dans une scène qui se joue en défilant, large: la largeur de la
+//     page, quand la section en demande plus que l'appareil }
+//   vivant(zone, { large, cache }) → { poser(boite, endroit), cacher(), retirer() }   une couche posée sur `zone`,
+//     qui va d'un écran à l'autre sans recharger le site
+//   arbitrer({ boite(), cadre(), poser(), retirer() })                     chaque appareil se présente ; seuls les
+//     plus proches du regard vivent : un au téléphone, deux à l'ordinateur
+// La capture de l'écran reste dessous : elle s'affiche seule tant que le vrai n'est pas prêt, ou si le site est
+// ailleurs.
 import { p, calme, auDefilement } from './socle.js';
 
 const TELEPHONE = matchMedia('(max-width: 760px), (pointer: coarse)'), PRES = .75, LOIN = 1.3;   // en hauteurs d'écran, du milieu du regard : on allume, puis on éteint
@@ -25,7 +31,8 @@ export function vivant(zone, { large: largeur, cache }) {
     const w = cadre.contentWindow, s = section(); if (!s) return false; const b = s.getBoundingClientRect(), h = w.innerHeight, { ou, plus = 0 } = cible.endroit;
     w.scrollTo({ top: !ou ? 0 : w.scrollY + b.top + (b.height > h ? Math.min(plus * h, b.height - h) : (b.height - h) / 2), behavior: 'instant' }); return b.height > 80;
   }
-  // Prêt : la page est lue, plus rien (loader, voile) ne couvre le milieu, et les images de l'écran sont là (ce qui traîne ne retient pas l'écran plus de cinq secondes)
+  // Prêt : la page est lue, plus rien (loader, voile) ne couvre le milieu, et les images de l'écran sont là (ce qui
+  // traîne ne retient pas l'écran plus de cinq secondes)
   function pret(patience) {
     const d = cadre.contentDocument, w = cadre.contentWindow; if (d.readyState !== 'complete' || !caler()) return false;
     const devant = d.elementFromPoint(w.innerWidth / 2, w.innerHeight / 2); if (!devant || !d.querySelector('main').contains(devant)) return false;
@@ -72,7 +79,8 @@ export function vivant(zone, { large: largeur, cache }) {
 }
 
 /* ---------- Qui vit : les plus proches du milieu de l'écran, une fois que la page s'est posée ---------- */
-// Arrêté tout près d'un appareil (un dixième d'écran), la page finit de le centrer ; plus loin, elle ne bouge jamais seule. L'aimantation du navigateur (scroll-snap) est écartée : à la molette, elle ramenait toujours au même écran
+// Arrêté tout près d'un appareil (un dixième d'écran), la page finit de le centrer ; plus loin, elle ne bouge jamais
+// seule. L'aimantation du navigateur (scroll-snap) est écartée : à la molette, elle ramenait toujours au même écran
 const SOURIS = matchMedia('(hover: hover) and (pointer: fine)'), appareils = []; let pause = 0;
 function centrer(e) { const b = e.getBoundingClientRect(), ecart = b.top + b.height / 2 - innerHeight / 2; if (SOURIS.matches && !calme && Math.abs(ecart) > 2 && Math.abs(ecart) < innerHeight * .1) scrollBy({ top: ecart, behavior: 'smooth' }); }
 function choisir() {

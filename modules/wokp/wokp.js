@@ -1,8 +1,11 @@
-// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse (relevé sur le reel DgfYedTgSbf). Riese se défait en lettres, elles emplissent la vitre
-// à ses couleurs, et la matière s'ouvre comme deux ailes qui rentrent dans les murs du shell (3 h 23).
-// Derrière, on défile dans le site : son châssis seul, sans un mot (Clément, 31/12/2026, 2 h 43 et 3 h 06 : « je veux pas spoiler ma maquette »).
-// Tout suit le défilement, dans les deux sens. Leurs pochons, ceux de la boutique, et le glisser échangent les statues aussi ; chacun se cache derrière le sien, son corps à moitié dehors : Purple à gauche, Riese à droite (5 h 18) ; celui qui est là en sort davantage.
-// En bas de la page, le pied du vrai site sans un mot : la bande de chantier et le papier calque, sans tampon (Clément, 31/12/2026, 5 h 21).
+// WoKp. Le shell est fermé, les statues posées devant : Purple, puis Riese qui la pousse. Riese se défait en lettres,
+// elles emplissent la vitre
+// à ses couleurs, et la matière s'ouvre comme deux ailes qui rentrent dans les murs du shell.
+// Derrière, on défile dans le site : son châssis seul, sans un mot.
+// Tout suit le défilement, dans les deux sens. Leurs pochons, ceux de la boutique, et le glisser échangent les
+// statues aussi ; chacun se cache derrière le sien, son corps à moitié dehors : Purple à gauche, Riese à droite ;
+// celui qui est là en sort davantage.
+// En bas de la page, le pied du vrai site sans un mot : la bande de chantier et le papier calque, sans tampon.
 {
   const zone = document.querySelector('.wokp'), $ = q => zone.querySelector(q), calme = matchMedia('(prefers-reduced-motion: reduce)').matches, scene = $('.wokp__scene'), page = $('.wokp__page'), vue = $('.wokp__vue'), rang = $('.wokp__rang'), portes = zone.querySelectorAll('.wokp__porte'); let toile = $('.wokp__lettres'), l = null;
   const image = (id, src) => `images/figurines/${id}${src}.webp`, borner = v => Math.min(1, Math.max(0, v)), doux = t => t * t * (3 - 2 * t), m = { x: 0, y: 0, vx: 0, vy: 0 };
@@ -19,7 +22,8 @@
     if (i === ici) return; const f = FIGURINES[i], vieux = [corps, eclats]; ici = i; [corps, eclats] = poser(f); zone.style.setProperty('--figure', f.fond); zone.style.setProperty('--geant', f.geant); [...rang.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
     if (i === 1) setTimeout(() => (window.requestIdleCallback ?? setTimeout)(preparer), 950);   // ses lettres se préparent une fois qu'il s'est posé
     if (!vieux[0]) return; if (calme) { [vieux[0], ...vieux[1].map(o => o.s)].forEach(e => e.remove()); return; }
-    // L'ancienne part en traînée ; ses débris s'éteignent ; la nouvelle arrive floue, dépasse sa taille, se cale ; les siens jaillissent du choc
+    // Celle d'avant part en traînée ; ses débris s'éteignent ; la nouvelle arrive floue, dépasse sa taille, se cale ;
+    // les siens jaillissent du choc
     vieux[0].firstChild.animate([{ transform: 'none', filter: 'blur(0)' }, { transform: `translateX(${-sens * 80}vw) rotate(${-sens * 16}deg)`, filter: 'blur(14px)' }], { duration: 340, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).finished.then(() => vieux[0].remove());
     vieux[1].forEach(o => o.s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => o.s.remove()));
     corps.firstChild.animate([{ transform: `translateX(${sens * 80}vw) rotate(${sens * 14}deg) scale(.86)`, filter: 'blur(16px)' }, { transform: `translateX(${-sens * 2}vw) rotate(${-sens * 3}deg) scale(1.09)`, filter: 'blur(0)', offset: .42 }, { transform: 'none', filter: 'blur(0)' }], { duration: 860, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
@@ -29,7 +33,8 @@
   /* ---------- Riese se défait : la même matière en lettres que l'ouverture. Il s'efface de haut en bas ; chaque lettre s'envole d'où il s'efface et prend sa maille dans la vitre.
      La matière emplit l'écran, jamais plus (3 h 28 : « quelque chose qui se matérialise dans l'écran ») : deux ailes, x0 de 0, au milieu, à 1, au mur. aile(v), la même ici et dans le shader : où en est son bord à la hauteur v ; le milieu part d'abord, le haut et le bas suivent en courbe. ---------- */
   const aile = (v, o, t) => { const e = doux(borner(o * 1.55 - .55 * Math.abs(v * 2 - 1) ** 1.6)); return borner(e + Math.sin(v * 9 - t * 2.2) * .03 * Math.sin(Math.PI * e)); };
-  // Ses lettres s'allument quand Riese est là, et s'éteignent quand on entre dans la console : elle a besoin de la carte graphique
+  // Ses lettres s'allument quand Riese est là, et s'éteignent quand on entre dans la console : elle a besoin de la
+  // carte graphique
   const allumer = () => CabGlyphes(toile, `
     attribute vec2 place, maille; attribute vec4 encre, sort; uniform vec2 taille; uniform mat3 plan, vitre; uniform float k, o, t, ppp, corps, grain;
     float doux(float x) { x = clamp(x, 0., 1.); return x * x * (3. - 2. * x); }
@@ -72,7 +77,8 @@
     const v = q < .14 ? 0 : 1; if (v !== voulu) { voulu = v; aller(v, v ? 1 : -1); } if (q > .29 && ici !== 1) aller(1);
     part += (borner((q - .3) / .36) - part) * vite; defile += (doux(borner((q - .68) / .3)) - defile) * vite; if (part < .0005) part = 0;
     page.style.transform = `translate3d(0,${-defile * Math.max(0, page.offsetHeight - vue.clientHeight)}px,0)`;
-    // tisse : 0, Riese entier ; 1, la vitre est pleine. ouvre : les deux ailes ; le fond du shell se découpe sur leur bord
+    // tisse : 0, Riese entier ; 1, la vitre est pleine. ouvre : les deux ailes ; le fond du shell se découpe sur leur
+    // bord
     const tisse = borner(part / .58), ouvre = borner((part - .6) / .4), h = t / 1000; if (ouvre !== avantOuvre || (ouvre > 0 && ouvre < 1)) { avantOuvre = ouvre; const bord = Array.from({ length: 25 }, (_, n) => [aile(n / 24, ouvre, h) * 100, n / 24 * 100]); portes.forEach((p, n) => { p.style.clipPath = ouvre ? `polygon(${bord.map(([x, y]) => `${(n ? x + 1.6 : 98.4 - x).toFixed(2)}% ${y.toFixed(1)}%`).join(',')},${n ? '101% 100%,101% 0' : '-1% 100%,-1% 0'})` : ''; p.style.visibility = ouvre >= 1 ? 'hidden' : ''; }); }
     const ligne = tisse * 172, im = corps.firstChild; im.style.maskImage = part && ici === 1 ? `linear-gradient(180deg,transparent ${ligne - 3}%,#000 ${ligne + 5}%)` : ''; scene.style.visibility = tisse >= 1 ? 'hidden' : ''; rang.style.opacity = 1 - borner(part * 5); rang.style.visibility = part > .2 ? 'hidden' : '';
     if (part > 0 && ici === 1) preparer(); if (l) { toile.style.visibility = part > 0 && part < 1 ? 'visible' : 'hidden'; if (part > 0 && part < 1 && ici === 1) { projeter(); l.g.uniform1f(l.u.k, tisse); l.g.uniform1f(l.u.o, ouvre); l.g.uniform1f(l.u.t, h); l.dessiner(); } }

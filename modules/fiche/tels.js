@@ -1,4 +1,5 @@
-// « Dans la poche aussi » : trois iPhone. Celui de devant est vivant (vivant.js) ; on touche un des deux autres, il vient devant et le site le suit.
+// « Dans la poche aussi » : trois iPhone. Celui de devant est vivant (vivant.js) ; on touche un des deux autres, il
+// vient devant et le site le suit.
 import { p, img, zone, $$, guetter } from './socle.js';
 import { vivant, arbitrer } from './vivant.js';
 

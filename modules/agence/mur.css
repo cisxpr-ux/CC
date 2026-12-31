@@ -1,4 +1,5 @@
-/* Comment ça se passe : un mur de briques peint, la laque qui coule d'en haut, un peintre et ses dessins (modules/agence/mur.js) ; à droite, le ticket (modules/agence/ticket.js) */
+/* Comment ça se passe : un mur de briques peint, la laque qui coule d'en haut, un peintre et ses dessins
+   (modules/agence/mur.js) ; à droite, le ticket (modules/agence/ticket.js) */
 .deroule{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(34px,4.4vw,64px) clamp(24px,3vw,60px);align-items:center;padding:clamp(170px,15vw,220px) var(--cote) clamp(120px,12.4vw,190px);background:#110820 url(../../images/mur/nuit.webp) 50% 0/max(1500px,100%) auto;color:#fff;overflow:clip;overflow-clip-margin:0}
 .deroule::before{content:"";position:absolute;inset:0 0 auto;height:140px;background:linear-gradient(#14131c,#130719) 0 0/100% 57px no-repeat,url(../../images/enseigne/coulee.webp) 50% 100%/1240px auto repeat-x}
 .deroule h2{position:relative;grid-column:1/-1;font-size:min(9.1vw,122px);line-height:1}
