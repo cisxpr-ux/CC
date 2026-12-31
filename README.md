@@ -50,4 +50,4 @@ polices/                      Anybody (titres), Gabarito (tous les petits textes
 
 Sous chaque nom : « Site web » ou « Application », rien de plus (Clément, 31/12/2026, 5 h 17).
 
-**La porte** : le site ne s'ouvre qu'avec un code à six chiffres (entree/, scripts/porte.js), une fois par onglet. En changer : `python3 -c "import hashlib,secrets;s=secrets.token_hex(12);print(s,hashlib.pbkdf2_hmac('sha256',b'NOUVEAU',bytes.fromhex(s),400000).hex())"`, puis SEL et EMPREINTE dans entree/index.html. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.
+**La porte** : le site ne s'ouvre qu'avec un code à six chiffres (entree/, scripts/porte.js), une fois par onglet. Au doigt, le pavé de chiffres est sur la page, sans le clavier du téléphone. En changer : `python3 -c "import hashlib,secrets;s=secrets.token_hex(12);print(s,hashlib.pbkdf2_hmac('sha256',b'NOUVEAU',bytes.fromhex(s),400000).hex())"`, puis SEL et EMPREINTE dans entree/index.html. Le dépôt est public : la porte arrête un visiteur, pas quelqu'un qui va lire les fichiers.
