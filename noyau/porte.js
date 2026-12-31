@@ -1,4 +1,4 @@
-// La porte : le site ne s'ouvre qu'une fois l'origami déplié (entree/). Premier script de chaque page ; tant qu'elle
+// La porte : le site ne s'ouvre qu'une fois l'origami déplié (entree/). En tête de chaque page ; tant qu'elle
 // est fermée, elle renvoie à entree/.
 // Ouverte pour cet onglet seulement : fermé, le site se referme. Ce n'est qu'une porte : les fichiers, eux, restent
 // publics (dépôt et GitHub Pages).
