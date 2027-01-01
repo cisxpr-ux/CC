@@ -75,7 +75,7 @@ cerveau/                  outils.json, lu par « Ses outils » ; releve.mjs le r
 |---|---|
 | `noyau/ordinateur/`, `noyau/detecteur/detecteur.js`, `modules/boule/boule.js` | SEA : `outils/studio-web/animation/moteurs`, `outils/studio-web/controle/surveillance/site`, `outils/studio-web/construction/site-vitrine/pieces/sphere` |
 | `noyau/glyphes.js`, `noyau/modele.js`, `modules/console/` (osc, croix, vagues, bruits, manette), `entree/pliage.js`, `entree/origamis.js`, `projets/cab/matiere.js` | Cab Store |
-| `canettes/<site>/` | chaque site, puis `node canettes/monter.mjs` ; à faire avant de remonter : Chez Nous et OBG vivent dans leurs dépôts depuis le 1er janvier 2027 (`Site-ChezNous`, `Site-OBG`), et il les cherche encore dans SEA |
+| `canettes/<site>/` | chaque site, puis `node canettes/monter.mjs <SEA> <dossier des dépôts> <dossier où esbuild est installé>` ; Chez Nous se bâtit d'abord dans son dépôt (`Site-ChezNous`). Remontées le 1er janvier 2027 : OBG a le vrai logo Pepsi d'aujourd'hui |
 | `images/responsive/`, les écrans Mac, iPad, iPhone (1440 × 898, 834 × 1170, 393 × 793) | Chez Nous, le même site dans les trois |
 
 ## Les images

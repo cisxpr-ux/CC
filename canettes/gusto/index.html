@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../vitrine.css">
 <script>{ const e = +new URLSearchParams(location.search).get('e') || 1, net = devicePixelRatio; Object.defineProperty(window, 'devicePixelRatio', { get: () => Math.max(.6, net * e) }); }   // la toile a la finesse de ce qu'on voit, pas de la page</script>
 <body data-projet="gusto">
+<!-- Leurs boissons en volume, rangées sur le bord d'une grande pizza. Le fond prend la couleur de celle du milieu. -->
 <section class="boissons" id="boissons">
   <div class="boissons__fond" aria-hidden="true"><i></i></div>
   <canvas class="boissons__pate" aria-hidden="true"></canvas>
