@@ -1,8 +1,0 @@
-/* Les canettes : le module de chaque site (canettes.js, canettes/) ; en bas à gauche, le site qu'on regarde */
-.can{isolation:isolate;overflow:hidden;background:#17181b}
-.can iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0}
-.can iframe.est-la{opacity:1}
-.can__sites{position:absolute;z-index:2;left:6px;bottom:8px;display:flex}
-.can__sites button{display:grid;place-items:center;width:44px;height:44px}
-.can__sites img{width:36px;height:36px;border-radius:11px;filter:grayscale(1)}
-.can__sites .est-pris img{filter:none}

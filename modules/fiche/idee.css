@@ -1,6 +1,0 @@
-/* L'idée (idee.js) : la phrase en grand, ce qu'elle change à côté */
-.z--idee{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center;padding-block:clamp(150px,15vw,240px)}
-.z--idee h2 span{display:block;width:max-content;line-height:1.08}
-.z--idee h2 span+span{color:var(--accent)}
-.z--idee ul{display:grid;gap:18px;font-size:clamp(17px,1.4vw,21px)}.z--idee li{white-space:nowrap}
-@media(max-width:760px){.z--idee{grid-template-columns:minmax(0,1fr);gap:34px}.z--idee ul{font-size:17px;gap:12px}}

@@ -1,9 +1,0 @@
-/* La direction artistique : les titres et les lettres (direction.js) ; tout le reste est propre à chaque projet, dans
-   projets/<id>/direction.css */
-.z--direction>h2{width:max-content;line-height:1.15}
-.z--direction h3{margin:clamp(70px,8vw,130px) 0 clamp(26px,3vw,44px)}.z--direction h2+h3{margin-top:clamp(44px,5vw,80px)}
-.lettres{display:grid;gap:clamp(34px,4.4vw,70px)}
-.lettres p{width:max-content;line-height:1.22;white-space:nowrap}
-.lettres li:first-child p{line-height:1.05}.lettres li:last-child p{font-weight:800}
-.lettres span{display:flex;gap:16px;margin-top:8px;font-size:17px;white-space:nowrap}.lettres b{font-weight:700}
-@media(max-width:760px){.lettres span{font-size:15px}}
