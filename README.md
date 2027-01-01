@@ -73,9 +73,9 @@ cerveau/                  outils.json, lu par « Ses outils » ; releve.mjs le r
 
 | Ici | Chez |
 |---|---|
-| `noyau/ordinateur/`, `noyau/detecteur/detecteur.js`, `modules/boule/boule.js` | SEA : `outils/3DWEB/moteurs`, `outils/detecteur/site`, `outils/sites/pieces/sphere` |
+| `noyau/ordinateur/`, `noyau/detecteur/detecteur.js`, `modules/boule/boule.js` | SEA : `outils/studio-web/animation/moteurs`, `outils/studio-web/controle/surveillance/site`, `outils/studio-web/construction/site-vitrine/pieces/sphere` |
 | `noyau/glyphes.js`, `noyau/modele.js`, `modules/console/` (osc, croix, vagues, bruits, manette), `entree/pliage.js`, `entree/origamis.js`, `projets/cab/matiere.js` | Cab Store |
-| `canettes/<site>/` | chaque site, puis `node canettes/monter.mjs` |
+| `canettes/<site>/` | chaque site, puis `node canettes/monter.mjs` ; à faire avant de remonter : Chez Nous et OBG vivent dans leurs dépôts depuis le 1er janvier 2027 (`Site-ChezNous`, `Site-OBG`), et il les cherche encore dans SEA |
 | `images/responsive/`, les écrans Mac, iPad, iPhone (1440 × 898, 834 × 1170, 393 × 793) | Chez Nous, le même site dans les trois |
 
 ## Les images
@@ -86,4 +86,4 @@ cerveau/                  outils.json, lu par « Ses outils » ; releve.mjs le r
 - `films/` : filmés image par image, à 60 images par seconde, sinon Chrome ralentit toute la page ; celui du Coran est flouté dans le fichier.
 - `noyau/appareils/iphone-15.glb` : fiedleradam358, CC BY 4.0. Les auteurs des modèles sont dans les Crédits d'`index.html`.
 
-Les sites montrés sont des maquettes : les Crédits le disent. Inspirations : SEA, `outils/3DWEB/inspirations.md`.
+Les sites montrés sont des maquettes : les Crédits le disent. Inspirations : SEA, `outils/studio-web/construction/inspirations/`.
