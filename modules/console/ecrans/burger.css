@@ -1,8 +1,0 @@
-/* « Le burger » : ses étages, le mot et la sauce derrière */
-.pce__sauce{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.osc__data .pce__splash{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 3%;pointer-events:none;color:#fff;font:400 6.1em/1 "Bowlby One",Impact,sans-serif}
-.pce__splash span{display:flex}
-.pce__splash b{font-weight:400;scale:0}
-.pce--burger{background:#17181b;touch-action:none}
-.pce--burger:active{cursor:grabbing}
-.pce__pile img{position:absolute;left:0;top:0;max-width:none;height:auto;transform-origin:0 0;pointer-events:none}

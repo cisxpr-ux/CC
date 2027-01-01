@@ -1,7 +1,0 @@
-/* Le chargeur : un fond anthracite, les yeux de SEA, la faille */
-.en-charge{overflow:hidden}
-.chargeur{--oeil:clamp(60px,5.4vw,80px);position:fixed;z-index:60;inset:0;display:grid;place-items:center;overflow:hidden;background:#1a1b1f;touch-action:none}
-.chargeur.se-fend{background:none}
-.chargeur__fond,.chargeur__trait{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
-.chargeur__yeux{display:flex;align-items:center;justify-content:center;gap:var(--oeil)}
-.chargeur__oeil{width:var(--oeil);height:calc(var(--oeil)*.32);opacity:0}
