@@ -1,0 +1,4 @@
+# Le portfolio est fermé : rien ne se publie, sauf 404.html (Clément, 1er janvier 2027, 4 h 50 : « pour l'instant, on va le fermer »).
+# Le rouvrir : retirer ce fichier et 404.html, remettre un .nojekyll vide.
+exclude: ["*"]
+include: ["404.html"]
