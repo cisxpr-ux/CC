@@ -1,7 +1,7 @@
 // La fiche de Chez Nous (projets/cheznous/) : ce qu'elle dit et ce qu'elle montre. Ce que chaque champ veut dire :
 // contenu/projets/ordre.js
 const FICHE_CHEZNOUS = {
-  id: 'cheznous', nom: 'Chez Nous', site: 'https://cisxpr-ux.github.io/Site-SEA/maquettes/chez-nous/', police: '"Chez Nous"', haut: true,
+  id: 'cheznous', nom: 'Chez Nous', police: '"Chez Nous"', haut: true,
   secteur: 'Kebab, Wambrechies', role: 'Design, 3D et code', avec: 'JavaScript, Three.js', etat: 'Maquette, à mon initiative',
   fonds: ['#d91e16', '#0d0a09', '#ffc629', '#4d7f34', '#d91e16', '#0d0a09'], encres: ['#fff6ea', '#fff6ea', '#140a07', '#fff6ea', '#fff6ea', '#fff6ea'], accent: '#ffc629', arete: {}, bords: Array(6).fill('../../bordures/creme.webp'), mur: true,
   perso: [['roule', 1, 'gauche', 1.117], ['salue', 1, 'droite', 0.979]],

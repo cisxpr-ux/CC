@@ -8,13 +8,13 @@
 //   arbitrer({ boite(), cadre(), poser(), retirer() })                     chaque appareil se présente ; seuls les
 //     plus proches du regard vivent : un au téléphone, deux à l'ordinateur
 // La capture de l'écran reste dessous : elle s'affiche seule tant que le vrai n'est pas prêt, ou si le site est
-// ailleurs.
+// ailleurs, ou fermé.
 import { p, calme, auDefilement } from './socle.js';
 
 const TELEPHONE = matchMedia('(max-width: 760px), (pointer: coarse)'), PRES = .75, LOIN = 1.3;   // en hauteurs d'écran, du milieu du regard : on allume, puis on éteint
 
 export function vivant(zone, { large: largeur, cache }) {
-  const ici = new URL(p.site).origin === location.origin, couche = Object.assign(document.createElement('div'), { className: 'vif' }); zone.append(couche);
+  const ici = !!p.site && new URL(p.site).origin === location.origin, couche = Object.assign(document.createElement('div'), { className: 'vif' }); zone.append(couche);
   let cadre = null, cible = null, minuteur = 0, touche = false, scenes = [];
 
   /* ---------- La couche prend la place exacte de l'écran, le site garde sa vraie largeur ---------- */

@@ -6,7 +6,7 @@ const personnages = () => (p.perso ?? []).map(([n, k, c, r]) => k > 1 ? `<i clas
 export const html = () => zone(0, 'accueil', `${p.peint ? `${img('gauche', 'class="peint peint--g"')}${img('droite', 'class="peint peint--d"')}` : ''}<h1 data-large="${p.nom.length > 11 ? .86 : .8}">${p.nom}</h1><p class="etat">${p.etat}</p>
   <div class="plateau">${autour()}${personnages()}${APPAREILS.mac(img('pc0', 'width="1360" height="850" fetchpriority="high"'))}</div>
   <dl class="faits">${[['Secteur', p.secteur], ['Année', '2026'], ['Mon rôle', p.role], ['Fait avec', p.avec]].map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>
-  <a class="voir" href="${p.site}" target="_blank" rel="noopener">Ouvrir le site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a>`);
+  ${p.site ? `<a class="voir" href="${p.site}" target="_blank" rel="noopener">Ouvrir le site<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a>` : ''}`);
 
 export function vivre() {
   const mac = document.querySelector('.z--accueil .mac'), voles = $$('.vole'); voles.forEach(guetter);

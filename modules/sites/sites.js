@@ -27,9 +27,9 @@
   document.addEventListener('securitypolicyviolation', e => { if (/frame|child/.test(e.effectiveDirective)) { interdit = true; } });
   zone.innerHTML = SITES.map((s, i) => `<article class="site site--${i % 2 ? 'gauche' : 'droite'}" id="site-${s.id}" data-etape="${s.nom}" data-cote="${i % 2 ? 'droite' : 'gauche'}" style="--fond:${s.fond};--accent:${s.accent};--sur:${s.sur};--police:'${s.police}';--facteur:${s.taille}">
     <i class="lisiere" data-m="${s.bord}" aria-hidden="true"></i>
-    <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p><button class="visite visite--${s.id}" type="button" aria-label="Visiter ${s.nom}">${BOUTONS[s.id]}</button><a class="site__fiche site__fiche--${s.id}" href="projets/${s.id}/" aria-label="Direction artistique de ${s.nom}"><b>Direction artistique</b></a></div>
+    <div class="site__dit"><h2${s.haut ? ' class="est-haut"' : ''}>${s.nom}</h2><p>${s.dit}</p>${s.adresse ? `<button class="visite visite--${s.id}" type="button" aria-label="Visiter ${s.nom}">${BOUTONS[s.id]}</button>` : ''}<a class="site__fiche site__fiche--${s.id}" href="projets/${s.id}/" aria-label="Direction artistique de ${s.nom}"><b>Direction artistique</b></a></div>
     <div class="site__scene"><div class="fenetre"><div class="echelle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="fenetre__corps"><div class="fenetre__barre"><i></i><i></i><i></i>${SIGNE}<button type="button" class="fenetre__sortir" aria-label="Sortir du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
-      <div class="fenetre__vue" style="--pc:url(${ici(`images/loaders/${s.id}-pc.webp`)});--tel:url(${ici(`images/loaders/${s.id}-tel.webp`)})"></div><button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button></div></div></div>
+      <div class="fenetre__vue" style="--pc:url(${ici(`images/loaders/${s.id}-pc.webp`)});--tel:url(${ici(`images/loaders/${s.id}-tel.webp`)})"></div>${s.adresse ? `<button class="fenetre__toucher" type="button" aria-label="Visiter le site ${s.nom}"></button>` : ''}</div></div></div>
   </article>`).join('') + '<div class="sites__voile"></div>';
   const voile = zone.querySelector('.sites__voile');
   zone.querySelectorAll('.site').forEach((el, i) => {
@@ -39,10 +39,10 @@
       const l = w * k, h = innerHeight - (tel ? 0 : 28) - (BARRE + 2 * BORD) * k; f.style.setProperty('--l', l.toFixed(1)); f.style.setProperty('--h', h.toFixed(1)); f.style.setProperty('--e', 1 / k); f.style.setProperty('--gouttiere', gouttiere());
     };
     new ResizeObserver(mesurer).observe(vue); addEventListener('resize', mesurer); mesurer();
+    if (!s.adresse) return;   // fermé : la fenêtre se regarde, on n'y entre pas
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fetch(s.adresse, { mode: 'no-cors' }).catch(() => {}); } }, { rootMargin: '60% 0px' }).observe(el);   // le site est déjà là quand on clique
     const entrer = () => {
       if (interdit) { Object.assign(document.createElement('a'), { href: s.adresse, target: '_blank', rel: 'noopener' }).click(); return; } if (ouverte) return; mesurer();
-      if (s.vu) try { localStorage.setItem(s.vu, '1'); } catch { /* navigation privée : le mot s'affiche */ }
       const b = f.parentNode.getBoundingClientRect(), cadre = Object.assign(document.createElement('iframe'), { title: s.nom, src: s.adresse }), depart = performance.now();
       // Le loader figé reste dessous jusqu'à ce que le vrai soit peint : aucun écran vide entre les deux
       (function attendre() { if (!cadre.isConnected && performance.now() - depart > 60) return; let la = false; try { la = cadre.contentDocument.URL !== 'about:blank' && cadre.contentDocument.body?.childElementCount > 0; } catch { la = performance.now() - depart > 500; } if (la) requestAnimationFrame(() => requestAnimationFrame(() => cadre.classList.add('est-prete'))); else requestAnimationFrame(attendre); })(); vue.append(cadre);
